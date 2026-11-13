@@ -1,0 +1,5461 @@
+{
+ "02xygen/ScavCaveDive": {
+  "description": "",
+  "pushed": "2026-08-01",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": "OzzySpaghettiTeam/ScavTemplate",
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "031fox-ui/a.chs.mod": {
+  "description": "一个“未知伤亡（Casualties Unknown）”的多模组汉化",
+  "pushed": "2026-11-12",
+  "stars": 14,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "1.2.7",
+  "assets": [
+   "Mods.Chinese.Translation.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "Mods.Chinese.Translation.dll",
+    "dll": "Mods.Chinese.Translation.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript",
+     "WorldGeneration",
+     "GlobalDark",
+     "MoodleManager",
+     "WoundView",
+     "MinigameBase"
+    ],
+    "plugins": [
+     {
+      "guid": "Mods.Chinese.Translation",
+      "name": "多模组汉化",
+      "version": "1.2.7"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "1870332922/CUCoreLib.KrokMP.SaveHotfix": {
+  "description": "修复被 CUCoreLib 破坏的 KrokMP 存档功能。Fix KrokMP’s save functionality broken by CUCoreLib.",
+  "pushed": "2026-08-19",
+  "stars": 0,
+  "fork": false,
+  "archived": true,
+  "template": null,
+  "signals": [
+   "CUCoreLib"
+  ],
+  "release": "1.0.1",
+  "assets": [
+   "CUCoreLib.KrokMP.SaveHotfix.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CUCoreLib.KrokMP.SaveHotfix.dll",
+    "dll": "CUCoreLib.KrokMP.SaveHotfix.dll",
+    "assembly_csharp": false,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "net.cucorelib.krokmp.savesystembypass.hotfix",
+      "name": "CUCoreLib KrokMP SaveSystem Bypass Hotfix",
+      "version": "1.0.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "check by hand"
+ },
+ "474772213/ICEnecoCustomItemAPI": {
+  "description": "基于CUCoreLib的泛用型Json物品添加接口，不包含物品，但是你可以下载样例 A The universal Json item addition interface based on CUCoreLib, does n",
+  "pushed": "2026-07-09",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CUCoreLib"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "ACGamerHubOfficial/casualties-unknown-trainer": {
+  "description": "Casualties: Unknown trainer +28 — ACGamerHub, Steam 4576490. Download: asgamehub.com",
+  "pushed": "2026-11-12",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "topic:casualties-unknown",
+   "topic:casualties-unknown-mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "AlephNought0/ReisenMP": {
+  "description": "",
+  "pushed": "2026-10-16",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "Andreansx/casualties-unknown-apple-silicon": {
+  "description": "Native Apple Silicon ARM64 & Metal port of Orsoniks' Casualties Unknown + Casualties-together support for the port",
+  "pushed": "2026-10-20",
+  "stars": 4,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data",
+   "topic:casualties-unknown"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "ArchBlake/UCUModManager": {
+  "description": "",
+  "pushed": "2026-07-18",
+  "stars": 2,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "BalaurBohemianBroken/casualties-unknown-owo-mod": {
+  "description": "sorry",
+  "pushed": "2026-06-30",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "1.0.6",
+  "assets": [
+   "OwOText.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "OwOText.dll",
+    "dll": "OwOText.dll",
+    "assembly_csharp": true,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "com.balaur.OwO",
+      "name": "OwOText",
+      "version": "1.0.5"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Black-Moss/Challenge-Modes-ZH": {
+  "description": "为CU添加挑战模式。加载成功后，左上角会出现“挑战模式修改器”按钮，用于选择挑战。同时支持Wiki（https://scavprototype.wiki.gg/zh/wiki/%E6%8C%91%E6%88%98 ）中介绍的速通/限时挑战。",
+  "pushed": "2026-02-06",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "scavprototype"
+  ],
+  "release": "v26.1.2.0",
+  "assets": [
+   "ChallengeModes-ZH-26.1.2.0-demo5+4.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "ChallengeModes-ZH-26.1.2.0-demo5+4.dll",
+    "dll": "ChallengeModes-ZH-26.1.2.0-demo5+4.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "PreRunScript",
+     "WorldGeneration",
+     "GlobalDark",
+     "TraderScript",
+     "MinigameBase"
+    ],
+    "plugins": [
+     {
+      "guid": "shushu.casualtiesunknown.challengemodes",
+      "name": "Challenge Modes",
+      "version": "26.1.2.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Bytechey/SkinSync": {
+  "description": "A mod for Causalities:Unknown",
+  "pushed": "2026-11-12",
+  "stars": 26,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v1.2.3",
+  "assets": [
+   "SkinSyncMod.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "SkinSyncMod.dll",
+    "dll": "SkinSyncMod.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.Bytechey.skinsync",
+      "name": "Skin Sync Mod",
+      "version": "1.2.3"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "CNCUMC/Bark": {
+  "description": "A mod utility library for Casualties Unknown, built on top of CUCoreLib.",
+  "pushed": "2026-10-31",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": "CNCUMC/Moss-Template",
+  "signals": [
+   "CasualtiesUnknown_Data extension:props",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod",
+   "CUCoreLib"
+  ],
+  "release": "v2.4.2",
+  "assets": [
+   "Bark-v2.4.2.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "Bark-v2.4.2.zip",
+    "dll": "Bark.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript",
+     "GlobalDark",
+     "GunScript",
+     "WoundView",
+     "TraderScript",
+     "MinigameBase",
+     "SoundCannon"
+    ],
+    "plugins": [
+     {
+      "guid": "org.cncumc.bark",
+      "name": "Bark",
+      "version": "2.4.2"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "CNCUMC/Custom-Map": {
+  "description": "A custom map management system for Casualties Unknown.",
+  "pushed": "2026-08-07",
+  "stars": 3,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v1.0.1",
+  "assets": [
+   "Custom.Map-v1.0.1.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "Custom.Map-v1.0.1.zip",
+    "dll": "CustomMap.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "GlobalDark",
+     "FluidManager",
+     "SoundCannon",
+     "SpikeStabberScript"
+    ],
+    "plugins": [
+     {
+      "guid": "org.cncumc.custommap",
+      "name": "Custom Map",
+      "version": "1.0.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "CNCUMC/Quantum": {
+  "description": "Not Quark! probably…",
+  "pushed": "2026-07-30",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:props",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v1.1.1",
+  "assets": [
+   "Quantum-v1.1.1.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "Quantum-v1.1.1.zip",
+    "dll": "Quantum.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript",
+     "WorldGeneration",
+     "GlobalDark",
+     "GunScript",
+     "TutorialHandler",
+     "PauseHandler"
+    ],
+    "plugins": [
+     {
+      "guid": "org.cncumc.quantum",
+      "name": "Quantum",
+      "version": "1.1.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "CNCUMC/RshCCL": {
+  "description": "A compatibility bridge that forwards legacy RshLib API calls to CUCoreLib (CCL).",
+  "pushed": "2026-07-11",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": "CNCUMC/Moss-Template",
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\"",
+   "CUCoreLib"
+  ],
+  "release": "v3.2.2",
+  "assets": [
+   "RshCCL-v3.2.2.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "RshCCL-v3.2.2.zip",
+    "dll": "RshLib.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "GlobalDark"
+    ],
+    "plugins": [
+     {
+      "guid": "com.rushellxyz.rshlib",
+      "name": "RshCCL",
+      "version": "3.2.2"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Casualties-Hub/Casualties-Hub-Public-Releases": {
+  "description": "Pre-Alpha mod manager and launcher for Casualties Unknown. Browse Nexus metadata, manage BepInEx mods, protect custom assets, share modlists, and troubleshoot compatibility issues.",
+  "pushed": "2026-09-23",
+  "stars": 2,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": "v0.0.7",
+  "assets": [
+   "Casualties.Hub.v0.0.7.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "Casualties-Unknown-Launcher/.github": {
+  "description": "Casualties: Unknown Launcher is your complete guide to the trainer and mod loader ecosystem for the hardcore survival roguelike. Covering BepInEx, CU_DevMenu, CU Cheats, and Sandbox Toolkit, it maps every launcher and injection method—so you can survive the Grey Planet without the medical minigames.",
+  "pushed": "2026-11-10",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "CatMan6112/macos-unknown": {
+  "description": "Casualties Unknown Porter for Mac :D",
+  "pushed": "2026-11-12",
+  "stars": 6,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data"
+  ],
+  "release": "v1.2.5",
+  "assets": [
+   "BepInEx-5.4.23.4-macos-src.tar.gz",
+   "MacOS-Unknown-1.2.5.zip",
+   "UnityDoorstop-4.4.1-macos-src.tar.gz"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "Catterio/xtmp-casualtiesunknown-fallback-fonts": {
+  "description": "Metrically-compatible XTMP fallback fonts for Casualties: Unknown.",
+  "pushed": "2026-08-19",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": "Main",
+  "assets": [
+   "xtmp-fallback-fonts.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "ConTronTech/scav-mod-manager": {
+  "description": "Mod manager & custom item framework for Scav Prototype: Casualties Unknown. Drop-in DLLs + JSON items.",
+  "pushed": "2026-07-22",
+  "stars": 5,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod"
+  ],
+  "release": "v2.1",
+  "assets": [
+   "scav_modmanager_v2.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "scav_modmanager_v2.zip",
+    "dll": "Assembly-CSharp.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript",
+     "GlobalDark",
+     "FluidManager",
+     "MoodleManager",
+     "GunScript",
+     "TutorialHandler",
+     "TraderScript",
+     "MinigameBase",
+     "SoundCannon",
+     "SpikeStabberScript"
+    ],
+    "plugins": []
+   },
+   {
+    "asset": "scav_modmanager_v2.zip",
+    "dll": "ModManager.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "ConsoleScript",
+     "TraderScript"
+    ],
+    "plugins": []
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Cookie-CoDeRR/crossWhiskey": {
+  "description": "",
+  "pushed": "2026-11-09",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "Danimineiro/CU_ModSettings": {
+  "description": "Modding utility to add settings pages.",
+  "pushed": "2026-07-06",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "topic:casualties-unknown"
+  ],
+  "release": "1.0.2.1",
+  "assets": [
+   "ModSettings.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "ModSettings.zip",
+    "dll": "ModSettings/CU_ModSettings.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera"
+    ],
+    "plugins": [
+     {
+      "guid": "me.danimineiro.modsettings",
+      "name": "Mod Settings",
+      "version": "1.0.2.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Dathuss/ScavMulti": {
+  "description": "A WIP multiplayer/coop mod for Scav Prototype, aka Casualties: Unknown",
+  "pushed": "2025-11-17",
+  "stars": 6,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "Denlobert/CasualtiesUnknown-NoSleep": {
+  "description": "A simple Casualties: Unknown mod that disables the need to sleep during runs.",
+  "pushed": "2026-06-23",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "casualties unknown mod",
+   "casualtiesunknown",
+   "\"Casualties: Unknown\" BepInEx",
+   "topic:casualties-unknown"
+  ],
+  "release": "v1.0.0",
+  "assets": [
+   "CasualtiesNoSleep.dll",
+   "CasualtiesUnknown-NoSleep-v1.0.0.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CasualtiesNoSleep.dll",
+    "dll": "CasualtiesNoSleep.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "WorldGeneration",
+     "MoodleManager"
+    ],
+    "plugins": [
+     {
+      "guid": "casualtiesunknown.nosleep",
+      "name": "Casualties No Sleep",
+      "version": "1.0.0"
+     }
+    ]
+   },
+   {
+    "asset": "CasualtiesUnknown-NoSleep-v1.0.0.zip",
+    "dll": "BepInEx\\plugins\\CasualtiesNoSleep.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "WorldGeneration",
+     "MoodleManager"
+    ],
+    "plugins": [
+     {
+      "guid": "casualtiesunknown.nosleep",
+      "name": "Casualties No Sleep",
+      "version": "1.0.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "DoggieLicc/CU-MurphysLaw": {
+  "description": "Casualties: Unknown mod that makes you as unlucky as possible",
+  "pushed": "2026-10-27",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v1.1.0",
+  "assets": [
+   "MurphysLaw.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "MurphysLaw.dll",
+    "dll": "MurphysLaw.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "WorldGeneration",
+     "FluidManager",
+     "GunScript",
+     "TraderScript",
+     "SpikeStabberScript"
+    ],
+    "plugins": [
+     {
+      "guid": "doggielicc.murphyslaw",
+      "name": "MurphysLaw",
+      "version": "1.1.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "DoggieLicc/CU-NoDeleteSave": {
+  "description": "A simple \"Casualties: Unknown\" mod that stops the game from deleting the save file when loading it. Prevents data loss due to crashing.",
+  "pushed": "2026-06-25",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v1.0.1",
+  "assets": [
+   "NoDeleteSave.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "NoDeleteSave.dll",
+    "dll": "NoDeleteSave.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration"
+    ],
+    "plugins": [
+     {
+      "guid": "doggielicc.nodeletesave",
+      "name": "NoDeleteSave",
+      "version": "1.0.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Dylanvip2024/CheaterMod": {
+  "description": "",
+  "pushed": "2026-07-08",
+  "stars": 9,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "topic:casualties-unknown"
+  ],
+  "release": "v1.0.9",
+  "assets": [
+   "CheaterMod.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CheaterMod.dll",
+    "dll": "CheaterMod.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "WorldGeneration",
+     "GunScript",
+     "WoundView",
+     "TraderScript",
+     "MinigameBase",
+     "SoundCannon",
+     "SpikeStabberScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.mod.casualties.cheatermod",
+      "name": "CheaterMod",
+      "version": "1.0.8"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Dylanvip2024/NativeUILib": {
+  "description": "Casualties Unknown 游戏原生风格 UI 绘制库 (BepInEx) —— 让其他模组用几行代码画出与游戏本体一致的界面",
+  "pushed": "2026-09-30",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx",
+   "topic:casualties-unknown"
+  ],
+  "release": "v1.0.0",
+  "assets": [
+   "NativeUILib.dll",
+   "SampleAddon.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "NativeUILib.dll",
+    "dll": "NativeUILib.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript",
+     "WorldGeneration",
+     "GlobalDark",
+     "PauseHandler"
+    ],
+    "plugins": [
+     {
+      "guid": "com.mod.casualties.nativeuilib",
+      "name": "NativeUILib",
+      "version": "1.0.0"
+     }
+    ]
+   },
+   {
+    "asset": "SampleAddon.dll",
+    "dll": "SampleAddon.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera"
+    ],
+    "plugins": [
+     {
+      "guid": "com.example.casualties.sampleaddon",
+      "name": "SampleAddon (NativeUILib 示例)",
+      "version": "1.0.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "ECHO9955/CasualtiesUnknown-CN-Installer": {
+  "description": "",
+  "pushed": "2026-05-31",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": "v1.0",
+  "assets": [
+   "6.1.MOD.zip",
+   "CasualtiesUnknown-CN-Installer.exe"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "6.1.MOD.zip",
+    "dll": "6.1╓╨╬─MOD/BepInEx/plugins/XTMP/XTMP.dll",
+    "assembly_csharp": false,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "XTMP",
+      "name": "XTMP",
+      "version": "1.0.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "check by hand"
+ },
+ "Edward-Bill/scav-prototype-item-spawner": {
+  "description": "Item Spawner mod.",
+  "pushed": "2025-12-20",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data"
+  ],
+  "release": "v1.0.1",
+  "assets": [
+   "exec4tble-ItemSpawner.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "exec4tble-ItemSpawner.zip",
+    "dll": "exec4tble-ItemSpawner/CU_ItemSpawner_Mod.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera"
+    ],
+    "plugins": [
+     {
+      "guid": "CU_ItemSpawner_Mod",
+      "name": "Item Spawner",
+      "version": "1.0.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Ellis1Riley/CasualtiesUnknownRuTranslate": {
+  "description": "An emotionally vibrant translation with accurate reactions to the events. Features more precise descriptions of effects and interactions. Contains strong language. 18+.",
+  "pushed": "2026-06-19",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "Ethertaco/ScavLib-API": {
+  "description": "Base API library for Casualties Unknown mods.",
+  "pushed": "2026-07-04",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "EuropaSuperman/cas-unk-better-console": {
+  "description": "Better Console 是一个为 **Casualties Unknown Demo（未知伤亡 Demo）** 制作的非官方 BepInEx Mod。它扩展了游戏内置控制台的自定义命令功能，并加入了一组用于生成物品、处理液体和查询本地化数据的实用命令。",
+  "pushed": "2026-07-17",
+  "stars": 2,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": "v1.1.0",
+  "assets": [
+   "BetterConsole.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "BetterConsole.dll",
+    "dll": "BetterConsole.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "ConsoleScript",
+     "WorldGeneration"
+    ],
+    "plugins": [
+     {
+      "guid": "cn.europasuperman.casualtiesunknown.betterconsole",
+      "name": "Better Console",
+      "version": "1.1.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Ezinor/CasualtyVR": {
+  "description": "VR mod for Casualties: Unknown. Play it as a 3D diorama or in first person, with motion controllers. BepInEx 5 + OpenXR.",
+  "pushed": "2026-10-25",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:props",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx",
+   "topic:casualties-unknown"
+  ],
+  "release": "v1.2.0",
+  "assets": [
+   "CasualtyVR-1.2.0.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CasualtyVR-1.2.0.zip",
+    "dll": "BepInEx\\plugins\\CasualtyVR\\CasualtyVR.Core.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "GlobalDark",
+     "FluidManager",
+     "MinigameBase",
+     "PauseHandler"
+    ],
+    "plugins": [
+     {
+      "guid": "casualtyvr.core",
+      "name": "CasualtyVR",
+      "version": "1.2.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "FenChen0211/cu-font-loader": {
+  "description": "《Casualties: Unknown》外部字体加载插件。 将 .ttf / .otf 字体文件放入 BepInEx/plugins/XTMPExternal/fonts/ 即可生效。   本插件不含字体文件，请自备。",
+  "pushed": "2026-09-08",
+  "stars": 3,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": "V1.3.2",
+  "assets": [
+   "cu-font-loader.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "cu-font-loader.dll",
+    "dll": "cu-font-loader.dll",
+    "assembly_csharp": false,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "fenchen.cu-font-loader",
+      "name": "CU Font Loader",
+      "version": "1.3.2"
+     }
+    ]
+   }
+  ],
+  "verdict": "check by hand"
+ },
+ "FoxyTheThird/ScavPrototypeSexMod": {
+  "description": "A sex mod for Casualities: Unknown! Currently WIP...",
+  "pushed": "2026-07-15",
+  "stars": 8,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties Unknown Demo\"",
+   "scavprototype"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "FrontTarget/CasualtiesUnknown.GameLibs.Steam": {
+  "description": "Gamelibs utility forked from NuGet-GameLib-Dehumidifier",
+  "pushed": "2026-08-25",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "FurLC/DGLab-EXP-BodySync": {
+  "description": "Real‑time DG‑Lab haptics for 《Casualties: Unknown》, featuring graded waveforms, strength feedback, dual‑channel body‑part routing, and Socket v2 support.",
+  "pushed": "2026-06-01",
+  "stars": 13,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data"
+  ],
+  "release": "v0.2.6",
+  "assets": [
+   "DGLab-EXP-BodySync-v0.2.6-win-arm64.zip",
+   "DGLab-EXP-BodySync-v0.2.6-win-x64.zip",
+   "DGLab-EXP-BodySync-v0.2.6-win-x86.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "GoodBoyboy666/cu-self-sacrifice": {
+  "description": "游戏《Casualties: Unknown》Mod",
+  "pushed": "2026-06-17",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod",
+   "topic:casualties-unknown"
+  ],
+  "release": "v1.0.0",
+  "assets": [
+   "SelfSacrifice.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "SelfSacrifice.dll",
+    "dll": "SelfSacrifice.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "TraderScript"
+    ],
+    "plugins": [
+     {
+      "guid": "top.goodboyboy.mod.cu.selfsacrifice",
+      "name": "Self-sacrifice",
+      "version": "1.0.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "H4ch1Net/Casualties-Known": {
+  "description": "wip multiplayer mod for Casualties: Unknown",
+  "pushed": "2026-08-01",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "HOPE-LGNF/modifications-known": {
+  "description": "《未知伤亡》的本地优先模组启动器 / Modifications Known",
+  "pushed": "2026-11-09",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "topic:casualties-unknown"
+  ],
+  "release": "v0.5.0",
+  "assets": [
+   "ModificationsKnown-v0.5.0-win-x64.exe"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "Heniker/scavvv": {
+  "description": "",
+  "pushed": "2026-07-19",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "Hu1night/Casualties_Unknown-modpack": {
+  "description": "just for my friends",
+  "pushed": "2026-11-10",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "260715",
+  "assets": [
+   "CU_hui-modpack_4.5a7.7z"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "HuanXinWork/CasualtiesUnknown-SkinEditor": {
+  "description": "",
+  "pushed": "2026-10-26",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": "v1.0.7",
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "Hugucis/Casualties-Unknown-TrueGear-mod": {
+  "description": "Adds UNNOFFICIAL True Gear support to Casualties Unknown",
+  "pushed": "2026-05-27",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "Mod",
+  "assets": [
+   "CasualtiesUnkownTrueGearUnofficialSupport.rar"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "Hunt3rTheW0lf/Casualties-Unknown-X-R.E.P.O.": {
+  "description": "this is a work in progress of a client side R.E.P.O. mod that adds music and audio from Casualties:Unknown into R.E.P.O.,      downloadable version might be released",
+  "pushed": "2026-09-02",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "CasualtiesXREPO",
+  "assets": [
+   "CasualtiesInRepoBETARELEASEv037.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "Ivan20081010/UkrLocal": {
+  "description": "Translate JSON file of CasualtiesUnknown to Ukrainian language",
+  "pushed": "2025-09-22",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "J1ND3R9/CUAchievements": {
+  "description": "An open-source framework for creating achievements for Casualties: Unknown.",
+  "pushed": "2026-11-04",
+  "stars": 5,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\"",
+   "topic:casualties-unknown"
+  ],
+  "release": "v1.2.0",
+  "assets": [
+   "CUAchievements-1.2.0.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CUAchievements-1.2.0.zip",
+    "dll": "CUAchievements\\CUAchievements.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript",
+     "WorldGeneration",
+     "PauseHandler"
+    ],
+    "plugins": [
+     {
+      "guid": "com.cuachievements",
+      "name": "CUAchievements",
+      "version": "1.2.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "J1ND3R9/FloydbaAchievements": {
+  "description": "A mod that adds achievements for Casualties: Unknown",
+  "pushed": "2026-10-19",
+  "stars": 2,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "topic:casualties-unknown"
+  ],
+  "release": "v1.0.1",
+  "assets": [
+   "FloydbaAchievements.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "FloydbaAchievements.zip",
+    "dll": "FloydbaAchievements/FloydbaAchievements.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "WorldGeneration",
+     "FluidManager",
+     "MoodleManager",
+     "GunScript",
+     "SoundCannon",
+     "SpikeStabberScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.github.j1nd3r9.floydbaachievements",
+      "name": "Floydba Achievements",
+      "version": "1.0.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "J1ND3R9/RuScavMod": {
+  "description": "",
+  "pushed": "2026-10-28",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "Jyan-sei/CPUOptimization-Mod": {
+  "description": "Casualties Unknown Optimization Mod",
+  "pushed": "2026-10-18",
+  "stars": 4,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "Jyan-sei/LeaderboardMod": {
+  "description": "Source code for the global leaderboard mod for Casualties: Unknown!",
+  "pushed": "2026-09-08",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "Jyk9275/CasualtiesUnknownRussifier": {
+  "description": "",
+  "pushed": "2026-06-04",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": "v0.9.1.1-for-7.0.1",
+  "assets": [
+   "CasualtiesUnknownRussifier_v0.9.1.1-for-7.0.1.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CasualtiesUnknownRussifier_v0.9.1.1-for-7.0.1.zip",
+    "dll": "BepInEx/plugins/CasualtiesUnknownRussifier/CasualtiesUnknownRussifier.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "PreRunScript",
+     "WorldGeneration",
+     "GlobalDark",
+     "WoundView",
+     "MinigameBase",
+     "SoundCannon"
+    ],
+    "plugins": [
+     {
+      "guid": "com.jyk9275.casualtiesunknown.russifier",
+      "name": "CasualtiesUnknownRussifier",
+      "version": "0.9.1.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "KaVoshnik/CasualtiesModManager": {
+  "description": "Mod manager for Casualties unknown(support nexus mod)",
+  "pushed": "2026-10-16",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "topic:casualties-unknown",
+   "topic:casualties-unknown-mod"
+  ],
+  "release": "v1.3.0",
+  "assets": [
+   "CasualtiesModManager.exe"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "Kedr2806/XTMP": {
+  "description": "XTMP is a simple BepInEx plugin to add fallback fonts to TextMeshPro.",
+  "pushed": "2026-07-06",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "Keheck/CasUnkDiseaseMod": {
+  "description": "The repo for Quarantine Protocol, a Casualties: Unknown mod that overhauls and deepens the infection and immunity system.",
+  "pushed": "2026-10-26",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "Khaomi/CasualtiesMiner": {
+  "description": "Casualties: Unknown Data Mining tool",
+  "pushed": "2026-11-12",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "L30p4rd3n/CU-minigames-replicas": {
+  "description": "Some of the minigames re-made from Unity decompilation to Javascript for Casualties:Unknown wiki. Main code available here: https://casualtiesunknown.miraheze.org",
+  "pushed": "2026-11-06",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": "v0.0.2",
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "LHAMNS/Casualties-Unknown-Cardiothoracic-MOD-Alpha-version-": {
+  "description": "",
+  "pushed": "2026-06-08",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "Luncot/cu-mod-updater": {
+  "description": "Casualties: Unknown 的 BepInEx Mod 管理器：自动识别更新源、批量检查更新、双视图插件管理（目录树/递归开关/重复副本检测）、N网+GitHub+GameBanana 浏览下载、富文本清洗与中文翻译",
+  "pushed": "2026-11-09",
+  "stars": 2,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx",
+   "topic:casualties-unknown"
+  ],
+  "release": "v1.2.1",
+  "assets": [
+   "CU-ModUpdater.exe"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "LyricLy/Casualties-T1D": {
+  "description": "A mod for Casualties: Unknown that makes your pancreas not work.",
+  "pushed": "2026-11-12",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "1.3.1",
+  "assets": [
+   "Diabetes.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "Diabetes.dll",
+    "dll": "Diabetes.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "MoodleManager",
+     "WoundView",
+     "TraderScript",
+     "MinigameBase"
+    ],
+    "plugins": [
+     {
+      "guid": "com.lyricly.diabetes",
+      "name": "Diabetes",
+      "version": "1.3.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "MAakber/ItemSpawner": {
+  "description": "In-game item spawner plugin for Casualties Unknown Demo.",
+  "pushed": "2026-05-19",
+  "stars": 5,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v1",
+  "assets": [
+   "ItemSpawnerv1.0.1.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "ItemSpawnerv1.0.1.zip",
+    "dll": "ItemSpawner/ItemSpawner.build.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "GlobalDark"
+    ],
+    "plugins": [
+     {
+      "guid": "casualtiesunknown.item-spawner",
+      "name": "Item Spawner",
+      "version": "1.0.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "MAakber/Unknown-Enough-Items": {
+  "description": "A JEI-style item, liquid, and recipe helper mod for Casualties Unknown Demo.",
+  "pushed": "2026-06-26",
+  "stars": 8,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod"
+  ],
+  "release": "V1.1.10",
+  "assets": [
+   "UEI.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "UEI.zip",
+    "dll": "UEI/UEI.build.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "ConsoleScript",
+     "GlobalDark"
+    ],
+    "plugins": [
+     {
+      "guid": "casualtiesunknown.uei",
+      "name": "UEI - Unknown Enough Items",
+      "version": "1.1.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Marioalexsan/CUWikiSearch": {
+  "description": "A simple Casualties: Unknown mod that allows clicking on objects in-game to go to their Wiki articles.",
+  "pushed": "2026-10-05",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "1.0.1",
+  "assets": [
+   "Marioalexsan-CUWikiSearch-1.0.1.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "Marioalexsan-CUWikiSearch-1.0.1.zip",
+    "dll": "BepInEx/plugins/Marioalexsan.CUWikiSearch.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "FluidManager",
+     "PauseHandler"
+    ],
+    "plugins": [
+     {
+      "guid": "Marioalexsan.CUWikiSearch",
+      "name": "CUWikiSearch",
+      "version": "1.0.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Marioalexsan/ScavgameTranslationUtils": {
+  "description": "Translation utilities for Casualties: Unknown",
+  "pushed": "2026-10-11",
+  "stars": 5,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data",
+   "topic:casualties-unknown"
+  ],
+  "release": "2026.10.11",
+  "assets": [
+   "ScavgameTranslationUtils-linux-x64.zip",
+   "ScavgameTranslationUtils-win-x64.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "MelnCat/cu-toomanysettings": {
+  "description": "",
+  "pushed": "2026-07-07",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "MistalCry/Cas-Unk-TemporalPanicButton": {
+  "description": "Temporal Panic Button 是一个给 Casualties Unknown Demo 使用的 BepInEx / Harmony 娱乐向时停模组。  它会在玩家触发地雷、炮台类陷阱，或按下手动按键时发动时停。时停期间，发动者可以行动、治疗、投掷和射击；世界、陷阱、怪物、炸药倒计时和未获得时停权限的玩家会被暂停。",
+  "pushed": "2026-06-22",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": "V1.0.2",
+  "assets": [
+   "TemporalPanicButton.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "TemporalPanicButton.zip",
+    "dll": "TemporalPanicButton.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "GlobalDark",
+     "MinigameBase",
+     "PauseHandler",
+     "SpikeStabberScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.mistalcry.temporalpanicbutton",
+      "name": "Temporal Panic Button",
+      "version": "0.1.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "MistalCry/DynamiteTimer": {
+  "description": "一个用于 Casualties Unknown Demo 的 BepInEx/Harmony Mod，为点燃后的炸药显示爆炸倒计时。",
+  "pushed": "2026-07-06",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "MistalCry/InventoryVisibilityFix": {
+  "description": "A mod for casualties unknown. Keeps the inventory radial menu visible when the player reaches the bottom edge of a generated map layer.一个用于未知伤亡的简单修复mod，用于解决角色到达地图底部时，打开背包后装备栏被屏幕底部遮挡的问题。",
+  "pushed": "2026-07-06",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "MistalCry/MistalCrysMap": {
+  "description": "It adds a scalable minimap and fullscreen map, with markers for item drops, interactables, traps, traders, enemies, and special targets.可缩放的小地图和大地图，并能显示掉落物、可交互物、陷阱、商人、怪物以及特殊敌人等重要目标。",
+  "pushed": "2026-07-05",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v1.0.1",
+  "assets": [
+   "MistalCrysMap.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "MistalCrysMap.zip",
+    "dll": "MistalCrysMap.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "TraderScript",
+     "PauseHandler",
+     "SoundCannon",
+     "SpikeStabberScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.mistalcry.mistalcrysmap",
+      "name": "MistalCrysMap",
+      "version": "1.0.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Morkerost/Casualties_unknown_Immersive_traps_mod": {
+  "description": "A minor tweak to traps and explosions that significantly increases the danger. Now, if you step on a bear trap, walk through a spike trap, or get caught in an explosion, you won’t just take damage or suffer a broken limb - it could result in the complete loss of your character’s limbs.",
+  "pushed": "2026-07-10",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "1.2.7",
+  "assets": [
+   "ImmersiveTraps.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "ImmersiveTraps.dll",
+    "dll": "ImmersiveTraps.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "WorldGeneration",
+     "SpikeStabberScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.Morkerost.immersivetraps",
+      "name": "Immersive Traps",
+      "version": "1.2.5"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "MrMaker875/Casualties-Unknowns-Kitchen": {
+  "description": "",
+  "pushed": "2026-07-26",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "Releases",
+  "assets": [
+   "CU.sKitchenV1.2.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CU.sKitchenV1.2.dll",
+    "dll": "CU.sKitchenV1.2.dll",
+    "assembly_csharp": true,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "com.MrMaker.CUsKitchen",
+      "name": "Casualties Unknown's Kitchen",
+      "version": "1.2.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "MrMaker875/Casualties_Unknown_UnchippedToggles": {
+  "description": "Mod that adds toggles to the Unchipped mode, allowing you to remove a mechanic in Unchipped that you dislike.",
+  "pushed": "2026-05-06",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "Release",
+  "assets": [
+   "CAS_UUnchippedToggles.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CAS_UUnchippedToggles.dll",
+    "dll": "CAS_UUnchippedToggles.dll",
+    "assembly_csharp": true,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "MrMaker.CAS_UUnchippedToggles",
+      "name": "CAS_UUnchippedToggles",
+      "version": "0.1.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "MrPi13/Pi-s-Condensed-Crafting": {
+  "description": "A Casualties unknown Mod using CUCoreLib to concatenate crafting recipes, compatible with QoL unknown and Better Crafting Logic",
+  "pushed": "2026-08-09",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "CUCoreLib"
+  ],
+  "release": "release",
+  "assets": [
+   "PisCondensedCrafting.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "PisCondensedCrafting.dll",
+    "dll": "PisCondensedCrafting.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript"
+    ],
+    "plugins": [
+     {
+      "guid": "MrPi13.PisCondensedCrafting",
+      "name": "Pi's Condensed Crafting",
+      "version": "09.08.26"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "NaeNaeTart/Interactive-Expie": {
+  "description": "Interact with your expie like a pet: lightly tug on body parts and pet him! Highly physiological and responsive BepInEx mod for Casualties: Unknown.",
+  "pushed": "2026-06-20",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": "v1.0.2",
+  "assets": [
+   "ExpiePettingMod.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "ExpiePettingMod.dll",
+    "dll": "ExpiePettingMod.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "MoodleManager"
+    ],
+    "plugins": [
+     {
+      "guid": "expiepettingmod.casualtiesunknown.mod",
+      "name": "Expie Petting and Interaction",
+      "version": "1.0.2"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Orin8168/CU-Poster": {
+  "description": "Source code for my poster mod for Casualties: Unknown",
+  "pushed": "2026-09-16",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "1.0.0",
+  "assets": [
+   "Poster.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "Poster.dll",
+    "dll": "Poster.dll",
+    "assembly_csharp": true,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "org.seedoflight.poster",
+      "name": "Poster",
+      "version": "1.0.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Orsoniks/scavgame-locale": {
+  "description": "Locale stuff for the scav game",
+  "pushed": "2026-11-12",
+  "stars": 211,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "OzzySpaghettiTeam/ScavTemplate": {
+  "description": "",
+  "pushed": "2026-06-15",
+  "stars": 2,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "Paili-16/Scav-Prototype-Avary-Skins-": {
+  "description": "Avary (Avali) Was changed Player skins for Casualties Unknown.",
+  "pushed": "2026-02-21",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "Paili-16/Scav-Prototype-Expie-Skins-": {
+  "description": "Expie (V2) Was changed Player skins for Casualties Unknown.",
+  "pushed": "2026-02-22",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "Paili-16/Scav-Prototype-Spiky-Skins-": {
+  "description": "Spiky (Expie) Was changed Player skins for Casualties Unknown.",
+  "pushed": "2026-02-22",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "PintTheDragon/MassiveCasualties": {
+  "description": "",
+  "pushed": "2026-07-08",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "0.0.3",
+  "assets": [
+   "MassiveCasualties.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "MassiveCasualties.zip",
+    "dll": "MassiveCasualties/MassiveCasualties.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript",
+     "GunScript"
+    ],
+    "plugins": [
+     {
+      "guid": "pintthedragon.massivecasualties",
+      "name": "Massive Casualties",
+      "version": "0.0.3"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "PlumeIS/PlzDontLeaveMe": {
+  "description": "A Plugin in Casualties: Unknown powered by BepInEx, protecting your dying expie.",
+  "pushed": "2026-06-01",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "ReplayDEVYT/FrostbiteMod": {
+  "description": "Adds custom effects for temperature.",
+  "pushed": "2026-08-03",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "RikuTheKiller/BetterVoiceChat": {
+  "description": "A mod for Casualties: Unknown that improves multiplayer voice chat by adding extra VC audio processing features like background noise suppression and perceptual mic volume control",
+  "pushed": "2026-07-25",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "Rkatsiteli1/EFT-Casualties-Unknown-Life-Overhaul": {
+  "description": "本mod旨在添加来自逃离塔科夫（EFT）中的饮食，物品，药品等",
+  "pushed": "2026-06-25",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "RobinMitina/casualties-unknown-st1": {
+  "description": "CustomSprites slot st1 for Casualties Unknown (BepInEx): sprites, plugin sources, Cursor pipeline.",
+  "pushed": "2026-08-15",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "SIGFAI/cu-hornet": {
+  "description": "Hornet in Casualties: Unknown by Madgamer98, packaged for one-click install in the SIGF app. Original: https://github.com/madgamer98/CU-Hornet",
+  "pushed": "2026-10-07",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:props",
+   "CasualtiesUnknown_Data"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "SapporoKami/ScavButtIO": {
+  "description": "Buttplug.io compatibility for Casualties Unkown",
+  "pushed": "2026-06-27",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "SgnShayrma/Scav-flora": {
+  "description": "A casualties unknown themed mod for rimworld.",
+  "pushed": "2026-09-30",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "Sharkmare/CU-size-mod": {
+  "description": "Mod that lets you resize yourself aand others in cassualti unknown",
+  "pushed": "2026-11-10",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "Sharkmare/CasualtiesCharacters-loader": {
+  "description": "A Casulaties Unknown Mod that enables loading of additional character with their own traits",
+  "pushed": "2026-11-11",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "Shinkudaisuki/ContainerTweaksPlugin": {
+  "description": "ContainerTweaks is a BepInEx plugin for Casualties: Unknown Demo that improves the container UI.",
+  "pushed": "2026-06-27",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": "v1.4.0",
+  "assets": [
+   "ContainerTweaks.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "ContainerTweaks.dll",
+    "dll": "ContainerTweaks.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "GunScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.user.containertweaks",
+      "name": "ContainerTweaks Plugin",
+      "version": "1.4.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Shinkudaisuki/Escape-From-Casualties-Plugin": {
+  "description": "",
+  "pushed": "2026-06-15",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v1.0.0",
+  "assets": [
+   "EscapeFromCasualties.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "EscapeFromCasualties.zip",
+    "dll": "EscapeFromCasualties/EscapeFromCasualtiesInjectors.dll",
+    "assembly_csharp": true,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "com.user.escapefromcasualties",
+      "name": "Escape From Casualties Plugin",
+      "version": "1.0.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "SixtyEightExtremeWeathers/CUButt": {
+  "description": "Casualties: Unknown buttplug support mod (via Intiface Central)",
+  "pushed": "2026-09-11",
+  "stars": 2,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "SkyeCA/CUShocker": {
+  "description": "An OpenShock mod for Casualties: Unknown",
+  "pushed": "2026-11-12",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "StreamWind114514/Casualties-Unknown-Simplified-Chinese-Wiki": {
+  "description": "scavprototype 维基简中翻译补丁 - 由冷白喵qwq提供，StreamWind114514代传",
+  "pushed": "2026-07-07",
+  "stars": 42,
+  "fork": false,
+  "archived": true,
+  "template": null,
+  "signals": [
+   "scavprototype"
+  ],
+  "release": "v1.7.5",
+  "assets": [
+   "WC1.7.5.json"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "SygeroBR/casualties-unknown-PT-BR-PAGO": {
+  "description": "isso é uma tradução de casualties unknown pra portugues brasileiro (PT-BR) feito com ajuda de IA como eu tava ansioso pra jogar eu n tava conseguindo esperar e resolvi eu mesmo fazer e resolvi disponibilizar pra baixar. Pode conter erros mas espero que gostem",
+  "pushed": "2026-11-10",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "topic:casualties-unknown",
+   "topic:casualties-unknown-mod"
+  ],
+  "release": "casualties_unknownPTBR",
+  "assets": [
+   "Casualties.unknown.PT-BR.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "Syrupyt/Casualties-Unknown-External-Mod-Manager": {
+  "description": "An externally managed mod manager for the game Casualties Unknown. Looks in the Plugins folder for Bepinex for mods and modfolders, and creates an info.json and a unusedMods folder for disabled mods. Has a feature for organizing mods, defining them, and customizable presets",
+  "pushed": "2026-09-22",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": "winv1",
+  "assets": [
+   "CUMMgr-winV1.exe"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "TemperedBaku/CasualtiesUnknown-QoLChinesePatch": {
+  "description": "Chinese localization patch for QoL Unknown mod, compatible with Casualties Unknown Demo v7.0.1 / QoL Unknown 1.0.4.5.",
+  "pushed": "2026-06-28",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod",
+   "casualtiesunknown"
+  ],
+  "release": "v0.10.14",
+  "assets": [
+   "QoL.Unknown.Chinese.Patch.v0.10.14.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "QoL.Unknown.Chinese.Patch.v0.10.14.zip",
+    "dll": "QoLChinesePatch\\QoLChinesePatch.Bootstrap.dll",
+    "assembly_csharp": false,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "aaa.casualtiesunknown.qolchinesepatch.bootstrap",
+      "name": "QoL Unknown Chinese Patch Bootstrap",
+      "version": "0.10.14"
+     }
+    ]
+   },
+   {
+    "asset": "QoL.Unknown.Chinese.Patch.v0.10.14.zip",
+    "dll": "QoLChinesePatch\\QoLChinesePatch.dll",
+    "assembly_csharp": false,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "casualtiesunknown.qolchinesepatch",
+      "name": "QoL Unknown Chinese Patch",
+      "version": "0.10.14"
+     }
+    ]
+   }
+  ],
+  "verdict": "check by hand"
+ },
+ "TemperedBaku/KrokMPChineseSupplement": {
+  "description": "Simplified Chinese supplement translation patch for KrokMP / CO-OP MOD for Casualties Unknown Demo.",
+  "pushed": "2026-10-01",
+  "stars": 9,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v0.1.36",
+  "assets": [
+   "KrokMPChineseSupplement_v0.1.36_Beta.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "KrokMPChineseSupplement_v0.1.36_Beta.zip",
+    "dll": "KrokMPChineseSupplement\\KrokMPChineseSupplement.dll",
+    "assembly_csharp": false,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "casualtiesunknown.krokmpchinesesupplement",
+      "name": "KrokMP Chinese Supplement",
+      "version": "0.1.36"
+     }
+    ]
+   }
+  ],
+  "verdict": "check by hand"
+ },
+ "TheFakeFew/MultiplayerSpriteReplacer": {
+  "description": "https://www.nexusmods.com/scavprototype/mods/74",
+  "pushed": "2026-05-21",
+  "stars": 3,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "scavprototype"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "TmN09/casualties-unknown_test": {
+  "description": "It´s a little test mod, so I can get used to modding Casualties: Unknown with CUCoreLib.",
+  "pushed": "2026-07-31",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": "jimmyking9999999/CCLScavTemplate",
+  "signals": [
+   "casualties unknown mod",
+   "CUCoreLib"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "VeryCoolMike/scav-mod-manager": {
+  "description": "An r2modman-style mod manager for Casualties: Unknown / Scav Prototype — entirely built by AI (Claude).",
+  "pushed": "2026-07-07",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v0.1.6",
+  "assets": [
+   "latest.json",
+   "Scav-Mod-Manager_v0.1.6_x64_portable.exe",
+   "Scav.Mod.Manager-0.1.6-1.x86_64.rpm",
+   "Scav.Mod.Manager-0.1.6-1.x86_64.rpm.sig",
+   "Scav.Mod.Manager_0.1.6_amd64.AppImage",
+   "Scav.Mod.Manager_0.1.6_amd64.AppImage.sig",
+   "Scav.Mod.Manager_0.1.6_amd64.deb",
+   "Scav.Mod.Manager_0.1.6_amd64.deb.sig",
+   "Scav.Mod.Manager_0.1.6_x64_en-US.msi",
+   "Scav.Mod.Manager_0.1.6_x64_en-US.msi.sig"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "Voxeles/CasualtiesTogetherRandomHostTools": {
+  "description": "Adds various commands for Hosts for Casualties: Unknown",
+  "pushed": "2026-10-29",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v0.2.5",
+  "assets": [
+   "CasualtiesTogetherRandomHostTools.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CasualtiesTogetherRandomHostTools.dll",
+    "dll": "CasualtiesTogetherRandomHostTools.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript",
+     "WorldGeneration",
+     "FluidManager"
+    ],
+    "plugins": [
+     {
+      "guid": "cump.random.host.tools",
+      "name": "CasualtiesTogetherRandomHostTools",
+      "version": "0.2.5"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Voxeles/CasualtiesTogetherWhisper": {
+  "description": "A mod adding close-range chatting to the Casualties: Unknown Multiplayer",
+  "pushed": "2026-10-25",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v1.1.0",
+  "assets": [
+   "CasualtiesTogetherWhisper.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CasualtiesTogetherWhisper.zip",
+    "dll": "CasualtiesTogetherWhisper.dll",
+    "assembly_csharp": true,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "cump.whispermod",
+      "name": "CasualtiesTogetherWhisper",
+      "version": "1.1.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "Voxeles/CasualtiesUsableSprayBottle": {
+  "description": "Casualties: Unknown usable spray bottle mod",
+  "pushed": "2026-09-27",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v1.0.0",
+  "assets": [
+   "CasualtiesUsableSprayBottle.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CasualtiesUsableSprayBottle.dll",
+    "dll": "CasualtiesUsableSprayBottle.dll",
+    "assembly_csharp": true,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "vee.usable.spray.bottle",
+      "name": "CasualtiesUsableSprayBottle",
+      "version": "1.0.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "X1A0CA1/cu_cn_locale_enhanced_utils": {
+  "description": "",
+  "pushed": "2026-06-06",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "XenithMusic/Minibuilder": {
+  "description": "A Casualties: Unknown modding library that makes minigames easier to make.",
+  "pushed": "2026-08-20",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "0.1.0",
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "XeronOwO/Casualties-Unknown-Online": {
+  "description": "Multiplayer co‑op mod for Casualties: Unknown",
+  "pushed": "2026-11-12",
+  "stars": 4,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "XeronOwO/Just-Unknown-Characters": {
+  "description": "Pinyin search for the Casualties Unknown crafting menu, inspired by Just Enough Characters.",
+  "pushed": "2026-07-05",
+  "stars": 3,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "topic:casualties-unknown"
+  ],
+  "release": "1.0.1",
+  "assets": [
+   "JustUnknownCharacters.dll",
+   "JustUnknownCharacters.pdb"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "JustUnknownCharacters.dll",
+    "dll": "JustUnknownCharacters.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera"
+    ],
+    "plugins": [
+     {
+      "guid": "JustUnknownCharacters",
+      "name": "JustUnknownCharacters",
+      "version": "1.0.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "alphy228/Casualties-Unknown-googletranslated-lfm-2.5-350m-model-because-its-faster": {
+  "description": "elite slop",
+  "pushed": "2026-04-12",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "atalantisalt03/CU-SlidersUnlocker": {
+  "description": "Mod for Casualties Unknown (v7.0.1 demo)",
+  "pushed": "2026-07-09",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "release4",
+  "assets": [
+   "UnlockedSliders.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "UnlockedSliders.zip",
+    "dll": "UnlockedSliders.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "ConsoleScript"
+    ],
+    "plugins": [
+     {
+      "guid": "kef.casualtiesunknown.unlockedsliders.dependencywarning",
+      "name": "Unlocked Sliders Dependency Warning",
+      "version": "0.2.16"
+     },
+     {
+      "guid": "kef.casualtiesunknown.unlockedsliders",
+      "name": "Unlocked Sliders",
+      "version": "0.2.16"
+     }
+    ]
+   },
+   {
+    "asset": "UnlockedSliders.zip",
+    "dll": "KefPluginRuntime.dll",
+    "assembly_csharp": false,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "kef.casualtiesunknown.pluginruntime",
+      "name": "Kef Plugin Runtime",
+      "version": "0.1.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "cardenaspete19-alt/scavprototypegamesus": {
+  "description": " a port",
+  "pushed": "2026-03-01",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "scavprototype"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "cardenaspete19-alt/scavprototypethegame": {
+  "description": " a port",
+  "pushed": "2026-03-01",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "scavprototype"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "cetteon/NeuralBoosterFix": {
+  "description": "Casualties: Unknown mod that prevents additional neural boosters from obliterating your eyes.",
+  "pushed": "2026-04-22",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod"
+  ],
+  "release": "v1.1.1",
+  "assets": [
+   "NeuralBoosterFix.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "NeuralBoosterFix.dll",
+    "dll": "NeuralBoosterFix.dll",
+    "assembly_csharp": true,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "com.cetteon.casu.neuralboosterfix",
+      "name": "NeuralBooster Fix",
+      "version": "1.1.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "cetteon/NoDemoText": {
+  "description": "Casualties: Unknown mod that removes the annoying demo text from the top of the screen.",
+  "pushed": "2026-04-22",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v1.0.0",
+  "assets": [
+   "NoDemoText.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "NoDemoText.dll",
+    "dll": "NoDemoText.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "GlobalDark"
+    ],
+    "plugins": [
+     {
+      "guid": "com.cetteon.casu.nodemotext",
+      "name": "No Demo Text",
+      "version": "1.0.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "cheesycatk-pixel/LuaLoader-CasualtiesUnknown": {
+  "description": "LuaLoader for the game 'Casualties Unknown'",
+  "pushed": "2026-08-26",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "creaturefeaturelarry/casualties-together": {
+  "description": "Online Multiplayer Co-op mod for game \"Casualties: Unknown\"",
+  "pushed": "2026-11-11",
+  "stars": 500,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:props",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod",
+   "topic:casualties-unknown"
+  ],
+  "release": "v5.5.0",
+  "assets": [
+   "MPMod_5.4.1_demo7.0.1_bepinex5.4.23.5.zip",
+   "MPMod_5.5.0_fullgame1.0_bepinex5.4.23.5.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "MPMod_5.4.1_demo7.0.1_bepinex5.4.23.5.zip",
+    "dll": "mod/BepInEx/plugins/Together/CasualtiesMP.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "GlobalDark",
+     "FluidManager",
+     "MoodleManager",
+     "TutorialHandler",
+     "TraderScript",
+     "MinigameBase",
+     "PauseHandler",
+     "SpikeStabberScript"
+    ],
+    "plugins": [
+     {
+      "guid": "CasualtiesMP",
+      "name": "Together",
+      "version": "5.4.1"
+     }
+    ]
+   },
+   {
+    "asset": "MPMod_5.4.1_demo7.0.1_bepinex5.4.23.5.zip",
+    "dll": "mod/BepInEx/plugins/Together/Multiupdater.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript"
+    ],
+    "plugins": [
+     {
+      "guid": "dannad.krmultiupdater",
+      "name": "multiupdater",
+      "version": "0.0.1"
+     }
+    ]
+   },
+   {
+    "asset": "MPMod_5.5.0_fullgame1.0_bepinex5.4.23.5.zip",
+    "dll": "mod/BepInEx/plugins/Together/CasualtiesMP.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "GlobalDark",
+     "FluidManager",
+     "MoodleManager",
+     "TutorialHandler",
+     "TraderScript",
+     "MinigameBase",
+     "PauseHandler",
+     "SpikeStabberScript"
+    ],
+    "plugins": [
+     {
+      "guid": "CasualtiesMP",
+      "name": "Together",
+      "version": "5.5.0"
+     }
+    ]
+   },
+   {
+    "asset": "MPMod_5.5.0_fullgame1.0_bepinex5.4.23.5.zip",
+    "dll": "mod/BepInEx/plugins/Together/Multiupdater.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript"
+    ],
+    "plugins": [
+     {
+      "guid": "dannad.krmultiupdater",
+      "name": "multiupdater",
+      "version": "0.0.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "danxnader/SCAB": {
+  "description": "",
+  "pushed": "2025-10-07",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "dappermint/winecx-gptk": {
+  "description": "ci build of a gptk-capable wine runtime for the whisky fork, from crossover 25 sources",
+  "pushed": "2026-11-12",
+  "stars": 8,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "runtime-v4.8.1",
+  "assets": [
+   "Libraries.tar.gz",
+   "Libraries.tar.gz.sha256",
+   "WhiskyWineVersion.plist"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "ddsadas316-create/CasualtiesUnknown-RU": {
+  "description": "Русский перевод Casualties: Unknown (бета)",
+  "pushed": "2026-11-12",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": "v1.0-beta",
+  "assets": [
+   "RU.json"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "dfgger433/FastAmmoLoader": {
+  "description": "一个CasualtiesUnknown的自动装弹mod",
+  "pushed": "2026-06-29",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": "V1.2",
+  "assets": [
+   "FastAmmoLoader.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "FastAmmoLoader.dll",
+    "dll": "FastAmmoLoader.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "GunScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.fastammoloader.casualtiesunknown",
+      "name": "快速装弹",
+      "version": "1.2.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "dogederp/CasultiesUnknown_Player-sprite-replacer": {
+  "description": "A mod for Casulties Unknown. This mod makes it possible to change the player sprite without changing the assets file using BepInEx.",
+  "pushed": "2026-11-11",
+  "stars": 10,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v2.0.0",
+  "assets": [
+   "Player-sprite-replacer-v2.0.0_plugins.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "Player-sprite-replacer-v2.0.0_plugins.zip",
+    "dll": "plugins/body_sprite_replacer.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "WoundView"
+    ],
+    "plugins": [
+     {
+      "guid": "com.yourname.spritereplacer",
+      "name": "Sprite Replacer",
+      "version": "2.0.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "doubleduoYT/CU_Haptics": {
+  "description": "Haptic Feedback Mod for Casualties: Unknown.",
+  "pushed": "2026-09-22",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v1.0.0",
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "doubleduoYT/CasualtiesUnknown-WebGL": {
+  "description": "A HTML5(WebGL) Port of Casualties: Unknown.",
+  "pushed": "2026-10-22",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": "v12.4.2-webgl",
+  "assets": [
+   "CasualtiesUnknown-WebGL-release.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "doubleduoYT/TextFX-Unknown": {
+  "description": "Text Effects mod for Casualties: Unknwown",
+  "pushed": "2026-11-08",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "drxsgd/unknown-casualties-mod-installer": {
+  "description": "一个便捷的mod安装器,使未知伤亡的mod安装更加简便,十分适合小白",
+  "pushed": "2026-10-03",
+  "stars": 4,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "2.3",
+  "assets": [
+   "wzsw_mod_v2.3.1.exe"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "dumplingsup/casualties-unknown-wayfarer": {
+  "description": "Wayfarer modular mech mod and reproducible mod development toolkit for Casualties: Unknown. Development baseline.",
+  "pushed": "2026-11-12",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx",
+   "topic:casualties-unknown"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "frankea/Whisky": {
+  "description": "Active community fork of the archived whisky-app/whisky — a modern Wine wrapper for macOS built with SwiftUI",
+  "pushed": "2026-11-12",
+  "stars": 1083,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "app-v3.8.0",
+  "assets": [
+   "Whisky-3.8.0.dmg"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "fssdyql/Casualties-Unknown-Text-Tweaks": {
+  "description": "一个未知伤亡的mod,用于修复液体说明框溢出的问题以及增加液体效果自动计算功能",
+  "pushed": "2026-06-28",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod"
+  ],
+  "release": "0.1.1",
+  "assets": [
+   "01.XML",
+   "mod.7z",
+   "TooltipFixPlugin.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "TooltipFixPlugin.dll",
+    "dll": "TooltipFixPlugin.dll",
+    "assembly_csharp": true,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "com.yourname.tooltipfix",
+      "name": "Tooltip Display Fix",
+      "version": "0.1.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "fssdyql/CasualtiesUnknown-SimplifiedChinese-FlowSync": {
+  "description": "基于官方翻译库深度优化的《未知伤亡》简体中文汉化包",
+  "pushed": "2026-06-27",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": "v0.1.7",
+  "assets": [
+   "FS-zh-CN.json"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "furrybenzhi/benzhi": {
+  "description": "",
+  "pushed": "2026-07-08",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data"
+  ],
+  "release": "v1.0",
+  "assets": [
+   "EXP._.exe"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "harry0805/casualties-together-addons": {
+  "description": "",
+  "pushed": "2026-11-12",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "hmm1313133/CUTarkovMedicalMod": {
+  "description": "",
+  "pushed": "2026-09-28",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v0.4.6",
+  "assets": [
+   "CUTarkovMedicalMod_v0.4.6.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CUTarkovMedicalMod_v0.4.6.zip",
+    "dll": "CUTarkovMedicalMod.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "MoodleManager",
+     "GunScript",
+     "WoundView",
+     "TraderScript",
+     "MinigameBase"
+    ],
+    "plugins": [
+     {
+      "guid": "com.yourname.cu.tarkovmedicalmod",
+      "name": "Casualties: Unknown - Tarkov-Style Medical Mod",
+      "version": "0.4.6"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "insanity-49/Ins-casualties-unknown-skin": {
+  "description": "ins for casualties unknown, he's usable in any skin mod really",
+  "pushed": "2026-05-24",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "insanity-49/casualties-unknown-INsanity-skin": {
+  "description": "mod for casualties unknown, adds my character INsanity_cat as a skin. made for https://github.com/05126619z/ChangeSkin",
+  "pushed": "2026-04-08",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "insanity-49/casualties-unknown-Mio-skin": {
+  "description": "casualties unknown skin mod adding my buddy mio into game. should be used for https://github.com/05126619z/ChangeSkin",
+  "pushed": "2026-04-08",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "insanity-49/casualties-unknown-bstrd-corru-observer-skin": {
+  "description": "skin for casualties unknown, uses this mod, https://github.com/05126619z/ChangeSkin  just plug this file into the resource folder and your good to go!",
+  "pushed": "2026-06-14",
+  "stars": 3,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "insanity-49/casualties-unknown-skin-sebastiansolace": {
+  "description": "mod for casualties unknown- with my version of sebastian solace in it.",
+  "pushed": "2026-04-08",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "itsBuggingMe/Casualties-Chained-Together": {
+  "description": "Mod for Casualties Unknown that lets you chain people together",
+  "pushed": "2026-07-12",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v0.1.0",
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "jfmherokiller/BellyCarry": {
+  "description": "BellyCarry multiplayer belly visual mod for Casualties: Unknown",
+  "pushed": "2026-09-12",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "net.cucorelib",
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "jfmherokiller/CasualtiesUnknown-Buddha": {
+  "description": "Buddha health protection mod for Casualties Unknown Demo with Casualties Together multiplayer support",
+  "pushed": "2026-09-12",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod",
+   "casualtiesunknown"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "jfmherokiller/NoTimeLimit": {
+  "description": "NoTimeLimit mod for Casualties: Unknown",
+  "pushed": "2026-09-12",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "net.cucorelib",
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "jfmherokiller/casualties-inflation": {
+  "description": "Body-inflation gameplay mod for Casualties: Unknown (BepInEx 5 / CUCoreLib) - air buoyancy, liquid container, temperature, pooltoy/robot presets, in-world sources",
+  "pushed": "2026-09-12",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx",
+   "CUCoreLib"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "jimmyking9999999/CU-Custom-Structures": {
+  "description": "BepInEx mod for Casualties: Unknown, adding support for custom user-generated structures ",
+  "pushed": "2026-11-12",
+  "stars": 11,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": "v1.3.0",
+  "assets": [
+   "Custom.Structures.dll",
+   "Custom.Structures.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "Custom.Structures.dll",
+    "dll": "Custom.Structures.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript",
+     "GlobalDark",
+     "FluidManager",
+     "TraderScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.Jimmyking.morestructures",
+      "name": "Custom Structures",
+      "version": "1.3.0"
+     }
+    ]
+   },
+   {
+    "asset": "Custom.Structures.zip",
+    "dll": "Custom Structures.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript",
+     "GlobalDark",
+     "FluidManager",
+     "TraderScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.Jimmyking.morestructures",
+      "name": "Custom Structures",
+      "version": "1.3.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "jimmyking9999999/CUCoreLib": {
+  "description": "A definitive open-source modding library for Casualties: Unknown.",
+  "pushed": "2026-11-11",
+  "stars": 30,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\"",
+   "CUCoreLib",
+   "topic:casualties-unknown"
+  ],
+  "release": "v1.1",
+  "assets": [
+   "CUCoreLib.dll",
+   "CUCoreLib.xml"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CUCoreLib.dll",
+    "dll": "CUCoreLib.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "ConsoleScript",
+     "PreRunScript",
+     "FluidManager",
+     "MoodleManager",
+     "GunScript",
+     "WoundView",
+     "TutorialHandler",
+     "TraderScript",
+     "MinigameBase"
+    ],
+    "plugins": [
+     {
+      "guid": "net.cucorelib",
+      "name": "CUCoreLib",
+      "version": "1.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "jimmyking9999999/Metadata-generator": {
+  "description": "Metadata generator for Casualties Manageable.",
+  "pushed": "2026-11-12",
+  "stars": 4,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "net.cucorelib"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "jimmyking9999999/QoL-Unknown": {
+  "description": "Quality of Life & Discord Rich Presence Mod for Casualties: Unknown",
+  "pushed": "2026-11-12",
+  "stars": 82,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod"
+  ],
+  "release": "v1.1.2",
+  "assets": [
+   "QoL.Unknown.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "QoL.Unknown.dll",
+    "dll": "QoL.Unknown.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript",
+     "GlobalDark",
+     "FluidManager",
+     "WoundView",
+     "TutorialHandler",
+     "TraderScript",
+     "MinigameBase",
+     "PauseHandler",
+     "SoundCannon"
+    ],
+    "plugins": [
+     {
+      "guid": "org.bepinex.plugins.qol_unknown",
+      "name": "QoL Unknown",
+      "version": "1.1.2"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "kaemori/Randomness-Known": {
+  "description": "INDEV // the universe's future is in your paws. lets choose the right path. (game: casualties: unknown)",
+  "pushed": "2026-11-10",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "topic:casualties-unknown",
+   "topic:casualties-unknown-mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "limeroblox/Casualties-Unknown-Customchar-TUT": {
+  "description": "A tutorial on how to mod a character into C:U, if the owner of the game wants this repo taken down, I will take it down",
+  "pushed": "2026-02-21",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "lingxingmiao/Translator-Minecraft": {
+  "description": "使用大语言模型来翻译 Minecraft与CasualtiesUnknown 中的各种内容",
+  "pushed": "2026-11-12",
+  "stars": 7,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualtiesunknown"
+  ],
+  "release": "TranslatorMinecraft.V2.1.3",
+  "assets": [
+   "TranslatorMCPServer.exe"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "lyn12233/notetaking": {
+  "description": "",
+  "pushed": "2026-11-07",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "madgamer98/CU-Hornet": {
+  "description": "Passthrough mod for Silksong and Casualties Unknown - Play as Hornet in CU",
+  "pushed": "2026-10-04",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:props",
+   "CasualtiesUnknown_Data",
+   "casualties unknown mod"
+  ],
+  "release": "v0.1.0",
+  "assets": [
+   "HornetExporter.dll",
+   "HornetInCasualties.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "HornetExporter.dll",
+    "dll": "HornetExporter.dll",
+    "assembly_csharp": true,
+    "game_types": [],
+    "plugins": [
+     {
+      "guid": "dev.cuhornet.silksong.exporter",
+      "name": "Hornet Exporter",
+      "version": "0.1.0"
+     }
+    ]
+   },
+   {
+    "asset": "HornetInCasualties.dll",
+    "dll": "HornetInCasualties.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "PreRunScript",
+     "WorldGeneration",
+     "TutorialHandler"
+    ],
+    "plugins": [
+     {
+      "guid": "dev.cuhornet.hornetincasualties",
+      "name": "Hornet in Casualties",
+      "version": "0.6.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "maple-sword/OptimisedCraftingSystem": {
+  "description": "a mod for casualties:unknown",
+  "pushed": "2026-10-30",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v1.1.0",
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "maximateur/MoodReimagined": {
+  "description": "Github for the source code of the Mood Reimagined mod from Casualties Unknown",
+  "pushed": "2026-09-20",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "mdoe123/Casualties-Unknown-QuickMenu": {
+  "description": "A Casualties-Unknown  Quick Command Menu Mod .一个未知死亡快速命令菜单模组",
+  "pushed": "2026-11-12",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "topic:casualties-unknown",
+   "topic:casualties-unknown-mod"
+  ],
+  "release": "1.1.0",
+  "assets": [
+   "QuickMenu.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "QuickMenu.dll",
+    "dll": "QuickMenu.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript"
+    ],
+    "plugins": [
+     {
+      "guid": "local.casualties.quickmenu",
+      "name": "Casualties Quick Menu",
+      "version": "1.1.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "mint-hk/Scav.ExpiesCurse": {
+  "description": "",
+  "pushed": "2026-07-01",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v0.1.3",
+  "assets": [
+   "install-expies-curse.cmd",
+   "Scav.ExpiesCurse.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "Scav.ExpiesCurse.dll",
+    "dll": "Scav.ExpiesCurse.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "WorldGeneration",
+     "MoodleManager"
+    ],
+    "plugins": [
+     {
+      "guid": "com.mint-hk.scav.expiescurse",
+      "name": "Scav.ExpiesCurse",
+      "version": "0.1.3"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "mint-hk/Scav.WorldSettingsHelper": {
+  "description": "",
+  "pushed": "2026-07-01",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v0.1.1",
+  "assets": [
+   "Scav.WorldSettingsHelper.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "Scav.WorldSettingsHelper.dll",
+    "dll": "Scav.WorldSettingsHelper.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PreRunScript",
+     "WorldGeneration"
+    ],
+    "plugins": [
+     {
+      "guid": "com.mint-hk.scav.worldsettingshelper",
+      "name": "Scav.WorldSettingsHelper",
+      "version": "0.1.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "molten-basalt/CUResprite": {
+  "description": "",
+  "pushed": "2026-07-07",
+  "stars": 5,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v1.1.1",
+  "assets": [
+   "CUResprite-Full.zip",
+   "CUResprite-Lite.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CUResprite-Full.zip",
+    "dll": "CUResprite.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "WorldGeneration"
+    ],
+    "plugins": [
+     {
+      "guid": "moltenbasalt.curesprite",
+      "name": "Casualties Unknown Resprite",
+      "version": "1.1.0"
+     }
+    ]
+   },
+   {
+    "asset": "CUResprite-Lite.zip",
+    "dll": "CUResprite.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "WorldGeneration"
+    ],
+    "plugins": [
+     {
+      "guid": "moltenbasalt.curesprite",
+      "name": "Casualties Unknown Resprite",
+      "version": "1.1.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "mortarroad/casualties-haptics-mod": {
+  "description": "A vibrator mod for Casualties: Unknown (based on Buttplug.io)",
+  "pushed": "2026-06-14",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "mouse114514/CU-MCP-Bridge": {
+  "description": "BepInEx mod + Python MCP server for controlling Casualties Unknown via AI assistants",
+  "pushed": "2026-09-07",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx",
+   "topic:casualties-unknown"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "mouse114514/CuBlocky": {
+  "description": "Scratch-style visual block editor for creating Casualties Unknown mods",
+  "pushed": "2026-10-19",
+  "stars": 4,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v0.2.2",
+  "assets": [
+   "CuBlocky-Server-linux-x64-v0.2.2.tar.gz",
+   "CuBlocky-v0.2.2.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "mouse114514/GlassM": {
+  "description": "Casualties Unknown ?????????? - Stream world generation performance mod (GlassM ??? / GlassX ???)",
+  "pushed": "2026-10-16",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v0.1.0",
+  "assets": [
+   "GlassM-v0.1.0.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "GlassM-v0.1.0.zip",
+    "dll": "GlassM.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "WorldGeneration",
+     "FluidManager",
+     "TraderScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.cu.glassm",
+      "name": "GlassM",
+      "version": "0.1.0"
+     }
+    ]
+   },
+   {
+    "asset": "GlassM-v0.1.0.zip",
+    "dll": "GlassX.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "WorldGeneration",
+     "FluidManager",
+     "TraderScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.cu.glassm",
+      "name": "GlassM",
+      "version": "0.1.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "mouse114514/MMMedical": {
+  "description": "Casualties Unknown — MMMedical tutorial course mod (BepInEx + Harmony)",
+  "pushed": "2026-07-18",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": "v1.0.5",
+  "assets": [
+   "MMMedical.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "MMMedical.dll",
+    "dll": "MMMedical.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "WorldGeneration",
+     "TutorialHandler"
+    ],
+    "plugins": [
+     {
+      "guid": "com.mmm.edical.world",
+      "name": "MMMedical",
+      "version": "1.0.5"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "naduvaha/GraphicMods": {
+  "description": "GraphicMods",
+  "pushed": "2026-10-11",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "topic:casualties-unknown"
+  ],
+  "release": "0.7.9",
+  "assets": [
+   "GraphicMods.7z"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "naduvaha/ModikDialog": {
+  "description": "ModikDialog By Staili",
+  "pushed": "2026-07-11",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "topic:casualties-unknown"
+  ],
+  "release": "0.1.0",
+  "assets": [
+   "ModikDialog.zip",
+   "qwen2.5-1.5b-instruct-q4_k_m-00001-of-00001.gguf",
+   "qwen2.5-3b-instruct-q4_k_m.gguf"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "naduvaha/ModikStreamer": {
+  "description": "ModikStreamer By Staili",
+  "pushed": "2026-10-11",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "topic:casualties-unknown"
+  ],
+  "release": "0.2.0",
+  "assets": [
+   "ModikStreamer.7z"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "naduvaha/ModikTranslate": {
+  "description": "ModikTranslate By Staili",
+  "pushed": "2026-10-11",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "topic:casualties-unknown"
+  ],
+  "release": "1.3.0",
+  "assets": [
+   "ModikTranslate.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "ModikTranslate.dll",
+    "dll": "ModikTranslate.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript"
+    ],
+    "plugins": [
+     {
+      "guid": "ModikTranslateByStaili",
+      "name": "ModikTranslate by Staili",
+      "version": "1.3.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "naduvaha/MultyModik": {
+  "description": "MultyModik by Staili",
+  "pushed": "2026-10-11",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "topic:casualties-unknown"
+  ],
+  "release": "1.5.3",
+  "assets": [
+   "MultyModikByStaili.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "MultyModikByStaili.dll",
+    "dll": "MultyModikByStaili.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "WoundView"
+    ],
+    "plugins": [
+     {
+      "guid": "MultyModikByStaili",
+      "name": "MultyModik by Staili",
+      "version": "1.5.3"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "naduvaha/NeurotraumaModik": {
+  "description": "NeurotraumaModik By Staili",
+  "pushed": "2026-10-11",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "topic:casualties-unknown"
+  ],
+  "release": "2.4.1",
+  "assets": [
+   "NeurotraumaModik.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "NeurotraumaModik.zip",
+    "dll": "NeurotraumaModikByStaili.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript",
+     "WorldGeneration",
+     "FluidManager",
+     "MoodleManager",
+     "GunScript",
+     "MinigameBase",
+     "SpikeStabberScript"
+    ],
+    "plugins": [
+     {
+      "guid": "NeurotraumaModikByStaili",
+      "name": "NeurotraumaModik by Staili",
+      "version": "2.4.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "naduvaha/ServerModLoader": {
+  "description": "ServerModLoader By Staili",
+  "pushed": "2026-10-11",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "topic:casualties-unknown"
+  ],
+  "release": "1.3.1",
+  "assets": [
+   "ServerModLoaderByStaili.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "ServerModLoaderByStaili.dll",
+    "dll": "ServerModLoaderByStaili.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "PreRunScript"
+    ],
+    "plugins": [
+     {
+      "guid": "ServerModLoaderByStaili",
+      "name": "ServerModLoader by Staili",
+      "version": "1.3.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "nomodev-xd/WobbleUnknown": {
+  "description": "",
+  "pushed": "2026-08-28",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v1.0.0.0",
+  "assets": [
+   "WobbleUnknown.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "WobbleUnknown.dll",
+    "dll": "WobbleUnknown.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "TraderScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.nomophobia.wobble-unknown",
+      "name": "Wobble Unknown",
+      "version": "1.0.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "purrfecto114-lgtm/HealthAutoArrange": {
+  "description": "Client-side Moodle sorting and reminders for Casualties: Unknown",
+  "pushed": "2026-09-30",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties: Unknown\" BepInEx",
+   "topic:casualties-unknown",
+   "topic:casualties-unknown-mod"
+  ],
+  "release": "v1.3.0",
+  "assets": [
+   "HealthAutoArrange-1.3.0-v701.zip",
+   "latest.txt"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "HealthAutoArrange-1.3.0-v701.zip",
+    "dll": "BepInEx/plugins/HealthAutoArrange/HealthAutoArrange.Plugin.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "MoodleManager"
+    ],
+    "plugins": [
+     {
+      "guid": "com.healthautoarrange.plugin",
+      "name": "Health Auto Arrange",
+      "version": "1.3.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "quackexclamationmark/Archipelago-Setup-Tool": {
+  "description": "A Tool made to help people who don't want to struggle with setting up games for Archipelago sessions. Supports AP Mods, APWorlds, PopTracker packs and even emulated games.",
+  "pushed": "2026-11-12",
+  "stars": 5,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v2.3.1",
+  "assets": [
+   "Archipelago.Setup.Tool.v2.3.1.zip",
+   "ArchipelagoSetupTool-Installer.exe"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "quilavad/CUShock": {
+  "description": "PiShock integration for Casualties: Unknown",
+  "pushed": "2026-07-06",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "1.0.0",
+  "assets": [
+   "CUShock.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CUShock.dll",
+    "dll": "CUShock.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera"
+    ],
+    "plugins": [
+     {
+      "guid": "CUShock",
+      "name": "CUShock",
+      "version": "1.0.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "qwertyundyabc-oss/SurvivalTimer": {
+  "description": "Casualties Unknown 存活倒计时 HUD 模组：实时预测剩余存活时间（BepInEx）",
+  "pushed": "2026-08-17",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": "v1.0.4",
+  "assets": [
+   "SurvivalTimer-v1.0.4.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "SurvivalTimer-v1.0.4.zip",
+    "dll": "SurvivalTimer.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "WorldGeneration"
+    ],
+    "plugins": [
+     {
+      "guid": "org.scavmod.survivaltimer",
+      "name": "Survival Timer 存活倒计时",
+      "version": "1.0.4"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "riflewings/CasingFix": {
+  "description": "Casualties: Unknown mod designed to make bullet casings not collide with themselves and other items, for my later pvp focused projects and minigame-oriented servers",
+  "pushed": "2026-06-22",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "rrrrrrrrrrrrrrrkkhhvv/DerbLib": {
+  "description": "",
+  "pushed": "2026-10-24",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "rushellxyz/NewFirearms": {
+  "description": "A BepInEx mod-loader to add new firearms for Casualties Unknown",
+  "pushed": "2026-11-12",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx",
+   "topic:casualties-unknown"
+  ],
+  "release": "1.6.5",
+  "assets": [
+   "NewFirearms.1.6.5.MP4.zip",
+   "NewFirearms.1.6.5.MP5.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "NewFirearms.1.6.5.MP4.zip",
+    "dll": "NewFirearms.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "GlobalDark",
+     "GunScript",
+     "TutorialHandler",
+     "TraderScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.rushellxyz.newfirearms",
+      "name": "New Firearms",
+      "version": "1.6.5"
+     }
+    ]
+   },
+   {
+    "asset": "NewFirearms.1.6.5.MP4.zip",
+    "dll": "GunMinigame.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "GunScript",
+     "MinigameBase",
+     "PauseHandler"
+    ],
+    "plugins": [
+     {
+      "guid": "com.rushellxyz.gunminigame",
+      "name": "Gun Minigame",
+      "version": "0.4.0"
+     }
+    ]
+   },
+   {
+    "asset": "NewFirearms.1.6.5.MP5.zip",
+    "dll": "GunMinigame.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "GunScript",
+     "MinigameBase",
+     "PauseHandler"
+    ],
+    "plugins": [
+     {
+      "guid": "com.rushellxyz.gunminigame",
+      "name": "Gun Minigame",
+      "version": "0.4.0"
+     }
+    ]
+   },
+   {
+    "asset": "NewFirearms.1.6.5.MP5.zip",
+    "dll": "NewFirearms.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "GlobalDark",
+     "GunScript",
+     "TutorialHandler",
+     "TraderScript"
+    ],
+    "plugins": [
+     {
+      "guid": "com.rushellxyz.newfirearms",
+      "name": "New Firearms",
+      "version": "1.6.5"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "sevenworks2004/CU_online_Cursor": {
+  "description": "",
+  "pushed": "2026-10-17",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": "v1.0.0",
+  "assets": [
+   "OnlineCursor.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "OnlineCursor.dll",
+    "dll": "OnlineCursor.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "ConsoleScript",
+     "WorldGeneration"
+    ],
+    "plugins": [
+     {
+      "guid": "Seven.MultiPlayerCursor",
+      "name": "MultiPlayerCursor",
+      "version": "0.0.9"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "smertruffel/KrokMP": {
+  "description": "mp mod for casualties unknown",
+  "pushed": "2026-06-26",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "sol-long/CU-KeepMyAchievement": {
+  "description": "Keeps Steam achievements enabled in Casualties: Unknown. BepInEx 5 plugin, no strings attached.",
+  "pushed": "2026-11-10",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx",
+   "topic:casualties-unknown"
+  ],
+  "release": "v0.1.1",
+  "assets": [
+   "CU-KeepMyAchievement.dll"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CU-KeepMyAchievement.dll",
+    "dll": "CU-KeepMyAchievement.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "ConsoleScript"
+    ],
+    "plugins": [
+     {
+      "guid": "sol-long.cu.keepmyachievement",
+      "name": "CU-KeepMyAchievement",
+      "version": "0.1.1"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "ss2295981866/cu-installer": {
+  "description": "面向《Casualties Unknown》的 Android 安装与模组管理工具：游戏解压、BepInEx、语言包、存档备份与外观设置。",
+  "pushed": "2026-11-09",
+  "stars": 2,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": "v1.7",
+  "assets": [
+   "cuinstaller-1.7.apk"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "not a mod"
+ },
+ "steelbeam314/DrinksAndDrugs": {
+  "description": "Mod for Casualties: Unknown.",
+  "pushed": "2026-09-06",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "tacoon395/stimStogie": {
+  "description": "Adds a cigar to Casualties Unknown",
+  "pushed": "2026-10-15",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": "jimmyking9999999/CCLScavTemplate",
+  "signals": [
+   "CasualtiesUnknown_Data extension:targets",
+   "CasualtiesUnknown_Data",
+   "net.cucorelib",
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ },
+ "tigerLin0127/Casualties-Unknown-tigerLin_Custom_Trans": {
+  "description": "此为tigerLin对Casualities Unknown的个人汉化界面，更加风格化，同时集成许多新手友好设计，硬核游戏，软性讲解,关联：未知伤亡汉化，未知伤亡中文补丁",
+  "pushed": "2026-11-12",
+  "stars": 7,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "topic:casualties-unknown"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "uber5001/casualties-unknown-crafting-grid": {
+  "description": "Native crafting grid mod for Casualties: Unknown",
+  "pushed": "2026-11-11",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v0.4.0",
+  "assets": [
+   "CraftingGrid-0.4.0.sha256",
+   "CraftingGrid-0.4.0.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CraftingGrid-0.4.0.zip",
+    "dll": "BepInEx/plugins/CraftingGrid/CasualtiesUnknown.CraftingGrid.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera"
+    ],
+    "plugins": [
+     {
+      "guid": "uber5001.casualtiesunknown.craftinggrid",
+      "name": "Crafting Grid",
+      "version": "0.4.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "vector3dh/Casualties-unknown-Ollama-connector": {
+  "description": "a mod for connecting a ollama model to Casualties: unknown",
+  "pushed": "2026-10-23",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "CasualtiesUnknown_Data extension:csproj",
+   "CasualtiesUnknown_Data",
+   "\"Casualties Unknown Demo\"",
+   "casualties unknown mod"
+  ],
+  "release": "V0.2.1.1",
+  "assets": [
+   "Actions.cs",
+   "Actions2.cs",
+   "Agent.cs",
+   "AiSettings.cs",
+   "CasualtiesOllamaMod2.csproj",
+   "CasualtiesOllamaMod2.dll",
+   "GuiWindow.cs",
+   "MemoryStore.cs",
+   "MP.cs",
+   "MPX.cs",
+   "OllamaClient.cs",
+   "PathFinder.cs",
+   "Plugin.cs",
+   "Prompts.cs",
+   "README.md",
+   "Senser.cs",
+   "SenserExtra.cs"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "CasualtiesOllamaMod2.dll",
+    "dll": "CasualtiesOllamaMod2.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "WorldGeneration",
+     "FluidManager",
+     "MoodleManager",
+     "MinigameBase"
+    ],
+    "plugins": [
+     {
+      "guid": "com.vector.casualties.ollama2",
+      "name": "Casualties Ollama Agent v2",
+      "version": "0.2.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "vivoyounger-glitch/VespicMM": {
+  "description": "A simple and lightweight mod manager for casualties: unknown",
+  "pushed": "2026-06-01",
+  "stars": 5,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v1.0.0",
+  "assets": [
+   "VespicMM.Release.v1.0.0.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [],
+  "verdict": "check by hand"
+ },
+ "vtloader/CUOpenMP": {
+  "description": "Another multiplayer mod for Casualties Unknown",
+  "pushed": "2026-10-02",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "waltmck/propnix": {
+  "description": "Declarative proprietary apps, packaged with Nix",
+  "pushed": "2026-11-10",
+  "stars": 6,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "\"Casualties Unknown Demo\""
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "winddramon/VforWhining": {
+  "description": "A Casualties: Unknown mod to make your expie whining by pressing V",
+  "pushed": "2026-06-29",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": "v1.1.0",
+  "assets": [
+   "VforWhining.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "VforWhining.zip",
+    "dll": "VforWhining.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera"
+    ],
+    "plugins": [
+     {
+      "guid": "Yoshiko_G.VforWhining",
+      "name": "VforWhining",
+      "version": "1.1.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "woodd456-bit/Casualties-Unknown-modlist": {
+  "description": "Made this just to share my modlist for Casualties unknown.",
+  "pushed": "2026-08-05",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "xianyun66666/Casualties-Unknown-GodMode": {
+  "description": "未知伤亡《Casualties: Unknown》上帝模式模组：万物生成器（422 种，分好类，生成位置自选）+ 上帝模式 + 飞行 + 技能拉满 + 清除负面状态 + 一击必杀，全中文界面，9 个热键在窗口里就能改。顺带修掉两个原版卡死 bug。",
+  "pushed": "2026-10-18",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "\"Casualties: Unknown\" BepInEx",
+   "topic:casualties-unknown"
+  ],
+  "release": "v1.2.0",
+  "assets": [
+   "Casualties-Unknown-GodMode-v1.2.0.zip"
+  ],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "dlls": [
+   {
+    "asset": "Casualties-Unknown-GodMode-v1.2.0.zip",
+    "dll": "未知伤亡-上帝模式-v1.2.0/GodMode.dll",
+    "assembly_csharp": true,
+    "game_types": [
+     "PlayerCamera",
+     "ConsoleScript",
+     "WorldGeneration",
+     "MoodleManager",
+     "TraderScript"
+    ],
+    "plugins": [
+     {
+      "guid": "casualtiesunknown.godmode",
+      "name": "GodMode",
+      "version": "1.2.0"
+     }
+    ]
+   }
+  ],
+  "verdict": "mod"
+ },
+ "xingguangcpp/CasualtiesUnknownTeleport": {
+  "description": "A mod for the game 'Casualties: Unknown' that allows better teleportation, based on BepInEx，一个模组，基于 BepInEx来使用，可以更好地传送",
+  "pushed": "2026-08-08",
+  "stars": 1,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod",
+   "casualtiesunknown",
+   "\"Casualties: Unknown\" BepInEx"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "yokarion/Casualties-Together-Decompiled": {
+  "description": "A decompiled source code of Casualties Together mod DLL for Casualties Unknown",
+  "pushed": "2026-11-01",
+  "stars": 4,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "check by hand"
+ },
+ "yokarion/QoL-Unknown-Decompiled": {
+  "description": "A decompiled source code of QoL Together mod DLL for Casualties Unknown",
+  "pushed": "2026-10-25",
+  "stars": 0,
+  "fork": false,
+  "archived": false,
+  "template": null,
+  "signals": [
+   "net.cucorelib",
+   "casualties unknown mod"
+  ],
+  "release": null,
+  "assets": [],
+  "first_seen": "2026-11-12",
+  "reviewed": null,
+  "verdict": "source only"
+ }
+}

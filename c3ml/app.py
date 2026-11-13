@@ -1,0 +1,542 @@
+"""C3ML on its own. the same window works for any install and MOS:U is one of them"""
+import datetime, os, queue, re, subprocess, sys, threading, webbrowser
+import tkinter as tk
+from tkinter import filedialog
+
+from . import catalog, compat, games, search
+from .ui import BG, DIM, INK, LINK, RED, Bar, Button, Dropdown, Fonts, Notice, ProgressWindow, checkbox, fit, later, link
+
+W, ROWS, RH = 420, 12, 20
+LX, LY = 16, 224
+NEW_DAYS = 14
+BAD = ("broken", "conflict", "needs")
+# partly gets the question mark but stays on. only the code that touches the missing stuff breaks
+ASK = BAD + ("partly",)
+IS_VALUES = list(dict.fromkeys(search.IS.values()))
+# only the installed tab has compat results
+COMPAT = ("broken", "conflict", "needs", "partly", "unchecked")
+SY = 192
+SITE = "https://catman6112.dev"
+
+
+class App:
+    def __init__(self):
+        self.root = root = tk.Tk()
+        root.title("C3ML")
+        root.configure(bg=BG)
+        root.resizable(False, False)
+        # dock icon on mac, taskbar icon on windows and linux
+        self.icon = tk.PhotoImage(file=os.path.join(os.path.dirname(__file__), "assets", "logo.png"))
+        root.iconphoto(True, self.icon)
+        self.f = Fonts()
+        self.settings = games.load_settings()
+        self.installs = games.find(self.settings.get("folders", []))
+        self.at = 0
+        last = self.settings.get("last")
+        for i, g in enumerate(self.installs):
+            if str(g.root) == last:
+                self.at = i
+        self.tab = "installed"
+        self.mods = catalog.load()
+        self.top = {"installed": 0, "get": 0}
+        self.seen = None
+        self.busy = False
+        self.q = queue.Queue()
+        self.popup = None
+        self.just_on = None
+
+        self.LW = W - 2 * LX
+        self.bottom = LY + ROWS * RH + 4
+        h = self.bottom + 76
+        cv = self.cv = tk.Canvas(root, width=W, height=h, bg=BG, highlightthickness=0, bd=0)
+        cv.pack()
+        mid = W / 2
+        self.logo = tk.PhotoImage(file=os.path.join(os.path.dirname(__file__), "assets", "logo-96.png"))
+        cv.create_image(mid, 14, image=self.logo, anchor="n")
+        cv.create_text(mid, 128, text="Cat's Casual Casualties Mod Loader", font=self.f.small, fill=INK)
+
+        site = cv.create_text(W - 8, 8, text="catman6112", font=self.f.under, fill=LINK, anchor="ne")
+        cv.create_text(cv.bbox(site)[0], 8, text="made by ", font=self.f.small, fill=INK, anchor="ne")
+        link(cv, site, lambda: webbrowser.open(SITE))
+
+        self.game = cv.create_text(mid, 152, text="", font=self.f.under, fill=LINK)
+        link(cv, self.game, self.next_install)
+
+        self.tabs = {}
+        for key, text, x in (("installed", "Installed", mid - 50), ("get", "Get mods", mid + 50)):
+            t = cv.create_text(x, 178, text=text, font=self.f.bold, fill=INK)
+            link(cv, t, lambda k=key: self.show(k))
+            self.tabs[key] = t
+
+        # search box. a real Entry for the typing with a drawn box around it so it matches the rest
+        sy = SY
+        cv.create_rectangle(LX, sy, LX + self.LW, sy + 22, outline=INK, fill=BG)
+        cv.create_oval(LX + 7, sy + 5, LX + 15, sy + 13, outline=INK, width=1.5)
+        cv.create_line(LX + 14, sy + 12, LX + 18, sy + 16, fill=INK, width=1.5)
+        self.query = tk.StringVar()
+        self.entry = tk.Entry(root, textvariable=self.query, font=self.f.small, bg=BG, fg=INK,
+                              insertbackground=INK, relief="flat", bd=0, highlightthickness=0)
+        cv.create_window(LX + 24, sy + 11, window=self.entry, anchor="w", width=self.LW - 48, height=18)
+        self.clear = cv.create_text(LX + self.LW - 11, sy + 11, text="\u00d7", font=self.f.bold, fill=DIM,
+                                    state="hidden")
+        link(cv, self.clear, lambda: (self.query.set(""), self.entry.focus_set()))
+        self.typed = None
+        self.query.trace_add("write", self.on_type)
+        self.drop = Dropdown(cv, self.f, self.completed, LX + self.LW)
+        for key in ("<Down>", "<Up>", "<Return>", "<Tab>", "<Escape>"):
+            self.entry.bind(key, self.drop_key)
+        for key in ("<KeyRelease-Left>", "<KeyRelease-Right>", "<KeyRelease-Home>", "<KeyRelease-End>",
+                    "<ButtonRelease-1>"):
+            self.entry.bind(key, self.complete)
+        cv.bind("<Button-1>", self.click_away, add="+")
+
+        cv.create_rectangle(LX, LY, LX + self.LW, self.bottom, outline=INK, fill=BG)
+        self.err = cv.create_text(mid, self.bottom + 8, text="", font=self.f.small, fill=RED,
+                                  width=W - 32, justify="center", anchor="n")
+        # buttons start right of the dune so it gets the corner to itself
+        bw, gap = 74, 8
+        bx = LX + self.LW - (4 * bw + 3 * gap)
+        by = self.bottom + 36
+        self.add_btn = Button(cv, self.f, bx, by, bw, "Add mod", self.add)
+        Button(cv, self.f, bx + bw + gap, by, bw, "Game", self.pick_game)
+        Button(cv, self.f, bx + 2 * (bw + gap), by, bw, "Folder", self.open_folder)
+        Button(cv, self.f, bx + 3 * (bw + gap), by, bw, "Done", root.destroy)
+
+        self.h = h
+        self.dune = tk.PhotoImage(file=os.path.join(os.path.dirname(__file__), "assets", "dune.png"))
+        self.dune_id = cv.create_image(-120, h + 12, image=self.dune, anchor="sw")
+        cv.tag_lower(self.dune_id)
+        root.after(400, self.slide_dune, 0)
+
+        cv.bind("<MouseWheel>", lambda e: self.scroll(-1 if e.delta > 0 else 1))
+        # tk 9 on mac sends trackpad scrolling as its own event in pixels
+        self.px = 0
+        try:
+            cv.bind("<TouchpadScroll>", self.touch)
+        except tk.TclError:
+            pass  # older tk doesnt have it
+        cv.bind("<Button-4>", lambda _e: self.scroll(-1))  # linux wheel
+        cv.bind("<Button-5>", lambda _e: self.scroll(1))
+        root.bind("<Escape>", self.escape)
+        root.bind("<Command-f>" if sys.platform == "darwin" else "<Control-f>",
+                  lambda _e: (self.entry.focus_set(), self.entry.select_range(0, "end")))
+        self.show("installed")
+        self.poll()
+        root.after(100, self.pump)
+        root.after(50, lambda: (root.lift(), root.focus_force()))
+
+    # which install
+
+    @property
+    def install(self):
+        return self.installs[self.at] if self.installs else None
+
+    def draw_game(self):
+        g = self.install
+        self.cv.itemconfig(self.game, text=fit(g.label if g else "No game found", W - 40, self.f.under))
+
+    def next_install(self):
+        if self.busy or len(self.installs) < 2:
+            return
+        self.at = (self.at + 1) % len(self.installs)
+        self.remember()
+        self.redraw()
+
+    def pick_game(self):
+        if self.busy:
+            return
+        d = filedialog.askdirectory(parent=self.root, title="Game folder")
+        if not d:
+            return
+        folders = self.settings.setdefault("folders", [])
+        if d not in folders:
+            folders.append(d)
+        self.installs = games.find(folders)
+        self.at = next((i for i, g in enumerate(self.installs) if str(g.root) == d), 0)
+        self.remember()
+        self.redraw()
+
+    def remember(self):
+        if self.install:
+            self.settings["last"] = str(self.install.root)
+        games.save_settings(self.settings)
+
+    # drawing
+
+    def show(self, tab):
+        self.tab = tab
+        self.drop.hide()
+        for k, t in self.tabs.items():
+            self.cv.itemconfig(t, font=self.f.bold if k == tab else self.f.under,
+                               fill=INK if k == tab else LINK)
+        self.add_btn.set(tab == "installed")
+        self.redraw()
+
+    def redraw(self):
+        self.error("")
+        if self.install:
+            try:
+                why = self.install.ready()
+            except OSError as e:
+                why = str(e)
+            if why:
+                self.error(f"The game wont load mods from C3ML: {why}")
+        self.draw_game()
+        self.seen = None
+        self.draw_list()
+
+    def error(self, msg):
+        self.cv.itemconfig(self.err, text=msg)
+
+    # search
+
+    def on_type(self, *_):
+        self.cv.itemconfig(self.clear, state="normal" if self.query.get() else "hidden")
+        self.complete()
+        if self.typed:
+            self.root.after_cancel(self.typed)
+        self.typed = self.root.after(80, self.searched)
+
+    def searched(self):
+        self.typed = None
+        self.top[self.tab] = 0
+        self.draw_list()
+
+    def token(self):
+        """(start, end, key, typed value) for an is: or not: filter under the cursor or None"""
+        text = self.query.get()
+        # setting the text from code runs this before the entry moves its cursor back in range
+        cur = min(self.entry.index("insert"), len(text))
+        start, end = cur, cur
+        while start and not text[start - 1].isspace():
+            start -= 1
+        while end < len(text) and not text[end].isspace():
+            end += 1
+        m = re.fullmatch(r"(-?(?:is|not):)(\S*)", text[start:cur], re.I)
+        return (start, end, m.group(1), m.group(2).lower()) if m else None
+
+    def complete(self, *_):
+        t = self.token()
+        if not t:
+            self.drop.hide()
+            return
+        vals = [v for v in IS_VALUES if self.tab == "installed" or v not in COMPAT]
+        items = [v for v in vals if v.startswith(t[3])] or [v for v in vals if t[3] in v]
+        if not items or items == [t[3]]:
+            self.drop.hide()
+            return
+        x = LX + 24 + self.f.small.measure(self.query.get()[:t[0]]) - 6
+        self.drop.show(x, SY + 22, items)
+
+    def completed(self, value):
+        t = self.token()
+        if not t:
+            return
+        text = self.query.get()
+        before, after = text[:t[0]] + t[2] + value, text[t[1]:]
+        self.query.set(before + ("" if after.startswith(" ") else " ") + after)
+        self.entry.icursor(len(before) + 1)
+        self.drop.hide()
+        self.entry.focus_set()
+
+    def drop_key(self, e):
+        if not self.drop.open:
+            return None
+        if e.keysym == "Down":
+            self.drop.move(1)
+        elif e.keysym == "Up":
+            self.drop.move(-1)
+        elif e.keysym in ("Return", "Tab"):
+            self.drop.pick()
+        else:
+            self.drop.hide()
+        return "break"
+
+    def click_away(self, _e):
+        if self.drop.open and "ac" not in self.cv.gettags("current"):
+            self.drop.hide()
+
+    def escape(self, _e):
+        if self.query.get():
+            self.query.set("")
+        else:
+            self.root.destroy()
+
+    def rows(self):
+        """every row for the tab as a dict. search reads the same dicts"""
+        g = self.install
+        if not g:
+            return []
+        lay = g.layout
+        by_guid = {m.guid: m for m in self.mods}
+        new_since = (datetime.date.today() - datetime.timedelta(days=NEW_DAYS)).isoformat()
+        entries = []
+        for name, on in lay.entries():
+            try:
+                guids = lay.guids(name)
+            except OSError:
+                guids = {}
+            entries.append((name, on, guids))
+        if self.tab == "installed":
+            try:
+                verdicts = self.verdicts()
+            except OSError:
+                verdicts = {}
+            out = []
+            for name, on, guids in entries:
+                v = verdicts.get(name)
+                state = v.state if v else "unknown"
+                mod = next((by_guid[x] for x in guids if x in by_guid), None)
+                have_v = next(iter(guids.values()), "")
+                out.append({
+                    "name": name[:-4] if name.lower().endswith(".dll") else name, "ver": "",
+                    "on": on, "cmd": lambda n=name, o=on: self.flip(n, o),
+                    "guids": guids, "version": have_v,
+                    "author": mod.author if mod else "", "desc": mod.desc if mod else "",
+                    "installed": True, "notinstalled": False, "enabled": on, "disabled": not on,
+                    "upgradeable": bool(mod and search.vtuple(mod.version) > search.vtuple(guids[mod.guid])),
+                    "new": bool(mod and mod.first_seen >= new_since),
+                    "verdict": v, "broken": state == "broken", "conflict": state == "conflict",
+                    "needs": state == "needs", "partly": state == "partly", "unchecked": state == "unknown"})
+            return out
+        state = lay.state().get("installed", {})
+        where = {}
+        for name, on, guids in entries:
+            for x, v in guids.items():
+                where[x] = (on, v)
+        out = []
+        for m in self.mods:
+            on, have_v = where.get(m.guid, (None, state.get(m.repo, {}).get("version")))
+            have = m.guid in where or m.repo in state
+            out.append({
+                "name": m.name, "ver": m.version, "on": have, "cmd": lambda m=m, h=have: self.get(m, h),
+                "guids": {m.guid: m.version}, "version": m.version, "author": m.author, "desc": m.desc,
+                "installed": have, "notinstalled": not have, "enabled": bool(on), "disabled": have and on is False,
+                "upgradeable": bool(have and have_v and search.vtuple(m.version) > search.vtuple(have_v)),
+                "new": m.first_seen >= new_since})
+        return out
+
+    def verdicts(self):
+        g = self.install
+        world = g.world()
+        return compat.review(world, g.layout, {m.guid: m.dll for m in self.mods}, games.alternates(world))
+
+    def park_bad(self):
+        """moves broken mods to disabled one at a time and checks again after each.
+        that way two copies or two mods that hate each other only lose one side"""
+        g = self.install
+        if not g or self.busy:
+            return
+        lay, tried = g.layout, set()
+        while True:
+            try:
+                verdicts = self.verdicts()
+                live = {n for n, on in lay.entries() if on}
+            except OSError:
+                return
+            # whatever got ticked last goes last so turning on one side of a conflict keeps it on
+            bad = sorted((n for n, v in verdicts.items() if n in live and n not in tried and v.state in BAD),
+                         key=lambda n: (n == self.just_on, n.lower()))
+            if not bad:
+                return
+            tried.add(bad[0])
+            try:
+                lay.set_entry(bad[0], False)
+            except (OSError, RuntimeError) as e:
+                self.error(f"Could not move {bad[0]}: {e}")
+
+    def draw_list(self, force=True):
+        if self.tab == "installed":
+            self.park_bad()
+        try:
+            rows = search.apply(self.rows(), self.query.get())
+        except OSError:
+            rows = []
+        key = [(r["name"], r["ver"], r["on"], r.get("verdict") and r["verdict"].state) for r in rows]
+        if key == self.seen and not force:
+            return
+        self.seen = key
+        cv = self.cv
+        cv.delete("row")
+        top = self.top[self.tab] = max(0, min(self.top[self.tab], len(rows) - ROWS))
+        g = self.install
+        # names go grey when theres no BepInEx since nothing would load them
+        live = INK if g and g.has_bepinex() else DIM
+        for r, row in enumerate(rows[top:top + ROWS]):
+            name, ver, on, cmd = row["name"], row["ver"], row["on"], row["cmd"]
+            v = row.get("verdict")
+            bad = bool(v and v.state in BAD)
+            ask = bool(v and v.state in ASK)
+            y = LY + 2 + r * RH + RH / 2
+            vw = self.f.small.measure(ver) + 24 if ver else 0
+            qw = self.f.bold.measure("?") + 6 if ask else 0
+            room = self.LW - 48 - vw - qw
+            who = fit(row["author"], min(110, room // 3), self.f.tiny) if row["author"] else ""
+            aw = self.f.tiny.measure(who) + 8 if who else 0
+            shown = fit(name, room - aw, self.f.small)
+            box, mark, label = checkbox(cv, self.f.small, LX + 8, y, shown, cmd, tags="row")
+            end = LX + 26 + self.f.small.measure(shown)
+            if bad:
+                slash = cv.create_line(LX + 25, y + 1, end + 1, y + 1, fill=RED, width=2, tags="row")
+                cv.tag_bind(slash, "<Button-1>", lambda _e, c=cmd: later(cv, c))
+            if ask:
+                q = cv.create_text(end + 6, y, text="?", font=self.f.bold, fill=RED, anchor="w", tags="row")
+                link(cv, q, lambda v=v: self.why(v))
+            if who:
+                a = cv.create_text(end + 6 + qw, y + 1, text=who, font=self.f.tiny,
+                                   fill=DIM, anchor="w", tags="row")
+                link(cv, a, lambda w=row["author"]: (self.query.set("@" + w), self.entry.icursor("end")))
+            cv.itemconfig(mark, state="normal" if on and not bad else "hidden")
+            cv.itemconfig(label, fill=DIM if bad else live if on else (INK if self.tab == "get" else DIM))
+            if bad:
+                cv.itemconfig(box, outline=DIM)
+            if ver:
+                cv.create_text(LX + self.LW - 20, y, text=ver, font=self.f.small, fill=DIM, anchor="e", tags="row")
+        if len(rows) > ROWS:
+            x, t, h = LX + self.LW - 10, LY + 4, ROWS * RH - 4
+            size = max(12, h * ROWS / len(rows))
+            y = t + (h - size) * top / (len(rows) - ROWS)
+            cv.create_rectangle(x, y, x + 6, y + size, outline="", fill="#0000cc", tags="row")
+        cv.tag_raise("ac")
+
+    def touch(self, e):
+        _dx, dy = (int(v) for v in self.root.tk.splitlist(self.root.tk.call("tk::PreciseScrollDeltas", e.delta)))
+        self.px += dy
+        rows = int(self.px / RH)
+        if rows:
+            self.px -= rows * RH
+            self.scroll(-rows)
+
+    def scroll(self, d):
+        if self.drop.open:
+            self.drop.scroll(d)
+            return
+        self.top[self.tab] += d
+        self.draw_list()
+
+    def poll(self):
+        # catches dlls dragged into the folder while the window is up
+        if not self.busy:
+            self.draw_list(force=False)
+        self.root.after(1500, self.poll)
+
+    def why(self, v):
+        me = v.dll or "This mod"
+        lines, alts = [], []
+        for it in v.items:
+            k = it["kind"]
+            if k == "needs":
+                lines.append(f"{me} requires {it['dll']}" + (f" {it['want']} or newer" if it["want"] else "") + "! :(")
+            elif k == "game":
+                alts += it["alts"]
+                if it["patch"]:
+                    lines.append(f"{me} patches {it['what']} but the game doesnt have it! :(")
+                else:
+                    lines.append(f"{me} wants {it['what']} but the game doesnt have it, so some of it wont work :(")
+            elif k == "mod":
+                lines.append(f"{me} wants {it['what']} but {it['dll']} doesnt have it! :(")
+            elif k == "cant":
+                lines.append(f"{me} refuses to run with {it['dll']}! :(")
+            elif k == "twice":
+                lines.append(f"{me} is in here twice! :(")
+            elif k == "process":
+                lines.append(f"{me} only runs in {' or '.join(it['procs'])}! :(")
+        lines = list(dict.fromkeys(lines))
+        if len(lines) > 6:
+            lines = lines[:5] + [f"and {len(lines) - 5} more problems :("]
+        lines += [f"It might have been built for the {a}?" for a in dict.fromkeys(alts)]
+        Notice(self.root, self.f, "\n\n".join(lines))
+
+    # doing stuff
+
+    def flip(self, name, on):
+        if self.busy:
+            return
+        try:
+            self.install.layout.set_entry(name, not on)
+            self.just_on = None if on else name
+            self.error("")
+        except (OSError, RuntimeError) as e:
+            self.error(f"Could not move {name}: {e}")
+        self.draw_list()
+
+    def get(self, mod, have):
+        if self.busy or not self.install:
+            return
+        lay = self.install.layout
+        if have:
+            try:
+                catalog.remove(mod, lay)
+            except OSError as e:
+                self.error(f"Could not take out {mod.name}: {e}")
+            self.draw_list()
+            return
+        self.run(mod.name, lambda p: catalog.install(mod, lay, p))
+
+    def add(self):
+        if self.busy or not self.install:
+            return
+        paths = filedialog.askopenfilenames(parent=self.root, title="Add mod",
+                                            filetypes=[("BepInEx mods", "*.dll *.zip")])
+        if paths:
+            lay = self.install.layout
+
+            def job(p):
+                for i, path in enumerate(paths):
+                    lay.add_file(path, lambda v, i=i: p((i + v) / len(paths)))
+            self.run("C3ML", job)
+
+    def slide_dune(self, f):
+        # comes in past the bottom left corner and stays there staring
+        t = min(1.0, f / 18)
+        ease = 1 - (1 - t) ** 3
+        self.cv.coords(self.dune_id, -120 + 96 * ease, self.h + 12)
+        if t < 1:
+            self.root.after(16, self.slide_dune, f + 1)
+
+    def run(self, title, job):
+        self.busy = True
+        self.error("")
+        self.popup = ProgressWindow(self.root, self.f, title)
+
+        def work():
+            try:
+                job(lambda v: self.q.put(("prog", v)))
+                self.q.put(("done", None))
+            except Exception as e:  # dead link or a broken zip. nothing to do but say so
+                self.q.put(("done", f"{title} didnt go in: {e}"))
+        threading.Thread(target=work, daemon=True).start()
+
+    def pump(self):
+        try:
+            while True:
+                kind, v = self.q.get_nowait()
+                if kind == "prog" and self.popup:
+                    self.popup.set(v)
+                elif kind == "done":
+                    if self.popup:
+                        self.popup.close()
+                        self.popup = None
+                    self.busy = False
+                    if v:
+                        self.error(v)
+                    self.draw_list()
+        except queue.Empty:
+            pass
+        self.root.after(100, self.pump)
+
+    def open_folder(self):
+        g = self.install
+        if not g:
+            return
+        d = g.layout.plugins if g.layout.plugins.is_dir() else g.root
+        if sys.platform == "darwin":
+            subprocess.run(["open", str(d)])
+        elif sys.platform == "win32":
+            os.startfile(d)
+        else:
+            subprocess.run(["xdg-open", str(d)])
+
+
+def main():
+    App().root.mainloop()
