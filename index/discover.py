@@ -16,9 +16,9 @@ import argparse, io, json, pathlib, subprocess, sys, tempfile, time, zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))  # -I leaves the repo off the path
-from c3ml import meta  # noqa: E402
+from c3ml import catalog, meta  # noqa: E402
 OUT = HERE / "candidates.json"
-REVIEWED = HERE / "reviewed.json"  # owner/repo to yes or no. filled in by hand
+REVIEWED = HERE / "reviewed.json"  # owner/repo to yes or no or a pin dict. filled in by hand
 
 CODE_QUERIES = [
     "CasualtiesUnknown_Data extension:csproj",
@@ -178,7 +178,7 @@ def main():
                 c["dlls"] = check_release(repo, rel, tmp)
             elif repo in old and old[repo].get("release") == c["release"]:
                 c["dlls"] = old[repo].get("dlls", [])  # quick run keeps what the last full run read
-            c["verdict"] = verdict(c)
+            c["verdict"] = "blocked" if catalog.blocked(repo, c) else verdict(c)
             out[repo] = c
         print(file=sys.stderr)
 
@@ -188,10 +188,11 @@ def main():
     for c in out.values():
         counts[c["verdict"]] = counts.get(c["verdict"], 0) + 1
     print(", ".join(f"{v} {k}" for k, v in sorted(counts.items(), key=lambda kv: -kv[1])))
-    fresh = [r for r, c in out.items() if c["first_seen"] == today and not c["reviewed"] and c["verdict"] == "mod"]
-    if old and fresh:
-        print("new since last run")
-        for r in fresh:
+    # catalog only offers yes so anything still unreviewed is invisible til someone looks
+    waiting = [r for r, c in out.items() if not c["reviewed"] and c["verdict"] == "mod"]
+    if waiting:
+        print("waiting on reviewed.json")
+        for r in waiting:
             guids = sorted({p["guid"] for d in out[r]["dlls"] for p in d["plugins"]})
             print(f"  {r}  {' '.join(guids)}")
 

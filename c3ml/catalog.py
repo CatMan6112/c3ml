@@ -1,38 +1,89 @@
-"""the mods C3ML can get by itself. reads index/candidates.json for now til theres a hosted index"""
-import json, pathlib, ssl, tempfile, urllib.request
+"""the mods C3ML can get by itself. reads index/candidates.json for now til theres a hosted index.
+only repos marked yes in index/reviewed.json get offered"""
+import copy, json, pathlib, ssl, tempfile, urllib.request
 
-INDEX = pathlib.Path(__file__).resolve().parent.parent / "index" / "candidates.json"
+HERE = pathlib.Path(__file__).resolve().parent.parent / "index"
+INDEX = HERE / "candidates.json"
+REVIEWED = HERE / "reviewed.json"
+# never offered even if reviewed.json says yes. matches the repo name and description and plugin names.
+# stems so vibrator and vibration both hit
+BLOCKED = ("buttplug", "vibrat", "intiface", "inflation", "bellycarry", "belly carry")
 # python.org builds on mac ship without CA certs
 TLS = ssl.create_default_context(cafile="/etc/ssl/cert.pem") if pathlib.Path("/etc/ssl/cert.pem").is_file() \
     else ssl.create_default_context()
 
 
 class Mod:
-    def __init__(self, repo, c, dll):
-        p = dll["plugins"][0]
-        self.repo, self.tag, self.asset = repo, c["release"], dll["asset"]
-        self.dll = pathlib.PurePosixPath(dll["dll"].replace("\\", "/")).name
+    """picks maps an edition label to the release dll to grab. None means any edition"""
+
+    def __init__(self, repo, c, picks, guid=None, warn=None):
+        dll = picks.get(None) or next(iter(picks.values()))
+        p = next((p for p in dll["plugins"] if p["guid"] == guid), dll["plugins"][0])
+        self.repo, self.tag, self.picks = repo, c["release"], picks
         self.guid, self.name, self.version = p["guid"], p["name"] or repo.split("/")[1], p["version"]
         self.author, self.desc = repo.split("/")[0], c.get("description", "")
         self.first_seen = c.get("first_seen", "")
+        self.warn = warn  # shown before install with proceed and cancel
+        self.use(dll)
+
+    def use(self, dll):
+        self.asset = dll["asset"]
+        self.dll = pathlib.PurePosixPath(dll["dll"].replace("\\", "/")).name
+
+    def for_edition(self, edition):
+        """a copy set to the asset for that edition. the same mod when it only has one"""
+        dll = self.picks.get(edition)
+        if not dll or dll["asset"] == self.asset:
+            return self
+        m = copy.copy(self)
+        m.use(dll)
+        return m
 
     @property
     def url(self):
         return f"https://github.com/{self.repo}/releases/download/{self.tag}/{self.asset}"
 
 
-def load():
+def _read(path):
     try:
-        data = json.loads(INDEX.read_text())
+        return json.loads(path.read_text())
     except (OSError, ValueError):
-        return []
+        return {}
+
+
+def blocked(repo, c):
+    words = [repo, c.get("description", "")]
+    words += [p["name"] or "" for d in c.get("dlls", []) for p in d["plugins"]]
+    text = " ".join(words).lower()
+    return any(b in text for b in BLOCKED)
+
+
+def _picks(c, how):
+    """the dll for each edition. a pin is a bit of the asset name or one bit per edition"""
+    dlls = [d for d in c.get("dlls", []) if d["plugins"]]
+    pin = how.get("asset") if isinstance(how, dict) else None
+    pins = pin if isinstance(pin, dict) else {None: pin}
+    guid = how.get("guid") if isinstance(how, dict) else None
+    out = {}
+    for edition, bit in pins.items():
+        fits = [d for d in dlls if not bit or bit.lower() in d["asset"].lower()]
+        # a zip can hold more than one plugin. the pinned guid says which dll is the mod
+        hit = next((d for d in fits if any(x["guid"] == guid for x in d["plugins"])), fits[0] if fits else None)
+        if hit:
+            out[edition] = hit
+    return out
+
+
+def load():
+    data, reviewed = _read(INDEX), _read(REVIEWED)
     mods = []
     for repo, c in data.items():
-        if c.get("verdict") != "mod" or c.get("reviewed") == "no":
+        how = reviewed.get(repo)
+        if how != "yes" and not isinstance(how, dict) or blocked(repo, c):
             continue
-        dll = next((d for d in c.get("dlls", []) if d["plugins"] and d["assembly_csharp"]), None)
-        if dll:
-            mods.append(Mod(repo, c, dll))
+        if picks := _picks(c, how):
+            pin = how if isinstance(how, dict) else {}
+            mods.append(Mod(repo, c, picks, pin.get("guid"), pin.get("warn")))
     return sorted(mods, key=lambda m: m.name.lower())
 
 

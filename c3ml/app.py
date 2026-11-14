@@ -471,7 +471,12 @@ class App:
                 self.error(f"Could not take out {mod.name}: {e}")
             self.draw_list()
             return
-        self.run(mod.name, lambda p: catalog.install(mod, lay, p))
+        mod = mod.for_edition(games.edition_of(self.install.world()))
+        go = lambda: self.run(mod.name, lambda p: catalog.install(mod, lay, p))
+        if mod.warn:
+            Notice(self.root, self.f, mod.warn, title=mod.name, choices=[("Proceed", go), ("Cancel", None)])
+        else:
+            go()
 
     def add(self):
         if self.busy or not self.install:

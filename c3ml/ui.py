@@ -126,9 +126,10 @@ class ProgressWindow:
 
 class Notice:
     # white box with a message and OK. same build as the BepInEx reminder in the MOS:U launcher
+    # choices swaps OK for your own label and callback buttons. closing the window picks none of them
     NW = 340
 
-    def __init__(self, over, fonts, text, title="C3ML"):
+    def __init__(self, over, fonts, text, title="C3ML", choices=None):
         self.win = win = tk.Toplevel(over, bg=BG)
         win.title(title)
         win.resizable(False, False)
@@ -140,21 +141,29 @@ class Notice:
         body = cv.create_text(mid, 20, text=text, font=fonts.small, fill=INK,
                               width=self.NW - 40, justify="center", anchor="n")
         by = cv.bbox(body)[3] + 20
-        Button(cv, fonts, mid - 42, by, 84, "OK", self.close)
+        choices = choices or [("OK", None)]
+        bw, gap = 84, 12
+        x = mid - (len(choices) * bw + (len(choices) - 1) * gap) / 2
+        for label, cmd in choices:
+            Button(cv, fonts, x, by, bw, label, lambda c=cmd: self.close(c))
+            x += bw + gap
         height = by + 24 + 18
         cv.configure(height=height)
         over.update_idletasks()
         x = over.winfo_rootx() + (over.winfo_width() - self.NW) // 2
         y = over.winfo_rooty() + max(0, (over.winfo_height() - height) // 2)
         win.geometry(f"+{x}+{y}")
-        win.bind("<Return>", lambda _e: self.close())
+        # enter only means yes when theres nothing to say yes to
+        win.bind("<Return>", lambda _e: self.close(choices[0][1] if len(choices) == 1 else None))
         win.bind("<Escape>", lambda _e: self.close())
         win.grab_set()
         win.after(50, lambda: (win.lift(), win.focus_force(), cv.focus_set()))
 
-    def close(self):
+    def close(self, then=None):
         self.win.grab_release()
         self.win.destroy()
+        if then:
+            then()
 
 
 class Dropdown:

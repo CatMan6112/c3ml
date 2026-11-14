@@ -113,6 +113,13 @@ def editions():
     return out
 
 
+def edition_of(world):
+    """demo or full game by matching game code against the copies found. None if its neither"""
+    if not world:
+        return None
+    return next((label for label, w in editions() if w.build == world.build), None)
+
+
 def alternates(world):
     """the other editions to check a mod against. the copy with the same code as world is skipped"""
     if not world:
