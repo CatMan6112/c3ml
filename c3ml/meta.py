@@ -663,6 +663,19 @@ class Dll:
                 out.append({"guid": v[0], "name": v[1], "version": v[2], "class": a.on})
         return out
 
+    def patchers(self):
+        """classes the BepInEx preloader would run. a 5.x one is static TargetDLLs and a static
+        Patch(AssemblyDefinition) and a 6.x one derives from BasePatcher"""
+        out = []
+        for t in self.types.values():
+            static = {m.name: m for m in t.methods if m.static}
+            old = "get_TargetDLLs" in static and any(
+                m.name == "Patch" and m.params and m.params[0] and
+                m.params[0].rstrip("&") == "Mono.Cecil.AssemblyDefinition" for m in static.values())
+            if old or t.base == "BepInEx.Preloader.Core.Patching.BasePatcher":
+                out.append(t.full)
+        return out
+
     def dependencies(self):
         """BepInDependency. hard is False for soft ones and min_version is set when the mod gave one"""
         out = []

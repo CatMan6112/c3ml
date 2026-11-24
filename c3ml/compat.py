@@ -196,7 +196,7 @@ def _stem(proc):
 
 
 def review(world, layout, known=None, alts=()):
-    """entry name to Verdict for every plugin entry in a Layout. off entries get judged as if they
+    """entry name to Verdict for every plugin and patcher entry in a Layout. off entries get judged as if they
     were turned on next to whats on now. world can be None when the game files cant be found.
     known is guid to dll name for mods that arent installed so a missing one still gets its name.
     alts is (label, World) for other copies of the game like the demo so it can tell which one a mod fits"""

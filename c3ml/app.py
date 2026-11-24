@@ -3,8 +3,8 @@ import datetime, os, queue, re, subprocess, sys, threading, webbrowser
 import tkinter as tk
 from tkinter import filedialog
 
-from . import catalog, compat, games, search
-from .ui import BG, DIM, INK, LINK, RED, Bar, Button, Dropdown, Fonts, Notice, ProgressWindow, checkbox, fit, later, link
+from . import catalog, compat, files, games, search
+from .ui import BG, DIM, FILL, INK, LINK, RED, Bar, Button, Dropdown, Fonts, Notice, ProgressWindow, checkbox, fit, later, link
 
 W, ROWS, RH = 420, 12, 20
 LX, LY = 16, 224
@@ -13,10 +13,18 @@ BAD = ("broken", "conflict", "needs")
 # partly gets the question mark but stays on. only the code that touches the missing stuff breaks
 ASK = BAD + ("partly",)
 IS_VALUES = list(dict.fromkeys(search.IS.values()))
-# only the installed tab has compat results
-COMPAT = ("broken", "conflict", "needs", "partly", "unchecked")
+# only the installed tab has compat results and patchers and external mods
+COMPAT = ("broken", "conflict", "needs", "partly", "unchecked", "patcher", "external")
 SY = 192
 SITE = "https://catman6112.dev"
+PATCHER_NOTE = (
+    "Hey! This is a patcher. This runs separately from the mod. If you toggle off, for example, "
+    "Casualties Together, its patcher would still run as it is more deeply integrated into BepInEx "
+    "than this program disables by default. If you added this mod by hand, then there is no easy way "
+    "to toggle off a patcher if its sister mod is disabled. (at least that I know of.) However, if the "
+    "main/sister mod was added through C3ML, it will be disabled automatically. If you download "
+    "a mod with a patcher, and disable that mod, be sure to disable its patcher. You can search "
+    "\"is:patcher\" in the launcher to see all patchers installed.")
 
 
 class App:
@@ -278,6 +286,9 @@ class App:
                 guids = {}
             entries.append((name, on, guids))
         if self.tab == "installed":
+            owned = {f.split("/")[1] if f.startswith("plugins/") else "/".join(f.split("/")[:2])
+                     for mod in lay.state().get("installed", {}).values() for f in mod.get("files", [])
+                     if f.count("/")}
             try:
                 verdicts = self.verdicts()
             except OSError:
@@ -288,8 +299,10 @@ class App:
                 state = v.state if v else "unknown"
                 mod = next((by_guid[x] for x in guids if x in by_guid), None)
                 have_v = next(iter(guids.values()), "")
+                shown = name.removeprefix(files.PATCHER)
                 out.append({
-                    "name": name[:-4] if name.lower().endswith(".dll") else name, "ver": "",
+                    "name": shown[:-4] if shown.lower().endswith(".dll") else shown, "ver": "",
+                    "patcher": name.startswith(files.PATCHER), "external": name not in owned,
                     "on": on, "cmd": lambda n=name, o=on: self.flip(n, o),
                     "guids": guids, "version": have_v,
                     "author": mod.author if mod else "", "desc": mod.desc if mod else "",
@@ -367,11 +380,13 @@ class App:
             v = row.get("verdict")
             bad = bool(v and v.state in BAD)
             ask = bool(v and v.state in ASK)
+            pat = bool(row.get("patcher"))
             y = LY + 2 + r * RH + RH / 2
             vw = self.f.small.measure(ver) + 24 if ver else 0
-            qw = self.f.bold.measure("?") + 6 if ask else 0
+            qw = (self.f.bold.measure("?") + 6) * (ask + pat)
             room = self.LW - 48 - vw - qw
-            who = fit(row["author"], min(110, room // 3), self.f.tiny) if row["author"] else ""
+            tag = row["author"] or ("patcher" if row.get("patcher") else "")
+            who = fit(tag, min(110, room // 3), self.f.tiny) if tag else ""
             aw = self.f.tiny.measure(who) + 8 if who else 0
             shown = fit(name, room - aw, self.f.small)
             box, mark, label = checkbox(cv, self.f.small, LX + 8, y, shown, cmd, tags="row")
@@ -382,12 +397,18 @@ class App:
             if ask:
                 q = cv.create_text(end + 6, y, text="?", font=self.f.bold, fill=RED, anchor="w", tags="row")
                 link(cv, q, lambda v=v: self.why(v))
+            if pat:
+                q = cv.create_text(end + 6 + qw / 2 * ask, y, text="?", font=self.f.bold, fill=FILL,
+                                   anchor="w", tags="row")
+                link(cv, q, lambda: Notice(self.root, self.f, PATCHER_NOTE))
             if who:
                 a = cv.create_text(end + 6 + qw, y + 1, text=who, font=self.f.tiny,
                                    fill=DIM, anchor="w", tags="row")
-                link(cv, a, lambda w=row["author"]: (self.query.set("@" + w), self.entry.icursor("end")))
+                q = "@" + row["author"] if row["author"] else "is:patcher"
+                link(cv, a, lambda q=q: (self.query.set(q), self.entry.icursor("end")))
             cv.itemconfig(mark, state="normal" if on and not bad else "hidden")
-            cv.itemconfig(label, fill=DIM if bad else live if on else (INK if self.tab == "get" else DIM))
+            cv.itemconfig(label, fill=DIM if bad else (FILL if pat and live == INK else live) if on
+                          else (INK if self.tab == "get" else DIM))
             if bad:
                 cv.itemconfig(box, outline=DIM)
             if ver:

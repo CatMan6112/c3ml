@@ -2,18 +2,22 @@
 
 a Layout is one BepInEx install plus the C3ML folder next to it. BepInEx/plugins is what BepInEx
 loads. C3ML/disabled has the unticked plugins and sits outside BepInEx cause it scans plugins/ all
-the way down. C3ML/disabled-patchers has the patchers that came with an unticked plugin. C3ML/old
+the way down. C3ML/disabled-patchers has the unticked patchers. C3ML/old
 gets anything a mod replaced or that got taken out in folders by time so nothing gets straight up
 deleted. C3ML/state.json has every mod C3ML put in with its version and each file it wrote
 
 files in state.json are paths under BepInEx/ like plugins/Foo/Foo.dll. they stay that way while
 the mod is unticked. locate() knows where an unticked one actually is
+
+an entry is one thing in the list. a plugin entry is the bare name of a dll or folder in plugins/.
+a patcher entry is the same thing in patchers/ with patchers/ in front so the two never clash
 """
 import json, pathlib, shutil, time, zipfile
 
 from . import meta
 
 KINDS = ("plugins", "patchers", "config")
+PATCHER = "patchers/"
 
 
 class Layout:
@@ -27,6 +31,16 @@ class Layout:
         self.old = self.c3ml / "old"
         self.state_file = self.c3ml / "state.json"
         self._dlls = {}
+
+    @property
+    def patchers(self):
+        return self.bepinex / "patchers"
+
+    def sides(self, name):
+        """(live folder, parked folder, name in them) for an entry"""
+        if name.startswith(PATCHER):
+            return self.patchers, self.disabled_patchers, name[len(PATCHER):]
+        return self.plugins, self.disabled, name
 
     # state
 
@@ -43,28 +57,43 @@ class Layout:
     # the list
 
     def entries(self):
-        """(name, on) for every dll or folder in plugins/ and disabled/ sorted by name"""
+        """(name, on) for every dll or folder in plugins/ and patchers/ and their parked folders.
+        sorted by the name without the patchers/ part so a patcher sits next to its plugin"""
         out = []
-        for on, d in ((True, self.plugins), (False, self.disabled)):
-            if not d.is_dir():
-                continue
-            for p in d.iterdir():
-                if not p.name.startswith(".") and (p.is_dir() or p.suffix.lower() == ".dll"):
-                    out.append((p.name, on))
-        return sorted(out, key=lambda t: t[0].lower())
+        for pre, live, parked in (("", self.plugins, self.disabled),
+                                  (PATCHER, self.patchers, self.disabled_patchers)):
+            for on, d in ((True, live), (False, parked)):
+                if not d.is_dir():
+                    continue
+                for p in d.iterdir():
+                    if not p.name.startswith(".") and (p.is_dir() or p.suffix.lower() == ".dll"):
+                        out.append((pre + p.name, on))
+        return sorted(out, key=lambda t: (t[0].removeprefix(PATCHER).lower(), t[0].startswith(PATCHER)))
+
+    def path(self, name):
+        """where an entry is right now or None"""
+        live, parked, bare = self.sides(name)
+        for d in (live, parked):
+            if (d / bare).exists():
+                return d / bare
+        return None
 
     def where(self, name):
-        for on, d in ((True, self.plugins), (False, self.disabled)):
-            if (d / name).exists():
+        live, parked, bare = self.sides(name)
+        for on, d in ((True, live), (False, parked)):
+            if (d / bare).exists():
                 return on
         return None
 
     def set_entry(self, name, on):
-        src, dst = (self.disabled, self.plugins) if on else (self.plugins, self.disabled)
-        if (dst / name).exists():
+        live, parked, bare = self.sides(name)
+        src, dst = (parked, live) if on else (live, parked)
+        if (dst / bare).exists():
             raise RuntimeError("theres a copy on both sides already")
         dst.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(src / name), str(dst / name))
+        shutil.move(str(src / bare), str(dst / bare))
+        if name.startswith(PATCHER):
+            return
         # a plugins own patchers go off and on with it
         owner = self.owner(name)
         for rel in (self.state().get("installed", {}).get(owner, {}).get("files", []) if owner else []):
@@ -96,16 +125,17 @@ class Layout:
         return None
 
     def owner(self, name):
-        """the state key of the mod that put a plugins/ entry in or None"""
+        """the state key of the mod that put an entry in or None"""
+        want = name.split("/", 1) if name.startswith(PATCHER) else ["plugins", name]
         for key, mod in self.state().get("installed", {}).items():
-            if any(f.split("/")[:2] == ["plugins", name] for f in mod.get("files", [])):
+            if any(f.split("/")[:2] == want for f in mod.get("files", [])):
                 return key
         return None
 
     def dlls(self, name):
         """assembly name to meta.Dll for every .NET dll in an entry cached by mtime. native ones get skipped"""
-        p = (self.plugins / name) if (self.plugins / name).exists() else (self.disabled / name)
-        files = [p] if p.is_file() else sorted(p.rglob("*.dll")) if p.is_dir() else []
+        p = self.path(name)
+        files = [] if not p else [p] if p.is_file() else sorted(p.rglob("*.dll"))
         key = tuple((str(d), d.stat().st_mtime) for d in files if d.is_file())
         hit = self._dlls.get(name)
         if hit and hit[0] == key:
@@ -177,36 +207,43 @@ class Layout:
         ext = path.suffix.lower()
         zf = None
         if ext == ".dll":
-            plan = [(None, ["plugins", path.name])]
+            plan = [(None, [kind_of(path.read_bytes()), path.name])]
         elif ext == ".zip":
             zf = zipfile.ZipFile(path)
             files = [m for m in zf.namelist() if not m.endswith("/")]
             plan = [(m, r) for m in files if (r := route(m))]
             if not plan:
                 plan = loose(files, name)
+                # loose patchers would sit in plugins/ where the preloader never looks
+                if plan and all(kind_of(zf.read(m)) == "patchers" for m, r in plan if r[-1].lower().endswith(".dll")):
+                    plan = [(m, ["patchers"] + r[1:]) for m, r in plan]
             if not plan:
                 raise RuntimeError(f"theres no mod in {path.name}")
         else:
             raise RuntimeError(f"{path.name} isnt a dll or a zip")
 
-        names = []
+        names, tops = [], []
         for _m, r in plan:
             if r[0] == "plugins" and r[1] not in names:
                 names.append(r[1])
+            if r[0] == "patchers" and len(r) > 1 and PATCHER + r[1] not in tops:
+                tops.append(PATCHER + r[1])
         # whatever this replaces gets moved to old/. configs the player already has stay
         # an older version of the same mod goes all the way and its patchers too
         state = self.state()
         inst = state.setdefault("installed", {})
         prev = inst.get(key, {})
         self.retire_files([f for f in prev.get("files", []) if not f.startswith("config/")])
-        for n in names:
-            for old in (self.plugins / n, self.disabled / n):
+        for n in names + tops:
+            live, parked, bare = self.sides(n)
+            for old in (live / bare, parked / bare):
                 if old.exists():
                     self.retire(old)
             # anything else that claimed that folder doesnt own it anymore
+            want = live.name, bare
             for other, mod in inst.items():
                 if other != key and "files" in mod:
-                    mod["files"] = [f for f in mod["files"] if f.split("/")[:2] != ["plugins", n]]
+                    mod["files"] = [f for f in mod["files"] if tuple(f.split("/")[:2]) != want]
         wrote = [f for f in prev.get("files", []) if f.startswith("config/")]
         for i, (m, r) in enumerate(plan):
             dest = self.bepinex.joinpath(*r)
@@ -228,6 +265,15 @@ class Layout:
         inst[key] = dict(prev, names=names, files=wrote, source=path.name)
         self.save_state(state)
         return names
+
+
+def kind_of(data):
+    """patchers for a dll the preloader runs and plugins for anything else"""
+    try:
+        d = meta.Dll(data)
+    except meta.BadImage:
+        return "plugins"
+    return "patchers" if d.patchers() and not d.plugins() else "plugins"
 
 
 def prune(d, top):
