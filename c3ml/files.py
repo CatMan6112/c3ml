@@ -21,8 +21,10 @@ PATCHER = "patchers/"
 
 
 class Layout:
-    def __init__(self, root, disabled=None):
+    def __init__(self, root, disabled=None, keep=()):
         self.root = pathlib.Path(root)
+        # plugin entries the host owns. they stay put when profiles get swapped
+        self.keep = set(keep)
         self.bepinex = self.root / "BepInEx"
         self.plugins = self.bepinex / "plugins"
         self.c3ml = self.root / "C3ML"
@@ -187,12 +189,13 @@ class Layout:
                     prune(p.parent, top)
 
     def remove(self, key):
-        """takes a mod out by its state key. returns False when C3ML never tracked its files"""
+        """takes a mod out by its state key. returns False when C3ML never tracked its files.
+        its config stays where it is so putting the mod back in gets the old settings"""
         s = self.state()
         mod = s.get("installed", {}).get(key)
         if not mod or "files" not in mod:
             return False
-        self.retire_files(mod["files"])
+        self.retire_files([f for f in mod["files"] if not f.startswith("config/")])
         del s["installed"][key]
         self.save_state(s)
         return True
@@ -251,6 +254,9 @@ class Layout:
                 continue
             rel = "/".join(r)
             if r[0] == "config" and dest.exists():
+                # the players own copy wins but the mod owns it again
+                if rel not in wrote:
+                    wrote.append(rel)
                 continue
             dest.parent.mkdir(parents=True, exist_ok=True)
             if m is None:

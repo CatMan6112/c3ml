@@ -3,7 +3,8 @@ import datetime, os, queue, re, subprocess, sys, threading, webbrowser
 import tkinter as tk
 from tkinter import filedialog
 
-from . import catalog, compat, files, games, search
+from . import catalog, compat, files, games, profiles, search
+from .profilewin import ProfileWindow
 from .ui import BG, DIM, FILL, INK, LINK, RED, Bar, Button, Dropdown, Fonts, Notice, ProgressWindow, checkbox, fit, later, link
 
 W, ROWS, RH = 420, 12, 20
@@ -51,6 +52,7 @@ class App:
         self.busy = False
         self.q = queue.Queue()
         self.popup = None
+        self.pwin = None
         self.just_on = None
 
         self.LW = W - 2 * LX
@@ -67,8 +69,11 @@ class App:
         cv.create_text(cv.bbox(site)[0], 8, text="made by ", font=self.f.small, fill=INK, anchor="ne")
         link(cv, site, lambda: webbrowser.open(SITE))
 
-        self.game = cv.create_text(mid, 152, text="", font=self.f.under, fill=LINK)
+        # game name and its profile sit side by side. draw_game centers the pair
+        self.game = cv.create_text(mid, 152, text="", font=self.f.under, fill=LINK, anchor="w")
         link(cv, self.game, self.next_install)
+        self.prof = cv.create_text(mid, 152, text="", font=self.f.under, fill=LINK, anchor="w")
+        link(cv, self.prof, self.open_profiles)
 
         self.tabs = {}
         for key, text, x in (("installed", "Installed", mid - 50), ("get", "Get mods", mid + 50)):
@@ -141,11 +146,40 @@ class App:
 
     def draw_game(self):
         g = self.install
-        self.cv.itemconfig(self.game, text=fit(g.label if g else "No game found", W - 40, self.f.under))
+        prof = f"({fit(profiles.active(g.layout), 130, self.f.under)})" if g else ""
+        pw = self.f.under.measure(prof)
+        game = fit(g.label if g else "No game found", W - 48 - pw, self.f.under)
+        gw = self.f.under.measure(game)
+        gap = 6 if prof else 0
+        x = (W - gw - gap - self.f.under.measure(prof)) / 2
+        self.cv.coords(self.game, x, 152)
+        self.cv.itemconfig(self.game, text=game)
+        self.cv.coords(self.prof, x + gw + gap, 152)
+        self.cv.itemconfig(self.prof, text=prof)
+
+    def open_profiles(self):
+        if self.busy or not self.install:
+            return
+        if self.pwin:
+            self.pwin.win.lift()
+            return
+        self.pwin = ProfileWindow(self.root, self.f, self.install, lambda: self.busy, self.profiles_changed)
+
+    def profiles_changed(self, closed=False):
+        if closed:
+            self.pwin = None
+        self.top["installed"] = 0
+        self.redraw()
+
+    def close_profiles(self):
+        if self.pwin:
+            self.pwin.win.destroy()
+            self.pwin = None
 
     def next_install(self):
         if self.busy or len(self.installs) < 2:
             return
+        self.close_profiles()
         self.at = (self.at + 1) % len(self.installs)
         self.remember()
         self.redraw()
@@ -159,6 +193,7 @@ class App:
         folders = self.settings.setdefault("folders", [])
         if d not in folders:
             folders.append(d)
+        self.close_profiles()
         self.installs = games.find(folders)
         self.at = next((i for i, g in enumerate(self.installs) if str(g.root) == d), 0)
         self.remember()
@@ -184,6 +219,7 @@ class App:
         self.error("")
         if self.install:
             try:
+                profiles.recover(self.install.layout)
                 why = self.install.ready()
             except OSError as e:
                 why = str(e)

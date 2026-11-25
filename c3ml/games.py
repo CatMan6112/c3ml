@@ -1,5 +1,5 @@
 """finding C:U installs on mac, windows and linux"""
-import hashlib, json, os, pathlib, re, sys
+import hashlib, json, os, pathlib, re, subprocess, sys
 
 from . import compat
 from .files import Layout
@@ -132,13 +132,13 @@ class Install:
     and the game folder stays clean. MOS:U passes its own folder cause its already outside the app.
     anything else with BepInEx in the game folder gets used where it is cause theres no way to move it"""
 
-    def __init__(self, label, root, disabled=None, profile=None, game=None):
+    def __init__(self, label, root, disabled=None, profile=None, game=None, keep=()):
         self.label, self.root = label, pathlib.Path(root)
         self.game = pathlib.Path(game) if game else self.root
         if profile is None:
             in_game = (self.root / "BepInEx").is_dir() and not (self.root / "doorstop_config.ini").is_file()
             profile = self.root if in_game else profile_for(self.root)
-        self.layout = Layout(profile, disabled)
+        self.layout = Layout(profile, disabled, keep)
         self.hook = Hook(self.root, self.layout)
 
     def ready(self):
@@ -157,6 +157,20 @@ class Install:
         except OSError:
             return None
 
+    def running(self):
+        """True while the game is open. a switch then would let BepInEx write config into the wrong profile"""
+        _managed, exe = game_files(self.game)
+        if not exe:
+            return False
+        try:
+            if sys.platform == "win32":
+                out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {exe}.exe", "/NH"],
+                                     capture_output=True, text=True).stdout
+                return exe.lower() + ".exe" in out.lower()
+            return subprocess.run(["pgrep", "-x", exe], capture_output=True).returncode == 0
+        except OSError:
+            return False
+
     def has_bepinex(self):
         b = self.layout.bepinex
         if self.layout.root != self.root and self.hook.present() and not self.hook.hooked():
@@ -168,7 +182,9 @@ def find(extra=()):
     out = []
     # MOS:U is mac only so nobody else gets offered it
     if sys.platform == "darwin" and MOSU.is_dir():
-        out.append(Install("MOS:U", MOSU, MOSU / "disabled", profile=MOSU, game=MOSU_APP))
+        # the launcher puts its own plugin in macos-unknown/ every time so it belongs to no profile
+        out.append(Install("MOS:U", MOSU, MOSU / "disabled", profile=MOSU, game=MOSU_APP,
+                           keep={"macos-unknown"}))
     for lib in steam_libraries():
         for name in FOLDERS:
             d = lib / "steamapps/common" / name
