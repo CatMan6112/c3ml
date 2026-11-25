@@ -3,11 +3,12 @@ import datetime, os, queue, re, subprocess, sys, threading, webbrowser
 import tkinter as tk
 from tkinter import filedialog
 
-from . import catalog, compat, files, games, profiles, search
+from . import catalog, compat, feeds, files, games, profiles, search
 from .profilewin import ProfileWindow
 from .ui import BG, DIM, FILL, INK, LINK, RED, Bar, Button, Dropdown, Fonts, Notice, ProgressWindow, checkbox, fit, later, link
 
 W, ROWS, RH = 420, 12, 20
+AMBER = "#e6a800"
 LX, LY = 16, 224
 NEW_DAYS = 14
 BAD = ("broken", "conflict", "needs")
@@ -18,6 +19,7 @@ IS_VALUES = list(dict.fromkeys(search.IS.values()))
 COMPAT = ("broken", "conflict", "needs", "partly", "unchecked", "patcher", "external")
 SY = 192
 SITE = "https://catman6112.dev"
+UNRATED_NOTE = "Hey! This mod hasnt been set as NSFW or SFW yet.. It could contain adult content..."
 PATCHER_NOTE = (
     "Hey! This is a patcher. This runs separately from the mod. If you toggle off, for example, "
     "Casualties Together, its patcher would still run as it is more deeply integrated into BepInEx "
@@ -51,6 +53,7 @@ class App:
         self.seen = None
         self.busy = False
         self.q = queue.Queue()
+        threading.Thread(target=lambda: feeds.refresh() and self.q.put(("feeds", None)), daemon=True).start()
         self.popup = None
         self.pwin = None
         self.just_on = None
@@ -344,7 +347,7 @@ class App:
                     "author": mod.author if mod else "", "desc": mod.desc if mod else "",
                     "installed": True, "notinstalled": False, "enabled": on, "disabled": not on,
                     "upgradeable": bool(mod and search.vtuple(mod.version) > search.vtuple(guids[mod.guid])),
-                    "new": bool(mod and mod.first_seen >= new_since),
+                    "new": bool(mod and mod.first_seen >= new_since), "unrated": bool(mod and mod.unrated),
                     "verdict": v, "broken": state == "broken", "conflict": state == "conflict",
                     "needs": state == "needs", "partly": state == "partly", "unchecked": state == "unknown"})
             return out
@@ -362,7 +365,7 @@ class App:
                 "guids": {m.guid: m.version}, "version": m.version, "author": m.author, "desc": m.desc,
                 "installed": have, "notinstalled": not have, "enabled": bool(on), "disabled": have and on is False,
                 "upgradeable": bool(have and have_v and search.vtuple(m.version) > search.vtuple(have_v)),
-                "new": m.first_seen >= new_since})
+                "new": m.first_seen >= new_since, "unrated": m.unrated})
         return out
 
     def verdicts(self):
@@ -419,7 +422,9 @@ class App:
             pat = bool(row.get("patcher"))
             y = LY + 2 + r * RH + RH / 2
             vw = self.f.small.measure(ver) + 24 if ver else 0
-            qw = (self.f.bold.measure("?") + 6) * (ask + pat)
+            un = bool(row.get("unrated"))
+            qm = self.f.bold.measure("?") + 6
+            qw = qm * (ask + pat) + (self.f.bold.measure("!") + 6) * un
             room = self.LW - 48 - vw - qw
             tag = row["author"] or ("patcher" if row.get("patcher") else "")
             who = fit(tag, min(110, room // 3), self.f.tiny) if tag else ""
@@ -434,9 +439,13 @@ class App:
                 q = cv.create_text(end + 6, y, text="?", font=self.f.bold, fill=RED, anchor="w", tags="row")
                 link(cv, q, lambda v=v: self.why(v))
             if pat:
-                q = cv.create_text(end + 6 + qw / 2 * ask, y, text="?", font=self.f.bold, fill=FILL,
+                q = cv.create_text(end + 6 + qm * ask, y, text="?", font=self.f.bold, fill=FILL,
                                    anchor="w", tags="row")
                 link(cv, q, lambda: Notice(self.root, self.f, PATCHER_NOTE))
+            if un:
+                q = cv.create_text(end + 6 + qm * (ask + pat), y, text="!", font=self.f.bold, fill=AMBER,
+                                   anchor="w", tags="row")
+                link(cv, q, lambda: Notice(self.root, self.f, UNRATED_NOTE))
             if who:
                 a = cv.create_text(end + 6 + qw, y + 1, text=who, font=self.f.tiny,
                                    fill=DIM, anchor="w", tags="row")
@@ -528,6 +537,10 @@ class App:
                 self.error(f"Could not take out {mod.name}: {e}")
             self.draw_list()
             return
+        if mod.source == "nexus":
+            # Nexus only gives download links to Premium so its own button has to be pressed
+            webbrowser.open(mod.page)
+            return
         mod = mod.for_edition(games.edition_of(self.install.world()))
         go = lambda: self.run(mod.name, lambda p: catalog.install(mod, lay, p))
         if mod.warn:
@@ -575,6 +588,10 @@ class App:
                 kind, v = self.q.get_nowait()
                 if kind == "prog" and self.popup:
                     self.popup.set(v)
+                elif kind == "feeds":
+                    self.mods = catalog.load()
+                    if not self.busy:
+                        self.draw_list()
                 elif kind == "done":
                     if self.popup:
                         self.popup.close()

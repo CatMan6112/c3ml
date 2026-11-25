@@ -1,6 +1,9 @@
-"""the mods C3ML can get by itself. reads index/candidates.json for now til theres a hosted index.
-only repos marked yes in index/reviewed.json get offered"""
-import copy, json, pathlib, ssl, tempfile, urllib.request
+"""the mods C3ML can get by itself. GitHub mods come from index/candidates.json til theres a hosted
+index, and only repos marked yes in index/reviewed.json get offered. Nexus and Thunderstore mods come
+from feeds.py, where the Nexus adult flag does the reviewing and unflagged ones show as unrated"""
+import copy, hashlib, json, pathlib, ssl, tempfile, urllib.request
+
+from . import feeds, search
 
 HERE = pathlib.Path(__file__).resolve().parent.parent / "index"
 INDEX = HERE / "candidates.json"
@@ -19,12 +22,14 @@ class Mod:
     def __init__(self, repo, c, picks, guid=None, warn=None):
         dll = picks.get(None) or next(iter(picks.values()))
         p = next((p for p in dll["plugins"] if p["guid"] == guid), dll["plugins"][0])
+        self.source, self.sha256, self.page = "github", None, f"https://github.com/{repo}"
         self.repo, self.tag, self.picks = repo, c["release"], picks
         self.links = c.get("links", {})  # assets that only exist as links in the release notes
         self.guid, self.name, self.version = p["guid"], p["name"] or repo.split("/")[1], p["version"]
         self.author, self.desc = repo.split("/")[0], c.get("description", "")
         self.first_seen = c.get("first_seen", "")
         self.warn = warn  # shown before install with proceed and cancel
+        self.unrated = False  # reviewed.json already said yes
         self.use(dll)
 
     def use(self, dll):
@@ -52,11 +57,15 @@ def _read(path):
         return {}
 
 
+def blocked_text(text):
+    text = text.lower()
+    return any(b in text for b in BLOCKED)
+
+
 def blocked(repo, c):
     words = [repo, c.get("description", "")]
     words += [p["name"] or "" for d in c.get("dlls", []) for p in d["plugins"]]
-    text = " ".join(words).lower()
-    return any(b in text for b in BLOCKED)
+    return blocked_text(" ".join(words))
 
 
 def _picks(c, how):
@@ -85,7 +94,14 @@ def load():
         if picks := _picks(c, how):
             pin = how if isinstance(how, dict) else {}
             mods.append(Mod(repo, c, picks, pin.get("guid"), pin.get("warn")))
-    return sorted(mods, key=lambda m: m.name.lower())
+    # one row per guid. the newest version wins and a tie goes to whichever needs the fewest clicks
+    best = {}
+    for m in mods + feeds.load(blocked_text):
+        have = best.get(m.guid)
+        if not have or (search.vtuple(m.version), -feeds.ORDER[m.source]) > \
+                (search.vtuple(have.version), -feeds.ORDER[have.source]):
+            best[m.guid] = m
+    return sorted(best.values(), key=lambda m: m.name.lower())
 
 
 def download(mod, progress, into):
@@ -100,6 +116,13 @@ def download(mod, progress, into):
             got += len(chunk)
             if total:
                 progress(got / total)
+    if mod.sha256:
+        h = hashlib.sha256()
+        with open(dest, "rb") as f:
+            while chunk := f.read(1 << 20):
+                h.update(chunk)
+        if h.hexdigest().lower() != mod.sha256.lower():
+            raise RuntimeError("the download doesnt match the file the index read, so it was left out")
     return dest
 
 
