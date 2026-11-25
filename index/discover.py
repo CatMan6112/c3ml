@@ -12,7 +12,7 @@ theyre only extra proof inside a release dll
 
 nothing here goes straight into the index. candidates.json is a review list
 """
-import argparse, io, json, pathlib, subprocess, sys, tempfile, time, zipfile
+import argparse, io, json, pathlib, re, subprocess, sys, tempfile, time, urllib.request, zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))  # -I leaves the repo off the path
@@ -46,6 +46,13 @@ GAME_TYPES = [
 ]
 
 MAX_ASSET = 30 * 1024 * 1024  # bigger than this is a modpack or a whole port and not worth pulling
+# some authors drag the zip into the release notes instead of attaching it, so the release has no assets
+NOTE_FILE = re.compile(r"https://github\.com/user-attachments/files/\d+/([^\s)\]]+\.(?:zip|dll))", re.I)
+
+
+def note_files(rel):
+    """name to url for each zip or dll linked in the release notes"""
+    return {m.group(1): m.group(0) for m in NOTE_FILE.finditer((rel or {}).get("body") or "")}
 
 
 def gh(*args, ok404=False):
@@ -103,23 +110,39 @@ def dlls_in(path):
         return []
 
 
+def fetch_note_file(url, dest):
+    req = urllib.request.Request(url, headers={"User-Agent": "C3ML"})
+    try:
+        with urllib.request.urlopen(req, context=catalog.TLS, timeout=30) as r:
+            if int(r.headers.get("Content-Length") or 0) > MAX_ASSET:
+                return
+            dest.write_bytes(r.read(MAX_ASSET + 1))
+    except OSError:
+        pass
+
+
 def check_release(repo, rel, tmp):
-    """download the dll and zip assets of a release and read them"""
+    """download the dll and zip assets of a release, or the ones linked in its notes, and read them"""
     found = []
-    for a in rel.get("assets", []):
-        if not a["name"].lower().endswith((".dll", ".zip")) or a["size"] > MAX_ASSET:
+    d = tmp / repo.replace("/", "_")
+    d.mkdir(exist_ok=True)
+    links = note_files(rel) if not rel.get("assets") else {}
+    todo = [(a["name"], a["size"]) for a in rel.get("assets", [])] + [(n, 0) for n in links]
+    for name, size in todo:
+        if not name.lower().endswith((".dll", ".zip")) or size > MAX_ASSET:
             continue
-        d = tmp / repo.replace("/", "_")
-        d.mkdir(exist_ok=True)
-        subprocess.run(["gh", "release", "download", rel["tag_name"], "-R", repo, "-p", a["name"],
-                        "-D", str(d), "--clobber"], capture_output=True)
-        p = d / a["name"]
-        if not p.is_file():
+        p = d / name
+        if name in links:
+            fetch_note_file(links[name], p)
+        else:
+            subprocess.run(["gh", "release", "download", rel["tag_name"], "-R", repo, "-p", name,
+                            "-D", str(d), "--clobber"], capture_output=True)
+        if not p.is_file() or p.stat().st_size > MAX_ASSET:
             continue
         for member, blob in dlls_in(p):
             f = dll_facts(blob)
             if f and (f["assembly_csharp"] or f["plugins"]):
-                found.append({"asset": a["name"], "dll": member, **f})
+                found.append({"asset": name, "dll": member, **f})
     return found
 
 
@@ -171,9 +194,13 @@ def main():
                 "signals": signals[repo],
                 "release": rel["tag_name"] if rel else None,
                 "assets": [a["name"] for a in rel["assets"]] if rel else [],
+                "links": {} if not rel or rel["assets"] else note_files(rel),
                 "first_seen": old.get(repo, {}).get("first_seen", today),
                 "reviewed": reviewed.get(repo),
             }
+            c["assets"] = c["assets"] or list(c["links"])
+            if not c["links"]:
+                del c["links"]
             if rel and not args.quick:
                 c["dlls"] = check_release(repo, rel, tmp)
             elif repo in old and old[repo].get("release") == c["release"]:

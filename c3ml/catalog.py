@@ -20,6 +20,7 @@ class Mod:
         dll = picks.get(None) or next(iter(picks.values()))
         p = next((p for p in dll["plugins"] if p["guid"] == guid), dll["plugins"][0])
         self.repo, self.tag, self.picks = repo, c["release"], picks
+        self.links = c.get("links", {})  # assets that only exist as links in the release notes
         self.guid, self.name, self.version = p["guid"], p["name"] or repo.split("/")[1], p["version"]
         self.author, self.desc = repo.split("/")[0], c.get("description", "")
         self.first_seen = c.get("first_seen", "")
@@ -41,7 +42,7 @@ class Mod:
 
     @property
     def url(self):
-        return f"https://github.com/{self.repo}/releases/download/{self.tag}/{self.asset}"
+        return self.links.get(self.asset) or f"https://github.com/{self.repo}/releases/download/{self.tag}/{self.asset}"
 
 
 def _read(path):
