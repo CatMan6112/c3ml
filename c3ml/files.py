@@ -215,11 +215,15 @@ class Layout:
             zf = zipfile.ZipFile(path)
             files = [m for m in zf.namelist() if not m.endswith("/")]
             plan = [(m, r) for m in files if (r := route(m))]
-            if not plan:
-                plan = loose(files, name)
+            if not any(r[0] != "config" and r[-1].lower().endswith(".dll") for _m, r in plan):
+                # a zip that brings a whole BepInEx install can have the mod sitting next to it
+                # loose. the install only gave up configs so the loose files are the mod
+                rest = [m for m in files if not inside_loader(m, files)]
+                extra = loose(rest, name) if rest else []
                 # loose patchers would sit in plugins/ where the preloader never looks
-                if plan and all(kind_of(zf.read(m)) == "patchers" for m, r in plan if r[-1].lower().endswith(".dll")):
-                    plan = [(m, ["patchers"] + r[1:]) for m, r in plan]
+                if extra and all(kind_of(zf.read(m)) == "patchers" for m, r in extra if r[-1].lower().endswith(".dll")):
+                    extra = [(m, ["patchers"] + r[1:]) for m, r in extra]
+                plan = [(m, r) for m, r in plan if r[0] == "config"] + extra
             if not plan:
                 raise RuntimeError(f"theres no mod in {path.name}")
         else:
@@ -247,7 +251,8 @@ class Layout:
             for other, mod in inst.items():
                 if other != key and "files" in mod:
                     mod["files"] = [f for f in mod["files"] if tuple(f.split("/")[:2]) != want]
-        wrote = [f for f in prev.get("files", []) if f.startswith("config/")]
+        # BepInEx.cfg is the loaders own. an older C3ML could have handed it to a mod
+        wrote = [f for f in prev.get("files", []) if f.startswith("config/") and not loader_file(f.split("/"))]
         for i, (m, r) in enumerate(plan):
             dest = self.bepinex.joinpath(*r)
             if not dest.parent.resolve().is_relative_to(self.bepinex.resolve()):
@@ -311,13 +316,35 @@ def route(member):
     if "bepinex" in low:
         rest = parts[low.index("bepinex") + 1:]
         # core belongs to the loader so a zip that brings its own BepInEx only gets its mods taken
-        if len(rest) > 1 and rest[0].lower() in KINDS:
+        if len(rest) > 1 and rest[0].lower() in KINDS and not loader_file(rest):
             return [rest[0].lower()] + rest[1:]
         return None
     for i, x in enumerate(low[:-1]):
         if x in KINDS:
             return [x] + parts[i + 1:]
     return None
+
+
+# files a zip carries for the loader itself. they belong to whatever installed BepInEx
+LOADER = ("winhttp.dll", "doorstop_config.ini", "libdoorstop.dylib", "libdoorstop.so",
+          "run_bepinex.sh")
+
+
+def loader_file(rest):
+    return [x.lower() for x in rest] == ["config", "bepinex.cfg"]
+
+
+def inside_loader(member, files):
+    """true for anything in the folder a bundled BepInEx sits in and for any loose loader file"""
+    parts = parts_of(member)
+    if parts and parts[-1].lower() in LOADER:
+        return True
+    roots = {tuple(p[:[x.lower() for x in p].index("bepinex")]) for p in map(parts_of, files)
+             if "bepinex" in [x.lower() for x in p]}
+    # at the top of the zip only BepInEx/ itself is the loader. deeper the whole folder is
+    low = tuple(x.lower() for x in parts)
+    return any(low[:len(r) + 1] == tuple(x.lower() for x in r) + ("bepinex",) or
+               (r and tuple(parts[:len(r)]) == r) for r in roots)
 
 
 def loose(files, name):

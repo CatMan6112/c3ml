@@ -166,6 +166,58 @@ class Notice:
             then()
 
 
+class KeyWindow:
+    # the Nexus API key box. built like Notice with a drawn field. saved gets the key and closing gets nothing
+    NW = 340
+    KEYS_PAGE = "https://www.nexusmods.com/settings/api-keys"
+
+    def __init__(self, over, fonts, saved):
+        import webbrowser
+        self.saved = saved
+        self.win = win = tk.Toplevel(over, bg=BG)
+        win.title("Nexus")
+        win.resizable(False, False)
+        win.transient(over)
+        win.protocol("WM_DELETE_WINDOW", self.close)
+        cv = tk.Canvas(win, width=self.NW, height=10, bg=BG, highlightthickness=0, bd=0)
+        cv.pack()
+        mid = self.NW / 2
+        cv.create_text(mid, 20, text="Nexus API key", font=fonts.bold, fill=INK, anchor="n")
+        fx, fy, fw = 20, 44, self.NW - 40
+        cv.create_rectangle(fx, fy, fx + fw, fy + 22, outline=INK, fill=BG)
+        self.key = tk.StringVar()
+        entry = tk.Entry(win, textvariable=self.key, font=fonts.small, bg=BG, fg=INK, show="•",
+                         insertbackground=INK, relief="flat", bd=0, highlightthickness=0)
+        cv.create_window(fx + 6, fy + 11, window=entry, anchor="w", width=fw - 12, height=18)
+        page = cv.create_text(mid, fy + 34, text="nexusmods.com/settings/api-keys", font=fonts.under,
+                              fill=LINK, anchor="n")
+        link(cv, page, lambda: webbrowser.open(self.KEYS_PAGE))
+        by = fy + 64
+        bw, gap = 84, 12
+        Button(cv, fonts, mid - bw - gap / 2, by, bw, "Save", self.save)
+        Button(cv, fonts, mid + gap / 2, by, bw, "Cancel", self.close)
+        height = by + 24 + 18
+        cv.configure(height=height)
+        over.update_idletasks()
+        x = over.winfo_rootx() + (over.winfo_width() - self.NW) // 2
+        y = over.winfo_rooty() + max(0, (over.winfo_height() - height) // 2)
+        win.geometry(f"+{x}+{y}")
+        win.bind("<Return>", lambda _e: self.save())
+        win.bind("<Escape>", lambda _e: self.close())
+        win.grab_set()
+        win.after(50, lambda: (win.lift(), win.focus_force(), entry.focus_set()))
+
+    def save(self):
+        key = self.key.get().strip()
+        if key:
+            self.close()
+            self.saved(key)
+
+    def close(self):
+        self.win.grab_release()
+        self.win.destroy()
+
+
 class Dropdown:
     # the autocomplete list under the search box. drawn on the canvas so it matches everything else
     LINES, LH = 6, 18

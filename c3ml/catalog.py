@@ -131,7 +131,8 @@ def install(mod, layout, progress):
         path = download(mod, lambda v: progress(v * 0.8), t)
         names = layout.add_file(path, lambda v: progress(0.8 + v * 0.2), name=mod.name, key=mod.repo)
     s = layout.state()
-    s["installed"][mod.repo].update(guid=mod.guid, version=mod.version)
+    # a Nexus file the feed hasnt read yet has no guid til the dll gets looked at
+    s["installed"][mod.repo].update({k: v for k, v in (("guid", mod.guid), ("version", mod.version)) if v})
     layout.save_state(s)
     return names
 

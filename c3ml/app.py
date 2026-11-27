@@ -3,9 +3,9 @@ import datetime, os, queue, re, subprocess, sys, threading, webbrowser
 import tkinter as tk
 from tkinter import filedialog
 
-from . import catalog, compat, feeds, files, games, profiles, search
+from . import catalog, compat, feeds, files, games, nxm, profiles, register, search
 from .profilewin import ProfileWindow
-from .ui import BG, DIM, FILL, INK, LINK, RED, Bar, Button, Dropdown, Fonts, Notice, ProgressWindow, checkbox, fit, later, link
+from .ui import BG, DIM, FILL, INK, LINK, RED, Bar, Button, Dropdown, Fonts, KeyWindow, Notice, ProgressWindow, checkbox, fit, later, link
 
 W, ROWS, RH = 420, 12, 20
 AMBER = "#e6a800"
@@ -19,6 +19,7 @@ IS_VALUES = list(dict.fromkeys(search.IS.values()))
 COMPAT = ("broken", "conflict", "needs", "partly", "unchecked", "patcher", "external")
 SY = 192
 SITE = "https://catman6112.dev"
+NXM_ASK = "Should Nexus mod manager downloads open in C3ML?"
 UNRATED_NOTE = "Hey! This mod hasnt been set as NSFW or SFW yet.. It could contain adult content..."
 PATCHER_NOTE = (
     "Hey! This is a patcher. This runs separately from the mod. If you toggle off, for example, "
@@ -31,7 +32,7 @@ PATCHER_NOTE = (
 
 
 class App:
-    def __init__(self):
+    def __init__(self, nxm_link=None):
         self.root = root = tk.Tk()
         root.title("C3ML")
         root.configure(bg=BG)
@@ -57,6 +58,14 @@ class App:
         self.popup = None
         self.pwin = None
         self.just_on = None
+        # nxm links wait here til nothing else is going in
+        self.links = [nxm_link] if nxm_link else []
+        self.listener = None
+        try:
+            self.listener = nxm.Listener(lambda url: self.q.put(("nxm", url)))
+        except OSError:
+            pass  # links just start their own window then
+        threading.Thread(target=register.refresh, daemon=True).start()
 
         self.LW = W - 2 * LX
         self.bottom = LY + ROWS * RH + 4
@@ -140,6 +149,7 @@ class App:
         self.poll()
         root.after(100, self.pump)
         root.after(50, lambda: (root.lift(), root.focus_force()))
+        root.after(300, self.next_link)
 
     # which install
 
@@ -538,8 +548,14 @@ class App:
             self.draw_list()
             return
         if mod.source == "nexus":
-            # Nexus only gives download links to Premium so its own button has to be pressed
-            webbrowser.open(mod.page)
+            # nexus only gives download links to Premium so its own button has to be pressed
+            # that button sends an nxm link and it comes back here if C3ML is the one taking them
+            if "nxm" not in self.settings and not register.ours():
+                Notice(self.root, self.f, NXM_ASK, title="Nexus",
+                       choices=[("Yes", lambda: self.take_links(True, mod.page)),
+                                ("No", lambda: self.take_links(False, mod.page))])
+            else:
+                webbrowser.open(mod.page)
             return
         mod = mod.for_edition(games.edition_of(self.install.world()))
         go = lambda: self.run(mod.name, lambda p: catalog.install(mod, lay, p))
@@ -560,6 +576,58 @@ class App:
                 for i, path in enumerate(paths):
                     lay.add_file(path, lambda v, i=i: p((i + v) / len(paths)))
             self.run("C3ML", job)
+
+    def take_links(self, yes, page):
+        self.settings["nxm"] = yes
+        games.save_settings(self.settings)
+        if yes:
+            try:
+                register.register()
+            except Exception as e:  # noqa: BLE001 anything the OS throws means the links stay where they were
+                self.error(f"Could not hook up Nexus links: {e}")
+        webbrowser.open(page)
+
+    def nexus_key(self, saved):
+        self.settings["nexus_key"] = saved
+        games.save_settings(self.settings)
+        self.next_link()
+
+    def next_link(self):
+        if self.busy or not self.links:
+            return
+        root = self.root
+        root.deiconify()
+        root.lift()
+        root.focus_force()
+        if not self.install:
+            self.links.clear()
+            self.error("Theres no game to put that mod in")
+            return
+        try:
+            link = nxm.Link(self.links[0])
+        except ValueError as e:
+            self.links.pop(0)
+            self.error(str(e))
+            return
+        key = nxm.api_key(self.settings)
+        if not key:
+            KeyWindow(root, self.f, self.nexus_key)
+            return
+        self.links.pop(0)
+        known = feeds.load(catalog.blocked_text)
+        hit = nxm.match(link, known)
+        lay = self.install.layout
+
+        def job(p):
+            try:
+                mod = nxm.fetch(link, key, known)
+            except nxm.Refused as e:
+                if "API key" in str(e) and self.settings.pop("nexus_key", None):
+                    games.save_settings(self.settings)  # so the next link asks for a new one
+                raise
+            catalog.install(mod, lay, p)
+        self.show("installed")
+        self.run(hit.name if hit else "Nexus", job)
 
     def slide_dune(self, f):
         # comes in past the bottom left corner and stays there staring
@@ -588,6 +656,9 @@ class App:
                 kind, v = self.q.get_nowait()
                 if kind == "prog" and self.popup:
                     self.popup.set(v)
+                elif kind == "nxm":
+                    self.links.append(v)
+                    self.next_link()
                 elif kind == "feeds":
                     self.mods = catalog.load()
                     if not self.busy:
@@ -600,6 +671,7 @@ class App:
                     if v:
                         self.error(v)
                     self.draw_list()
+                    self.root.after(50, self.next_link)
         except queue.Empty:
             pass
         self.root.after(100, self.pump)
@@ -618,4 +690,12 @@ class App:
 
 
 def main():
-    App().root.mainloop()
+    url = nxm.find(sys.argv[1:])
+    if url and nxm.send(url):
+        return  # the C3ML thats already open takes it
+    app = App(url)
+    try:
+        app.root.mainloop()
+    finally:
+        if app.listener:
+            app.listener.close()
