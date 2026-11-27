@@ -1,17 +1,14 @@
-"""more than one set of mods per install
-
-the active profile is whatever is in the Layout right now. the others wait in
-C3ML/profiles/<name>/ with the same parts: plugins, patchers, config, disabled,
-disabled-patchers and state.json. switching moves the active ones out and the
-other ones in. BepInEx/core, C3ML/old and the doorstop hook are shared and stay put,
-so this works the same for a Steam install and for MOS:U where the launcher
-decides where BepInEx is
-
-a switch writes C3ML/switch.json first. every move only happens when the file is
-still on the old side and the new side is free, so recover() can just run the
-whole thing again after a crash
-"""
 import json, shutil, time
+
+# more than one set of mods per install. the active profile is whatever is in the Layout right now.
+# the others wait in C3ML/profiles/<name>/ with the same parts: plugins, patchers, config, disabled,
+# disabled-patchers and state.json. switching moves the active ones out and the other ones in.
+#
+# BepInEx/core, C3ML/old and the doorstop hook are shared and stay put, so this works the same for a
+# Steam install and for MOS:U where the launcher decides where BepInEx is.
+#
+# a switch writes C3ML/switch.json first. every move only happens when the file is still on the old
+# side and the new side is free, so recover() can just run the whole thing again after a crash.
 
 DEFAULT = "default"
 BAD = set('/\\:*?"<>|')

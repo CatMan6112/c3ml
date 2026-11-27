@@ -1,8 +1,9 @@
-"""the profiles window. the tick is the profile in use and clicking a name picks it for the buttons"""
 import tkinter as tk
 
 from . import profiles
 from .ui import BG, DIM, FILL, INK, RED, Button, Notice, fit, later, link
+
+# the profiles window. the tick is the profile in use and clicking a name picks it for the buttons.
 
 PW, ROWS, RH = 360, 8, 20
 LX, LY = 16, 16

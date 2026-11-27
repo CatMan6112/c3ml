@@ -1,11 +1,13 @@
-"""C3ML on its own. the same window works for any install and MOS:U is one of them"""
 import datetime, os, queue, re, subprocess, sys, threading, webbrowser
 import tkinter as tk
 from tkinter import filedialog
 
 from . import catalog, compat, feeds, files, games, nxm, profiles, register, search
 from .profilewin import ProfileWindow
-from .ui import BG, DIM, FILL, INK, LINK, RED, Bar, Button, Dropdown, Fonts, KeyWindow, Notice, ProgressWindow, checkbox, fit, later, link
+from .ui import BG, DIM, FILL, INK, LINK, RED, Bar, Button, Dropdown, Fonts, KeyWindow, Notice, ProgressWindow, arrow, \
+    checkbox, fit, later, link
+
+# C3ML on its own. the same window works for any install and MOS:U is one of them.
 
 W, ROWS, RH = 420, 12, 20
 AMBER = "#e6a800"
@@ -31,6 +33,10 @@ PATCHER_NOTE = (
     "\"is:patcher\" in the launcher to see all patchers installed.")
 
 
+class Said(Exception):
+    """a job that finished but has something to say. the text goes on the error line as is"""
+
+
 class App:
     def __init__(self, nxm_link=None):
         self.root = root = tk.Tk()
@@ -53,6 +59,8 @@ class App:
         self.top = {"installed": 0, "get": 0}
         self.seen = None
         self.busy = False
+        self.todo = []  # catalog mods with a newer version than the one thats in
+        self.pages = []  # Nexus pages to open once whats running is done
         self.q = queue.Queue()
         threading.Thread(target=lambda: feeds.refresh() and self.q.put(("feeds", None)), daemon=True).start()
         self.popup = None
@@ -92,6 +100,12 @@ class App:
             t = cv.create_text(x, 178, text=text, font=self.f.bold, fill=INK)
             link(cv, t, lambda k=key: self.show(k))
             self.tabs[key] = t
+        # only there while something has a newer version
+        up = cv.create_text(LX + self.LW, 178, text="Update all", font=self.f.under, fill=LINK, anchor="e",
+                            tags="upall")
+        for item in (up,) + arrow(cv, cv.bbox(up)[0] - 8, 178, tags="upall"):
+            link(cv, item, lambda: self.update(self.todo))
+        cv.itemconfig("upall", state="hidden")
 
         # search box. a real Entry for the typing with a drawn box around it so it matches the rest
         sy = SY
@@ -233,6 +247,7 @@ class App:
         if self.install:
             try:
                 profiles.recover(self.install.layout)
+                self.install.layout.recover()
                 why = self.install.ready()
             except OSError as e:
                 why = str(e)
@@ -322,10 +337,13 @@ class App:
     def rows(self):
         """every row for the tab as a dict. search reads the same dicts"""
         g = self.install
+        self.todo = []
         if not g:
             return []
         lay = g.layout
         by_guid = {m.guid: m for m in self.mods}
+        old = catalog.outdated(self.mods, lay)
+        self.todo = list(old.values())
         new_since = (datetime.date.today() - datetime.timedelta(days=NEW_DAYS)).isoformat()
         entries = []
         for name, on in lay.entries():
@@ -352,11 +370,11 @@ class App:
                 out.append({
                     "name": shown[:-4] if shown.lower().endswith(".dll") else shown, "ver": "",
                     "patcher": name.startswith(files.PATCHER), "external": name not in owned,
-                    "on": on, "cmd": lambda n=name, o=on: self.flip(n, o),
+                    "on": on, "cmd": lambda n=name, o=on: self.flip(n, o), "mod": mod,
                     "guids": guids, "version": have_v,
                     "author": mod.author if mod else "", "desc": mod.desc if mod else "",
                     "installed": True, "notinstalled": False, "enabled": on, "disabled": not on,
-                    "upgradeable": bool(mod and search.vtuple(mod.version) > search.vtuple(guids[mod.guid])),
+                    "upgradeable": bool(mod and mod.guid in old),
                     "new": bool(mod and mod.first_seen >= new_since), "unrated": bool(mod and mod.unrated),
                     "verdict": v, "broken": state == "broken", "conflict": state == "conflict",
                     "needs": state == "needs", "partly": state == "partly", "unchecked": state == "unknown"})
@@ -371,10 +389,10 @@ class App:
             on, have_v = where.get(m.guid, (None, state.get(m.repo, {}).get("version")))
             have = m.guid in where or m.repo in state
             out.append({
-                "name": m.name, "ver": m.version, "on": have, "cmd": lambda m=m, h=have: self.get(m, h),
+                "name": m.name, "ver": m.version, "on": have, "cmd": lambda m=m, h=have: self.get(m, h), "mod": m,
                 "guids": {m.guid: m.version}, "version": m.version, "author": m.author, "desc": m.desc,
                 "installed": have, "notinstalled": not have, "enabled": bool(on), "disabled": have and on is False,
-                "upgradeable": bool(have and have_v and search.vtuple(m.version) > search.vtuple(have_v)),
+                "upgradeable": have and m.guid in old,
                 "new": m.first_seen >= new_since, "unrated": m.unrated})
         return out
 
@@ -414,7 +432,9 @@ class App:
             rows = search.apply(self.rows(), self.query.get())
         except OSError:
             rows = []
-        key = [(r["name"], r["ver"], r["on"], r.get("verdict") and r["verdict"].state) for r in rows]
+        self.cv.itemconfig("upall", state="normal" if self.todo else "hidden")
+        key = [(r["name"], r["ver"], r["on"], r.get("verdict") and r["verdict"].state, r["upgradeable"])
+               for r in rows]
         if key == self.seen and not force:
             return
         self.seen = key
@@ -433,8 +453,10 @@ class App:
             y = LY + 2 + r * RH + RH / 2
             vw = self.f.small.measure(ver) + 24 if ver else 0
             un = bool(row.get("unrated"))
+            up = bool(row["upgradeable"] and row.get("mod"))
             qm = self.f.bold.measure("?") + 6
-            qw = qm * (ask + pat) + (self.f.bold.measure("!") + 6) * un
+            bm = self.f.bold.measure("!") + 6
+            qw = qm * (ask + pat) + bm * un + 16 * up
             room = self.LW - 48 - vw - qw
             tag = row["author"] or ("patcher" if row.get("patcher") else "")
             who = fit(tag, min(110, room // 3), self.f.tiny) if tag else ""
@@ -456,6 +478,9 @@ class App:
                 q = cv.create_text(end + 6 + qm * (ask + pat), y, text="!", font=self.f.bold, fill=AMBER,
                                    anchor="w", tags="row")
                 link(cv, q, lambda: Notice(self.root, self.f, UNRATED_NOTE))
+            if up:
+                for item in arrow(cv, end + 11 + qm * (ask + pat) + bm * un, y, tags="row"):
+                    link(cv, item, lambda m=row["mod"]: self.update([m]))
             if who:
                 a = cv.create_text(end + 6 + qw, y + 1, text=who, font=self.f.tiny,
                                    fill=DIM, anchor="w", tags="row")
@@ -548,14 +573,7 @@ class App:
             self.draw_list()
             return
         if mod.source == "nexus":
-            # nexus only gives download links to Premium so its own button has to be pressed
-            # that button sends an nxm link and it comes back here if C3ML is the one taking them
-            if "nxm" not in self.settings and not register.ours():
-                Notice(self.root, self.f, NXM_ASK, title="Nexus",
-                       choices=[("Yes", lambda: self.take_links(True, mod.page)),
-                                ("No", lambda: self.take_links(False, mod.page))])
-            else:
-                webbrowser.open(mod.page)
+            self.open_nexus([mod.page])
             return
         mod = mod.for_edition(games.edition_of(self.install.world()))
         go = lambda: self.run(mod.name, lambda p: catalog.install(mod, lay, p))
@@ -577,7 +595,43 @@ class App:
                     lay.add_file(path, lambda v, i=i: p((i + v) / len(paths)))
             self.run("C3ML", job)
 
-    def take_links(self, yes, page):
+    def update(self, todo):
+        if self.busy or not self.install or not todo:
+            return
+        g, mods = self.install, self.mods
+        if all(m.source == "nexus" for m in todo):
+            self.open_nexus([m.page for m in todo])
+            return
+        edition = games.edition_of(g.world())
+
+        def job(p):
+            self.report(*catalog.update_all(todo, g.layout, p, mods, edition))
+        self.run(todo[0].name if len(todo) == 1 else "C3ML", job)
+
+    def report(self, nexus, failed):
+        # runs in the job. Nexus pages wait til its done and whatever broke goes on the error line
+        if nexus:
+            self.q.put(("pages", [m.page for m in nexus]))
+        if len(failed) == 1:
+            raise Said(f"{failed[0][0]} didnt go in: {failed[0][1]}")
+        if failed:
+            raise Said(f"{len(failed)} mods didnt go in: " + ", ".join(n for n, _ in failed))
+
+    def open_nexus(self, pages):
+        # nexus only gives download links to Premium so its own button has to be pressed, updates too
+        # that button sends an nxm link and it comes back here if C3ML is the one taking them
+        pages = list(dict.fromkeys(p for p in pages if p))
+        if not pages:
+            return
+        if "nxm" not in self.settings and not register.ours():
+            Notice(self.root, self.f, NXM_ASK, title="Nexus",
+                   choices=[("Yes", lambda: self.take_links(True, pages)),
+                            ("No", lambda: self.take_links(False, pages))])
+        else:
+            for p in pages:
+                webbrowser.open(p)
+
+    def take_links(self, yes, pages):
         self.settings["nxm"] = yes
         games.save_settings(self.settings)
         if yes:
@@ -585,7 +639,8 @@ class App:
                 register.register()
             except Exception as e:  # noqa: BLE001 anything the OS throws means the links stay where they were
                 self.error(f"Could not hook up Nexus links: {e}")
-        webbrowser.open(page)
+        for p in pages:
+            webbrowser.open(p)
 
     def nexus_key(self, saved):
         self.settings["nexus_key"] = saved
@@ -616,7 +671,8 @@ class App:
         self.links.pop(0)
         known = feeds.load(catalog.blocked_text)
         hit = nxm.match(link, known)
-        lay = self.install.layout
+        g, mods = self.install, self.mods
+        lay, edition = g.layout, games.edition_of(g.world())
 
         def job(p):
             try:
@@ -625,7 +681,11 @@ class App:
                 if "API key" in str(e) and self.settings.pop("nexus_key", None):
                     games.save_settings(self.settings)  # so the next link asks for a new one
                 raise
-            catalog.install(mod, lay, p)
+            # the button on a mod thats already in is its update so the dependencies come too
+            if catalog.installed(mod, lay):
+                self.report(*catalog.install(mod, lay, p, mods, edition))
+            else:
+                catalog.install(mod, lay, p)
         self.show("installed")
         self.run(hit.name if hit else "Nexus", job)
 
@@ -646,6 +706,8 @@ class App:
             try:
                 job(lambda v: self.q.put(("prog", v)))
                 self.q.put(("done", None))
+            except Said as e:
+                self.q.put(("done", str(e)))
             except Exception as e:  # dead link or a broken zip. nothing to do but say so
                 self.q.put(("done", f"{title} didnt go in: {e}"))
         threading.Thread(target=work, daemon=True).start()
@@ -659,6 +721,8 @@ class App:
                 elif kind == "nxm":
                     self.links.append(v)
                     self.next_link()
+                elif kind == "pages":
+                    self.pages += v
                 elif kind == "feeds":
                     self.mods = catalog.load()
                     if not self.busy:
@@ -671,6 +735,8 @@ class App:
                     if v:
                         self.error(v)
                     self.draw_list()
+                    pages, self.pages = self.pages, []
+                    self.open_nexus(pages)
                     self.root.after(50, self.next_link)
         except queue.Empty:
             pass

@@ -1,7 +1,8 @@
-"""the hand drawn widgets. same look as the macos-unknown launcher so both feel like one thing"""
 import sys
 import tkinter as tk
 import tkinter.font as tkfont
+
+# the hand drawn widgets. same look as the macos-unknown launcher so both feel like one thing.
 
 INK, FILL, DIM, LINK, RED, BG = "#000000", "#0000cc", "#a0a0a0", "#0000ee", "#ff0000", "#ffffff"
 HAND = "pointinghand" if sys.platform == "darwin" else "hand2"
@@ -56,6 +57,14 @@ def checkbox(cv, font, x, y, text, cmd, tags=()):
     for item in (box, mark, label):
         cv.tag_bind(item, "<Button-1>", lambda _e: later(cv, cmd))
     return box, mark, label
+
+
+def arrow(cv, x, y, tags=()):
+    # the up arrow on a mod with a newer version. the white box behind it is so the click isnt only the thin stem
+    hit = cv.create_rectangle(x - 6, y - 8, x + 6, y + 8, outline="", fill=BG, tags=tags)
+    up = cv.create_polygon(x - 5, y, x, y - 6, x + 5, y, x + 2, y, x + 2, y + 6, x - 2, y + 6, x - 2, y,
+                           fill=FILL, outline="", tags=tags)
+    return hit, up
 
 
 def later(cv, cmd):

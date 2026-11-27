@@ -1,16 +1,14 @@
-"""Nexus and Thunderstore mods from jimmyking9999999/Metadata-generator.
-
-it checks both sites every hour, downloads new versions and reads the dlls, so
-every entry comes with its BepInPlugin guids, versions and hashes. C3ML keeps a
-copy of each feed in its config folder and only fetches again when that copy is
-an hour old. a failed fetch just keeps the old copy
-
-Nexus wont hand out download links without Premium, so a Nexus mod opens its
-files page. Thunderstore lets anyone download, so those install like GitHub ones
-"""
 import json, os, pathlib, tempfile, time, urllib.request
 
 from . import games
+
+# Nexus and Thunderstore mods from jimmyking9999999/Metadata-generator. it checks both sites every
+# hour, downloads new versions and reads the dlls, so every entry comes with its BepInPlugin guids,
+# versions and hashes. C3ML keeps a copy of each feed in its config folder and only fetches again
+# when that copy is an hour old. a failed fetch just keeps the old copy.
+# Nexus wont hand out download links without Premium, so a Nexus mod still opens its files page,
+# but the Mod Manager Download button there now sends the file back to C3ML through an nxm link.
+# Thunderstore lets anyone download, so those install like GitHub ones.
 
 BASE = "https://jimmyking9999999.github.io/Metadata-generator/"
 NAMES = ("nexusmods.json", "thunderstore.json")

@@ -1,18 +1,13 @@
-"""find Casualties Unknown mods on github that arent in the index yet
-
-goes through gh so it uses your login. never runs anything it downloads. release dlls only get read as bytes
-
-python3 -I index/discover.py does a full run and writes index/candidates.json.
-add --quick to skip downloading release dlls
-
-the best signal is CasualtiesUnknown_Data in a csproj. every mod builds against
-the games own dlls and no other game has that folder name. game class names like
-PlayerCamera also show up in DREDGE and Megabonk so theyre never a search term.
-theyre only extra proof inside a release dll
-
-nothing here goes straight into the index. candidates.json is a review list
-"""
 import argparse, io, json, pathlib, re, subprocess, sys, tempfile, time, urllib.request, zipfile
+
+# find Casualties Unknown mods on github that arent in the index yet. goes through gh so it uses
+# your login. never runs anything it downloads. release dlls only get read as bytes.
+#
+# the best signal is CasualtiesUnknown_Data in a csproj. every mod builds against the games own dlls
+# and no other game has that folder name. game class names like PlayerCamera also show up in DREDGE
+# and Megabonk so theyre never a search term. theyre only extra proof inside a release dll.
+#
+# nothing here goes straight into the index. candidates.json is a review list.
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))  # -I leaves the repo off the path
@@ -224,5 +219,7 @@ def main():
             print(f"  {r}  {' '.join(guids)}")
 
 
+# python3 -I index/discover.py does a full run and writes index/candidates.json.
+# add --quick to skip downloading release dlls
 if __name__ == "__main__":
     main()

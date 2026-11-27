@@ -1,23 +1,24 @@
-"""where mods live on disk and how they get moved around
-
-a Layout is one BepInEx install plus the C3ML folder next to it. BepInEx/plugins is what BepInEx
-loads. C3ML/disabled has the unticked plugins and sits outside BepInEx cause it scans plugins/ all
-the way down. C3ML/disabled-patchers has the unticked patchers. C3ML/old
-gets anything a mod replaced or that got taken out in folders by time so nothing gets straight up
-deleted. C3ML/state.json has every mod C3ML put in with its version and each file it wrote
-
-files in state.json are paths under BepInEx/ like plugins/Foo/Foo.dll. they stay that way while
-the mod is unticked. locate() knows where an unticked one actually is
-
-an entry is one thing in the list. a plugin entry is the bare name of a dll or folder in plugins/.
-a patcher entry is the same thing in patchers/ with patchers/ in front so the two never clash
-"""
 import json, pathlib, shutil, time, zipfile
 
 from . import meta
 
+# where mods live on disk and how they get moved around. a Layout is one BepInEx install plus the
+# C3ML folder next to it. BepInEx/plugins is what BepInEx loads. C3ML/disabled has the unticked
+# plugins and sits outside BepInEx cause it scans plugins/ all the way down. C3ML/disabled-patchers
+# has the unticked patchers. C3ML/old gets anything a mod replaced or that got taken out, sorted
+# into folders by time, so nothing gets straight up deleted. C3ML/state.json has every mod C3ML
+# put in with its version and each file it wrote.
+#
+# files in state.json are paths under BepInEx/ like plugins/Foo/Foo.dll. they stay that way while
+# the mod is unticked. locate() knows where an unticked one actually is.
+#
+# an entry is one thing in the list. a plugin entry is the bare name of a dll or folder in plugins/.
+# a patcher entry is the same thing in patchers/ with patchers/ in front so the two never clash.
+
 KINDS = ("plugins", "patchers", "config")
 PATCHER = "patchers/"
+# the new version gets unpacked here first and update.json lists the moves of a swap in progress
+STAGING, JOURNAL = "staging", "update.json"
 
 
 class Layout:
@@ -276,6 +277,202 @@ class Layout:
         inst[key] = dict(prev, names=names, files=wrote, source=path.name)
         self.save_state(state)
         return names
+
+    # swapping in a new version
+
+    def copies(self, key, guid=None):
+        """the entries the mod under key has right now plus any other entry carrying its guid"""
+        out = {e for f in self.state().get("installed", {}).get(key, {}).get("files", []) if (e := entry_of(f))}
+        for name, _on in self.entries() if guid else ():
+            try:
+                if guid in self.guids(name):
+                    out.add(name)
+            except OSError:
+                continue
+        return {e for e in out if self.path(e)}
+
+    def swap(self, path, progress=None, name=None, key=None, guid=None):
+        """add_file for a mod that might be in already. the new version gets unpacked off to the side
+        first and only moves in once all of it came out. the old one goes to old/ and if any
+        move fails everything goes back where it was"""
+        self.recover()
+        path = pathlib.Path(path)
+        key = key or "file:" + path.name
+        name = name or path.stem
+        tick = progress or (lambda _v: None)
+        stage = Layout(self.c3ml / STAGING)
+        shutil.rmtree(stage.root, ignore_errors=True)
+        try:
+            stage.add_file(path, lambda v: tick(v * 0.6), name, key)
+            old = self.copies(key, guid)
+            if not old:
+                return self.add_file(path, lambda v: tick(0.6 + v * 0.4), name, key)
+            # a download without the plugin in it would swap a working mod for a readme
+            if guid and not stage.find_guid(guid):
+                raise RuntimeError(f"the new download doesnt have {name} in it")
+            # when another key put the old copy in, whatever else came with it that the new one ships again
+            # is the old version too. like its patcher
+            owners = {self.owner(e) for e in old} - {None, key}
+            old |= {e for e, _on in stage.entries() if self.path(e) and self.owner(e) in owners}
+            moves, s = self._plan(stage, key, guid, old)
+            self._commit(moves, s, lambda v: tick(0.6 + v * 0.4))
+            return s["installed"][key]["names"]
+        finally:
+            shutil.rmtree(stage.root, ignore_errors=True)
+            self._dlls.clear()
+
+    def _plan(self, stage, key, guid, old):
+        """the moves that take the old version out and put the staged one in plus the state after"""
+        s = self.state()
+        inst = s.setdefault("installed", {})
+        prev = inst.get(key, {})
+        staged = stage.state()["installed"][key]
+        was = {e: self.where(e) for e in old}
+        plug = [on for e, on in was.items() if not e.startswith(PATCHER)]
+        on = any(plug) if plug else any(was.values())
+        ours = {entry_of(f) for f in prev.get("files", [])}
+        # a copy found by guid that another key put in is the old version too. the rest of that key stays
+        others = {k: m for k, m in inst.items() if k != key and "files" in m}
+        taken = {k: [f for f in m["files"] if entry_of(f) in old - ours] for k, m in others.items()}
+        shared = {f for k, m in others.items() for f in m["files"] if f not in taken[k]}
+        mine = [f for f in prev.get("files", []) if not f.startswith("config/")]
+        gone = [f for f in dict.fromkeys(mine + [f for fs in taken.values() for f in fs]) if f not in shared]
+        stamp = self._stamp()
+        moves, out = [], []
+
+        def leaving(p):
+            return any(p == o or p.is_relative_to(o) for o in out)
+        for f in gone:
+            p = self.locate(f)
+            if p and p.is_file():
+                moves.append((p, stamp.joinpath(*f.split("/"))))
+                out.append(p)
+        # nobody tracked it so all of it is the old version
+        known = {entry_of(f) for m in inst.values() for f in m.get("files", [])}
+        for e in sorted(old - known):
+            live, _parked, bare = self.sides(e)
+            p = self.path(e)
+            moves.append((p, stamp / live.name / bare))
+            out.append(p)
+
+        foreign, claim = set(), []
+        for f in staged["files"]:
+            e = entry_of(f)
+            src = stage.bepinex.joinpath(*f.split("/"))
+            if e is None:
+                # config the player already has wins like it does in add_file
+                if not self.live(f).exists():
+                    moves.append((src, self.live(f)))
+                claim.append(f)
+                continue
+            if e not in old and self.path(e):
+                foreign.add(e)  # some other mod sits there. it keeps its copy
+                continue
+            here = self.locate(f)
+            if here and not leaving(here):
+                if f in shared:
+                    claim.append(f)
+                    continue
+                # a file the old version never listed thats in the way of a new one
+                moves.append((here, stamp.joinpath(*f.split("/"))))
+                out.append(here)
+            moves.append((src, self.live(f) if was.get(e, on) else self.parked(f)))
+            claim.append(f)
+        own = {guid} if guid else {g for e in old for g in guids_in(self, e)}
+        for e in sorted(foreign):
+            if own & guids_in(stage, e):
+                raise RuntimeError(f"theres something else called {e.removeprefix(PATCHER)} in the way")
+        if not any(entry_of(f) for f in claim):
+            raise RuntimeError("theres nothing of the new version left to put in")
+
+        keep = [f for f in prev.get("files", []) if f.startswith("config/") and not loader_file(f.split("/"))]
+        for k, fs in taken.items():
+            if not fs:
+                continue
+            m = inst[k]
+            m["files"] = [f for f in m["files"] if f not in fs]
+            m["names"] = [n for n in m.get("names", []) if n not in old]
+            if not any(entry_of(f) for f in m["files"]):
+                # only its config is left so the new version owns that now
+                keep += [f for f in m["files"] if not loader_file(f.split("/"))]
+                del inst[k]
+        names = [n for n in staged["names"] if n not in foreign]
+        inst[key] = dict(prev, names=names, files=list(dict.fromkeys(keep + claim)), source=staged["source"])
+        return moves, s
+
+    def _commit(self, moves, s, tick):
+        # the journal lists every move before the first one so recover() can undo a crash too
+        before = self.state_file.read_text() if self.state_file.is_file() else None
+        self.c3ml.mkdir(parents=True, exist_ok=True)
+        journal = self.c3ml / JOURNAL
+        journal.write_text(json.dumps({"moves": [[str(a), str(b)] for a, b in moves], "state": before}))
+        try:
+            for i, (a, b) in enumerate(moves):
+                b.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(a), str(b))
+                tick((i + 1) / len(moves))
+            self.save_state(s)
+        except BaseException:
+            self.recover()
+            raise
+        journal.unlink()
+        for a, _b in moves:
+            self._tidy(a.parent)
+
+    def recover(self):
+        """undoes a swap that got cut off so the old version is back. True if there was one"""
+        journal = self.c3ml / JOURNAL
+        try:
+            j = json.loads(journal.read_text())
+        except (OSError, ValueError):
+            return False
+        for a, b in reversed(j["moves"]):
+            a, b = pathlib.Path(a), pathlib.Path(b)
+            if b.exists() and not a.exists():
+                a.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(b), str(a))
+            self._tidy(b.parent)
+        if j["state"] is None:
+            self.state_file.unlink(missing_ok=True)
+        else:
+            self.state_file.write_text(j["state"])
+        shutil.rmtree(self.c3ml / STAGING, ignore_errors=True)
+        journal.unlink()
+        self._dlls.clear()
+        return True
+
+    def _stamp(self):
+        base = self.old / time.strftime("%Y-%m-%d %H%M%S")
+        stamp, n = base, 1
+        while stamp.exists():
+            n += 1
+            stamp = base.with_name(f"{base.name} {n}")
+        return stamp
+
+    def _tidy(self, d):
+        # clears the empty folders a move left behind. plugins/ and the rest stay but an empty old/ can go
+        for top in (self.plugins, self.patchers, self.bepinex / "config", self.disabled,
+                    self.disabled_patchers, self.old):
+            if d.is_relative_to(top):
+                prune(d, self.c3ml if top == self.old else top)
+                return
+
+
+def entry_of(rel):
+    """the list entry a tracked file belongs to. None for config"""
+    kind, *rest = rel.split("/")
+    if kind == "plugins" and rest:
+        return rest[0]
+    if kind == "patchers" and rest:
+        return PATCHER + rest[0]
+    return None
+
+
+def guids_in(layout, name):
+    try:
+        return set(layout.guids(name))
+    except OSError:
+        return set()
 
 
 def kind_of(data):

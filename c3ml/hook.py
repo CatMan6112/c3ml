@@ -1,12 +1,12 @@
-"""points a games doorstop at a C3ML profile so the game folder never gets mods in it
-
-the only file C3ML changes in the game folder is doorstop_config.ini. the first time
-it does the original gets copied to <profile>/C3ML/doorstop_config.ini.orig. BepInEx
-works out its own root from where the preloader is. so with target_assembly pointing
-into the profile the plugins and patchers and config and logs all live there too.
-putting the old ini back is the whole uninstall
-"""
 import pathlib, re, shutil, sys
+
+# points a games doorstop at a C3ML profile so the game folder never gets mods in it. the only
+# file C3ML changes in the game folder is doorstop_config.ini. the first time it does the original
+# gets copied to <profile>/C3ML/doorstop_config.ini.orig.
+#
+# BepInEx works out its own root from where the preloader is. so with target_assembly pointing into
+# the profile, the plugins and patchers and config and logs all live there too. putting the old ini
+# back is the whole uninstall.
 
 INI = "doorstop_config.ini"
 # doorstop 4 says target_assembly and doorstop 3 said targetAssembly

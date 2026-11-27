@@ -1,17 +1,17 @@
-"""the search box. plain words plus CKAN style filters
-
-plain words match name and guid and author and typos are ok. wrap words in double
-quotes to need the whole phrase. is: takes installed/notinstalled/enabled/disabled/upgradeable/new
-and patcher and external for mods that didnt come in through C3ML
-and broken/conflict/needs/partly/unchecked from the compat check. unrated is a Nexus mod
-nobody has marked adult or not yet.
-author: and by: and @name all look at the github owner. name: and guid: and desc: only look in
-that one field. version: or v: takes a prefix like v:1 or a compare like v:>=1.2. a dash in front
-flips any of them.
-
-filter names and is: values get fixed when theyre a typo away so is:instaled works
-"""
 import difflib, re
+
+# the search box. plain words match name and guid and author and typos are ok. wrap words in double
+# quotes to need the whole phrase.
+#
+# is: takes installed/notinstalled/enabled/disabled/upgradeable/new and patcher and external for mods
+# that didnt come in through C3ML and broken/conflict/needs/partly/unchecked from the compat check.
+# unrated is a Nexus mod nobody has marked adult or not yet.
+#
+# author: and by: and @name all look at the github owner. name: and guid: and desc: only look in that
+# one field. version: or v: takes a prefix like v:1 or a compare like v:>=1.2. a dash in front flips
+# any of them.
+#
+# filter names and is: values get fixed when theyre a typo away so is:instaled works.
 
 KEYS = {"is": "is", "not": "not", "author": "author", "by": "author", "name": "name",
         "guid": "guid", "id": "guid", "desc": "desc", "version": "version", "v": "version"}

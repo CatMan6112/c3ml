@@ -1,14 +1,11 @@
-"""does a mod fit the game thats installed and the mods next to it. reads dlls and runs nothing
-
-game side looks up every game type and member a mod names and every harmony patch target in the
-games own Assembly-CSharp. mod side is BepInDependency and BepInIncompatibility and BepInProcess
-and two copies of one guid. patches done in code with harmony.Patch dont show up yet
-
-python3 -m c3ml.compat prints a verdict for every mod in every install it finds
-"""
 import hashlib, pathlib
 
 from . import meta, search
+
+# does a mod fit the game thats installed and the mods next to it. reads dlls and runs nothing.
+# game side looks up every game type and member a mod names and every harmony patch target in
+# the games own Assembly-CSharp. mod side checks BepInDependency, BepInIncompatibility,
+# BepInProcess and two copies of one guid. patches done in code with harmony.Patch dont show up yet.
 
 GAME = "Assembly-CSharp"
 
@@ -311,5 +308,6 @@ def main():
                 print(f"           {len(v.unsure)} patches cant be checked from the dll")
 
 
+# python3 -m c3ml.compat prints a verdict for every mod in every install it finds
 if __name__ == "__main__":
     main()

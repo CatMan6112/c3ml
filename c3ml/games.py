@@ -1,9 +1,10 @@
-"""finding C:U installs on mac, windows and linux"""
 import hashlib, json, os, pathlib, re, subprocess, sys
 
 from . import compat
 from .files import Layout
 from .hook import Hook
+
+# finding C:U installs on mac, windows and linux.
 
 FOLDERS = ("Casualties Unknown", "Casualties Unknown Demo")
 HOME = pathlib.Path.home()

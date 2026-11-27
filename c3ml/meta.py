@@ -1,11 +1,9 @@
-"""reads .NET metadata out of a dll without running it. stdlib only
-
-enough of ECMA-335 to see what a mod is, what it needs and what it pokes at in the game.
-nested type names come out as Ns.Outer+Inner which is how harmony and typeof write them too
-
-python3 -m c3ml.meta some.dll prints what it found
-"""
 import collections, pathlib, struct, sys
+
+
+# reads .NET metadata out of a dll without running it. stdlib only.
+# enough of ECMA-335 to see what a mod is, what it needs and what it pokes at in the game. nested
+# type names come out as Ns.Outer+Inner which is how harmony and typeof write them too.
 
 
 class BadImage(Exception):
@@ -836,5 +834,6 @@ def main(argv):
     return 0
 
 
+# python3 -m c3ml.meta some.dll prints what it found
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
