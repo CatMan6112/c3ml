@@ -61,6 +61,11 @@ class App:
         self.busy = False
         self.todo = []  # catalog mods with a newer version than the one thats in
         self.pages = []  # Nexus pages to open once whats running is done
+        # Nexus pages waiting for their button to be pressed. only the first one opens in the browser,
+        # the next opens when its nxm link comes back, so Update all doesnt open a tab per mod
+        self.nexus_queue = []
+        self.nexus_shown = set()  # already open, so it doesnt open twice
+        self.link_mod = None  # the Nexus mod the running job came from a link for
         self.q = queue.Queue()
         threading.Thread(target=lambda: feeds.refresh() and self.q.put(("feeds", None)), daemon=True).start()
         self.popup = None
@@ -619,19 +624,40 @@ class App:
 
     def open_nexus(self, pages):
         # nexus only gives download links to Premium so its own button has to be pressed, updates too
-        # that button sends an nxm link and it comes back here if C3ML is the one taking them
+        # that button sends an nxm link and it comes back here if C3ML is the one taking them.
+        # these go to the front so a row you just clicked opens now, even if older ones are waiting
         pages = list(dict.fromkeys(p for p in pages if p))
         if not pages:
             return
+        self.nexus_queue = pages + [p for p in self.nexus_queue if p not in pages]
+        self.nexus_shown -= set(pages)  # so clicking it again opens it again
         if "nxm" not in self.settings and not register.ours():
             Notice(self.root, self.f, NXM_ASK, title="Nexus",
-                   choices=[("Yes", lambda: self.take_links(True, pages)),
-                            ("No", lambda: self.take_links(False, pages))])
+                   choices=[("Yes", lambda: self.take_links(True)),
+                            ("No", lambda: self.take_links(False))])
         else:
+            self.next_page()
+
+    def next_page(self):
+        if not self.nexus_queue or self.nexus_queue[0] in self.nexus_shown:
+            return
+        # if C3ML isnt the one taking the links nothing comes back to open the next one, so they all open
+        if not register.ours():
+            pages, self.nexus_queue = self.nexus_queue, []
             for p in pages:
                 webbrowser.open(p)
+            return
+        self.nexus_shown.add(self.nexus_queue[0])
+        webbrowser.open(self.nexus_queue[0])
 
-    def take_links(self, yes, pages):
+    def link_done(self, mod, pages):
+        # the link for that mod came back, so its page is done even if the update didnt go in. the
+        # error says why and the arrow stays. Nexus mods an update needs go to the back of the queue
+        self.nexus_queue = [p for p in self.nexus_queue if nxm.mod_of(p) != mod]
+        self.nexus_queue += [p for p in dict.fromkeys(pages) if p and p not in self.nexus_queue]
+        self.next_page()
+
+    def take_links(self, yes):
         self.settings["nxm"] = yes
         games.save_settings(self.settings)
         if yes:
@@ -639,8 +665,7 @@ class App:
                 register.register()
             except Exception as e:  # noqa: BLE001 anything the OS throws means the links stay where they were
                 self.error(f"Could not hook up Nexus links: {e}")
-        for p in pages:
-            webbrowser.open(p)
+        self.next_page()
 
     def nexus_key(self, saved):
         self.settings["nexus_key"] = saved
@@ -687,6 +712,7 @@ class App:
             else:
                 catalog.install(mod, lay, p)
         self.show("installed")
+        self.link_mod = link.mod
         self.run(hit.name if hit else "Nexus", job)
 
     def slide_dune(self, f):
@@ -736,7 +762,11 @@ class App:
                         self.error(v)
                     self.draw_list()
                     pages, self.pages = self.pages, []
-                    self.open_nexus(pages)
+                    mod, self.link_mod = self.link_mod, None
+                    if mod is not None:
+                        self.link_done(mod, pages)
+                    else:
+                        self.open_nexus(pages)
                     self.root.after(50, self.next_link)
         except queue.Empty:
             pass

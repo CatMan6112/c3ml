@@ -135,8 +135,11 @@ def install(mod, layout, progress, mods=None, edition=None, seen=None):
         path = download(mod, lambda v: progress(v * 0.7), t)
         layout.swap(path, lambda v: progress(0.7 + v * 0.3), name=mod.name, key=mod.repo, guid=mod.guid)
     s = layout.state()
-    # a Nexus file the feed hasnt read yet has no guid til the dll gets looked at
-    s["installed"][mod.repo].update({k: v for k, v in (("guid", mod.guid), ("version", mod.version)) if v})
+    # a Nexus file the feed hasnt read yet has no guid til the dll gets looked at.
+    # ref is the file it came from so outdated can tell its the same one the catalog has
+    ref = getattr(mod, "ref", None) or mod.url
+    got = (("guid", mod.guid), ("version", mod.version), ("ref", ref))
+    s["installed"][mod.repo].update({k: v for k, v in got if v})
     layout.save_state(s)
     if mods is None:
         return [], []
@@ -207,8 +210,13 @@ def outdated(mods, layout):
     state = layout.state().get("installed", {})
     out = {}
     for m in mods:
+        mine = state.get(m.repo, {})
+        # the feed version and the one in the dll dont always match. so if the file thats in is
+        # the exact file the catalog has, its up to date whatever the versions say
+        if mine.get("ref") and mine["ref"] == m.url:
+            continue
         # state.json has the version for one whose dll cant be read or has no guid
-        v = have.get(m.guid) or state.get(m.repo, {}).get("version")
+        v = have.get(m.guid) or mine.get("version")
         if v and search.vtuple(m.version) > search.vtuple(v):
             out[m.guid] = m
     return out

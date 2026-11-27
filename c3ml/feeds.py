@@ -2,9 +2,9 @@ import json, os, pathlib, tempfile, time, urllib.request
 
 from . import games
 
-# Nexus and Thunderstore mods from jimmyking9999999/Metadata-generator. it checks both sites every
-# hour, downloads new versions and reads the dlls, so every entry comes with its BepInPlugin guids,
-# versions and hashes. C3ML keeps a copy of each feed in its config folder and only fetches again
+# Nexus and Thunderstore mods from jimmyking9999999/Metadata-generator. it checks both sites about
+# every 8 hours, downloads new versions and reads the dlls, so every entry comes with its BepInPlugin
+# guids, versions and hashes. C3ML keeps a copy of each feed in its config folder and only fetches again
 # when that copy is an hour old. a failed fetch just keeps the old copy.
 # Nexus wont hand out download links without Premium, so a Nexus mod still opens its files page,
 # but the Mod Manager Download button there now sends the file back to C3ML through an nxm link.

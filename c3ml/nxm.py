@@ -26,6 +26,12 @@ class Link:
         return f"nexus://{self.game}/{self.mod}/{self.file}"
 
 
+def mod_of(page):
+    """the Nexus mod id from a mod page url, None for anything else"""
+    m = re.search(r"nexusmods\.com/[^/]+/mods/(\d+)", page or "", re.I)
+    return int(m.group(1)) if m else None
+
+
 def find(argv):
     return next((a for a in argv if a.lower().startswith("nxm://")), None)
 
@@ -82,6 +88,7 @@ class Download:
         self.source = "nexus"
         self.asset = os.path.basename(info.get("file_name") or f"{link.mod}-{link.file}.zip")
         self.url = url
+        self.ref = link.feed_url  # url is a cdn link that runs out, so state.json keeps this instead
         self.warn = None
         same = known and known.url == link.feed_url
         # a file the feed read gets its hash checked. any other file of the same mod still goes
