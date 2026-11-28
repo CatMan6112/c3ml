@@ -1,6 +1,7 @@
 import hashlib, json, os, pathlib, re, subprocess, sys
 
 from . import compat
+from . import mosu as mosu_mod
 from .files import Layout
 from .hook import Hook
 
@@ -49,29 +50,114 @@ def save_settings(s):
     SETTINGS.write_text(json.dumps(s, indent=1))
 
 
-def steam_roots():
-    if sys.platform == "win32":
-        pf = os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")
-        return [pathlib.Path(pf) / "Steam"]
-    if sys.platform == "darwin":
-        return [HOME / "Library/Application Support/Steam"]
-    return [HOME / ".steam/steam", HOME / ".local/share/Steam",
-            HOME / ".var/app/com.valvesoftware.Steam/.local/share/Steam"]
+class Steam:
+    """one Steam install. inside a wine bottle its windows paths get turned into mac ones"""
+
+    def __init__(self, root, bottle=None):
+        self.root, self.bottle = pathlib.Path(root), bottle
+
+    def local(self, path):
+        if self.bottle is None:
+            return pathlib.Path(path)
+        return wine_path(self.bottle, path)
 
 
-def steam_libraries():
-    libs = []
-    for root in steam_roots():
-        vdf = root / "steamapps/libraryfolders.vdf"
-        found = [root]
+def wine_path(bottle, path):
+    """C:\\Games\\x in a bottle as a real path, through the bottles dosdevices links"""
+    path = path.replace("\\", "/")
+    if len(path) < 2 or path[1] != ":":
+        return pathlib.Path(path)
+    drive = pathlib.Path(bottle) / "dosdevices" / (path[0].lower() + ":")
+    try:
+        drive = drive.resolve()  # c: is a link to drive_c and the real folder reads nicer
+    except OSError:
+        pass
+    return drive.joinpath(*[x for x in path[2:].split("/") if x])
+
+
+def _registry_steam():
+    import winreg
+    out = []
+    for hive, key, value in ((winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam", "SteamPath"),
+                             (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath"),
+                             (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Valve\Steam", "InstallPath")):
         try:
-            found += [pathlib.Path(p.replace("\\\\", "\\")) for p in re.findall(r'"path"\s+"([^"]+)"', vdf.read_text())]
+            with winreg.OpenKey(hive, key) as k:
+                out.append(pathlib.Path(winreg.QueryValueEx(k, value)[0]))
+        except OSError:
+            pass
+    return out
+
+
+BOTTLES = HOME / "Library/Application Support/CrossOver/Bottles"
+
+
+def bottles():
+    """CrossOver bottles on a mac. each is a little windows with its own C: drive"""
+    if sys.platform != "darwin" or not BOTTLES.is_dir():
+        return []
+    return sorted(b for b in BOTTLES.iterdir() if (b / "dosdevices").is_dir())
+
+
+def _bottle_steams(bottle):
+    spots = [r"C:\Program Files (x86)\Steam", r"C:\Program Files\Steam"]
+    # Steam remembers where it went in the bottles registry, which catches a custom folder
+    try:
+        reg = (bottle / "user.reg").read_text(errors="replace")
+        spots += [m.replace("\\\\", "\\") for m in re.findall(r'^"SteamPath"="([^"]+)"', reg, re.M)]
+    except OSError:
+        pass
+    return [Steam(wine_path(bottle, s), bottle) for s in spots]
+
+
+def steams():
+    if sys.platform == "win32":
+        pf = [os.environ.get(v) for v in ("ProgramFiles(x86)", "ProgramFiles")]
+        roots = _registry_steam() + [pathlib.Path(p) / "Steam" for p in pf if p]
+        out = [Steam(r) for r in roots]
+    elif sys.platform == "darwin":
+        out = [Steam(HOME / "Library/Application Support/Steam")]
+        for b in bottles():
+            out += _bottle_steams(b)
+    else:
+        out = [Steam(r) for r in (HOME / ".steam/steam", HOME / ".steam/root", HOME / ".local/share/Steam",
+                                  HOME / ".var/app/com.valvesoftware.Steam/.local/share/Steam",
+                                  HOME / "snap/steam/common/.local/share/Steam")]
+    return [s for s in out if s.root.is_dir()]
+
+
+def libraries():
+    """(Steam, library folder) for every Steam library on this machine, bottles included"""
+    libs, seen = [], set()
+    for steam in steams():
+        found = [steam.root]
+        try:
+            vdf = (steam.root / "steamapps/libraryfolders.vdf").read_text(errors="replace")
+            found += [steam.local(p.replace("\\\\", "\\")) for p in re.findall(r'"path"\s+"([^"]+)"', vdf)]
         except OSError:
             pass
         for lib in found:
-            if lib.is_dir() and lib.resolve() not in [l.resolve() for l in libs]:
-                libs.append(lib)
+            key = same(lib)
+            if key and lib.is_dir() and key not in seen:
+                seen.add(key)
+                libs.append((steam, lib))
     return libs
+
+
+def same(path):
+    """what makes two paths the same folder. inside a bottle the case can differ and still be one"""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    if not st.st_ino:
+        # some drives on windows give every file inode 0, so the spelled out path has to do
+        return os.path.normcase(os.path.abspath(path))
+    return st.st_dev, st.st_ino
+
+
+def steam_libraries():
+    return [lib for _steam, lib in libraries()]
 
 
 def game_files(root):
@@ -135,6 +221,7 @@ class Install:
 
     def __init__(self, label, root, disabled=None, profile=None, game=None, keep=()):
         self.label, self.root = label, pathlib.Path(root)
+        self.mosu = None  # the MOS:U game app when this is MOS:U
         self.game = pathlib.Path(game) if game else self.root
         if profile is None:
             in_game = (self.root / "BepInEx").is_dir() and not (self.root / "doorstop_config.ini").is_file()
@@ -172,27 +259,56 @@ class Install:
         except OSError:
             return False
 
+    def loader_off(self):
+        """True for a MOS:U app that wouldnt load BepInEx as it is"""
+        return self.mosu is not None and not mosu_mod.enabled(self.mosu)
+
+    def turn_on(self, progress=lambda v: None):
+        """switches MOS:U mod loading on the way its launcher does"""
+        if self.running():
+            raise RuntimeError("close the game first, it gets signed again")
+        mosu_mod.turn_on(self.mosu, progress)
+
     def has_bepinex(self):
         b = self.layout.bepinex
+        if self.loader_off():
+            return False
         if self.layout.root != self.root and self.hook.present() and not self.hook.hooked():
             return False
         return (b / "core").is_dir() or (b / "plugins").is_dir()
 
 
+def mosu():
+    """the MOS:U install or None. it shows up even with mods off so they can be turned on from here"""
+    if sys.platform != "darwin":
+        return None
+    app = MOSU_APP if mosu_mod.is_game(MOSU_APP) else mosu_mod.find_app()
+    mods = mosu_mod.mods_dir(app) if app else MOSU
+    if not app and not mods.is_dir():
+        return None
+    # the launcher puts its own plugin in macos-unknown/ every time so it belongs to no profile
+    g = Install("MOS:U", mods, mods / "disabled", profile=mods, game=app or MOSU_APP, keep={"macos-unknown"})
+    g.mosu = app
+    return g
+
+
 def find(extra=()):
     out = []
     # MOS:U is mac only so nobody else gets offered it
-    if sys.platform == "darwin" and MOSU.is_dir():
-        # the launcher puts its own plugin in macos-unknown/ every time so it belongs to no profile
-        out.append(Install("MOS:U", MOSU, MOSU / "disabled", profile=MOSU, game=MOSU_APP,
-                           keep={"macos-unknown"}))
-    for lib in steam_libraries():
+    if g := mosu():
+        out.append(g)
+    seen = set()
+    for steam, lib in libraries():
         for name in FOLDERS:
             d = lib / "steamapps/common" / name
-            if d.is_dir():
-                out.append(Install(name, d))
+            key = same(d)
+            if key and d.is_dir() and key not in seen:
+                seen.add(key)
+                out.append(Install(f"{name} ({steam.bottle.name} bottle)" if steam.bottle else name, d))
     for p in extra:
         p = pathlib.Path(p)
-        if p.is_dir() and all(i.root.resolve() != p.resolve() for i in out):
+        key = same(p)
+        if key and p.is_dir() and key not in seen and all(same(i.root) != key for i in out):
+            seen.add(key)
             out.append(Install(p.name, p))
     return out

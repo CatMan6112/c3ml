@@ -555,8 +555,24 @@ class App:
 
     # doing stuff
 
+    def loaded(self, job):
+        """the job with MOS:U mod loading switched on first when its off, since nothing would load"""
+        g = self.install
+        if not g or not g.loader_off():
+            return job
+
+        def both(p):
+            g.turn_on(lambda v: p(v * 0.3))
+            job(lambda v: p(0.3 + v * 0.7))
+        return both
+
     def flip(self, name, on):
         if self.busy:
+            return
+        if not on and self.install.loader_off():
+            lay = self.install.layout
+            self.just_on = name
+            self.run(name, self.loaded(lambda p: lay.set_entry(name, True)))
             return
         try:
             self.install.layout.set_entry(name, not on)
@@ -581,7 +597,7 @@ class App:
             self.open_nexus([mod.page])
             return
         mod = mod.for_edition(games.edition_of(self.install.world()))
-        go = lambda: self.run(mod.name, lambda p: catalog.install(mod, lay, p))
+        go = lambda: self.run(mod.name, self.loaded(lambda p: catalog.install(mod, lay, p)))
         if mod.warn:
             Notice(self.root, self.f, mod.warn, title=mod.name, choices=[("Proceed", go), ("Cancel", None)])
         else:
@@ -598,7 +614,7 @@ class App:
             def job(p):
                 for i, path in enumerate(paths):
                     lay.add_file(path, lambda v, i=i: p((i + v) / len(paths)))
-            self.run("C3ML", job)
+            self.run("C3ML", self.loaded(job))
 
     def update(self, todo):
         if self.busy or not self.install or not todo:
@@ -611,7 +627,7 @@ class App:
 
         def job(p):
             self.report(*catalog.update_all(todo, g.layout, p, mods, edition))
-        self.run(todo[0].name if len(todo) == 1 else "C3ML", job)
+        self.run(todo[0].name if len(todo) == 1 else "C3ML", self.loaded(job))
 
     def report(self, nexus, failed):
         # runs in the job. Nexus pages wait til its done and whatever broke goes on the error line
@@ -713,7 +729,7 @@ class App:
                 catalog.install(mod, lay, p)
         self.show("installed")
         self.link_mod = link.mod
-        self.run(hit.name if hit else "Nexus", job)
+        self.run(hit.name if hit else "Nexus", self.loaded(job))
 
     def slide_dune(self, f):
         # comes in past the bottom left corner and stays there staring
