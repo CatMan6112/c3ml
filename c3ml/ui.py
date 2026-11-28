@@ -138,7 +138,7 @@ class Notice:
     # choices swaps OK for your own label and callback buttons. closing the window picks none of them
     NW = 340
 
-    def __init__(self, over, fonts, text, title="C3ML", choices=None):
+    def __init__(self, over, fonts, text, title="C3ML", choices=None, head=None):
         self.win = win = tk.Toplevel(over, bg=BG)
         win.title(title)
         win.resizable(False, False)
@@ -147,7 +147,10 @@ class Notice:
         cv = tk.Canvas(win, width=self.NW, height=10, bg=BG, highlightthickness=0, bd=0)
         cv.pack()
         mid = self.NW / 2
-        body = cv.create_text(mid, 20, text=text, font=fonts.small, fill=INK,
+        top = 20
+        if head:
+            top = cv.bbox(cv.create_text(mid, 20, text=head, font=fonts.bold, fill=INK, anchor="n"))[3] + 10
+        body = cv.create_text(mid, top, text=text, font=fonts.small, fill=INK,
                               width=self.NW - 40, justify="center", anchor="n")
         by = cv.bbox(body)[3] + 20
         choices = choices or [("OK", None)]

@@ -2,7 +2,7 @@ import datetime, os, queue, re, subprocess, sys, threading, webbrowser
 import tkinter as tk
 from tkinter import filedialog
 
-from . import catalog, compat, feeds, files, games, nxm, profiles, register, search
+from . import catalog, compat, feeds, files, games, nxm, profiles, register, search, selfupdate
 from .profilewin import ProfileWindow
 from .ui import BG, DIM, FILL, INK, LINK, RED, Bar, Button, Dropdown, Fonts, KeyWindow, Notice, ProgressWindow, arrow, \
     checkbox, fit, later, link
@@ -79,6 +79,8 @@ class App:
         except OSError:
             pass  # links just start their own window then
         threading.Thread(target=register.refresh, daemon=True).start()
+        self.release = None  # a newer C3ML waiting for a quiet moment to ask about
+        threading.Thread(target=self.check_update, daemon=True).start()
 
         self.LW = W - 2 * LX
         self.bottom = LY + ROWS * RH + 4
@@ -165,6 +167,10 @@ class App:
         root.bind("<Command-f>" if sys.platform == "darwin" else "<Control-f>",
                   lambda _e: (self.entry.focus_set(), self.entry.select_range(0, "end")))
         self.show("installed")
+        why = self.settings.pop("update_error", None)
+        if why:
+            games.save_settings(self.settings)
+            self.error(f"Update failed: {why}")
         self.poll()
         root.after(100, self.pump)
         root.after(50, lambda: (root.lift(), root.focus_force()))
@@ -769,6 +775,19 @@ class App:
                     self.mods = catalog.load()
                     if not self.busy:
                         self.draw_list()
+                elif kind == "update":
+                    self.release = v
+                    self.offer_update()
+                elif kind == "uprog" and self.popup:
+                    self.popup.set(v)
+                elif kind == "updated":
+                    self.updated(v)
+                elif kind == "upfail":
+                    if self.popup:
+                        self.popup.close()
+                        self.popup = None
+                    self.busy = False
+                    self.error(f"Update failed: {v}")
                 elif kind == "done":
                     if self.popup:
                         self.popup.close()
@@ -784,9 +803,65 @@ class App:
                     else:
                         self.open_nexus(pages)
                     self.root.after(50, self.next_link)
+                    self.root.after(100, self.offer_update)
         except queue.Empty:
             pass
         self.root.after(100, self.pump)
+
+    # updating C3ML itself
+
+    def check_update(self):
+        try:
+            rel = selfupdate.newer_release()
+        except Exception:  # noqa: BLE001 offline or github is down so it tries again next launch
+            rel = None
+        # after the check so the copy that just updated has had time to quit
+        selfupdate.tidy()
+        if rel and rel["tag"] != self.settings.get("skip_update"):
+            self.q.put(("update", rel))
+
+    def offer_update(self):
+        # waits for whatever is going in and for nxm links so it never pops up over another box
+        rel = self.release
+        if not rel or self.busy or self.links or self.popup:
+            return
+        self.release = None
+        Notice(self.root, self.f, f"{rel['title']}\n\n{rel['summary']}".strip(), title="Update",
+               head="do u wanna update? :3",
+               choices=[("No", lambda: self.skip_update(rel)), ("Yes", lambda: self.start_update(rel))])
+
+    def skip_update(self, rel):
+        # no is for this version. the next one asks again
+        self.settings["skip_update"] = rel["tag"]
+        games.save_settings(self.settings)
+
+    def start_update(self, rel):
+        if self.busy:
+            return
+        self.close_profiles()
+        self.busy = True
+        self.error("")
+        self.popup = ProgressWindow(self.root, self.f, "Update")
+
+        def work():
+            try:
+                self.q.put(("updated", selfupdate.install(rel, selfupdate.here(),
+                                                          lambda v: self.q.put(("uprog", v)))))
+            except Exception as e:  # noqa: BLE001 anything here leaves the old C3ML as it was
+                self.q.put(("upfail", str(e)))
+        threading.Thread(target=work, daemon=True).start()
+
+    def updated(self, exe):
+        # the new C3ML needs the nxm socket so this one lets go of it first
+        if self.listener:
+            self.listener.close()
+            self.listener = None
+        if exe:
+            subprocess.Popen([str(exe), selfupdate.FINISH, str(selfupdate.here())], cwd=str(exe.parent),
+                             close_fds=True)
+        else:
+            subprocess.Popen(["open", "-n", str(selfupdate.here())])
+        self.root.after(300, self.root.destroy)
 
     def open_folder(self):
         g = self.install
@@ -802,6 +877,9 @@ class App:
 
 
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == selfupdate.FINISH:
+        selfupdate.finish(sys.argv[2])
+        return
     url = nxm.find(sys.argv[1:])
     if url and nxm.send(url):
         return  # the C3ML thats already open takes it
