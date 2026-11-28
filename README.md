@@ -10,6 +10,10 @@
   <a href="https://github.com/CatMan6112/c3ml/releases"><img src="https://img.shields.io/github/downloads/CatMan6112/c3ml/total?style=flat-square" alt="downloads"></a>
 </p>
 
+<p align="center">
+  <img src="docs/screenshot.png" width="420" alt="C3ML main window with installed mods">
+</p>
+
 ---
 
 ## Intro
