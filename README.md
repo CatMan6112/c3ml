@@ -22,6 +22,8 @@ Do you like modding your fffaaavvorriiitttteee cute-things-suffering game? Do yo
 
 "What is C3ML?" You may be asking yourself. C3ML is an absolute, state of the art mod loader system! That's right! Packed with automated mod detections for both Github and Nexus mods (courtesy of our lord and savior, [Metadata Generator](https://github.com/jimmyking9999999/Metadata-generator))!
 
+Simply follow the install directions listed on each release page!
+
 C3ML gathers mod indexes by a custom search, and by Jimmy's metadata-generator. While it's source code isn't directly implemented, it still plays a large part in the massive mod index, so it might as well be in the credited.
 
 All of your favorite mods are supported! [Casualties Together](https://github.com/creaturefeaturelarry/casualties-together), [QoL Unknown](https://github.com/jimmyking9999999/QoL-Unknown), and of course, [MacOS Port](https://github.com/catman6112/macos-unknown) support! (*cough cough wow man the guy who made that super cool macos port must be superr cool...!*)
