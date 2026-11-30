@@ -231,11 +231,12 @@ class KeyWindow:
 
 
 class Dropdown:
-    # the autocomplete list under the search box. drawn on the canvas so it matches everything else
+    # the autocomplete list under the search box and the right click menu on a row.
+    # drawn on the canvas so it matches everything else
     LINES, LH = 6, 18
 
-    def __init__(self, cv, fonts, on_pick, right):
-        self.cv, self.f, self.on_pick, self.right = cv, fonts, on_pick, right
+    def __init__(self, cv, fonts, on_pick, right, tag="ac"):
+        self.cv, self.f, self.on_pick, self.right, self.tag = cv, fonts, on_pick, right, tag
         self.items, self.at, self.top, self.pos = [], 0, 0, None
 
     @property
@@ -250,7 +251,7 @@ class Dropdown:
 
     def hide(self):
         self.items = []
-        self.cv.delete("ac")
+        self.cv.delete(self.tag)
 
     def move(self, d):
         self.at = (self.at + d) % len(self.items)
@@ -268,8 +269,8 @@ class Dropdown:
         self.on_pick(item)
 
     def draw(self):
-        cv = self.cv
-        cv.delete("ac")
+        cv, tag = self.cv, self.tag
+        cv.delete(tag)
         if not self.items:
             return
         n = min(self.LINES, len(self.items))
@@ -277,19 +278,19 @@ class Dropdown:
         w = max(self.f.small.measure(t) for t in self.items) + 20 + (10 if more else 0)
         x, y = self.pos
         x = min(x, self.right - w)
-        cv.create_rectangle(x, y, x + w, y + n * self.LH + 4, outline=INK, fill=BG, tags="ac")
+        cv.create_rectangle(x, y, x + w, y + n * self.LH + 4, outline=INK, fill=BG, tags=tag)
         for row, i in enumerate(range(self.top, self.top + n)):
             ty = y + 2 + row * self.LH
             sel = i == self.at
             hit = cv.create_rectangle(x + 2, ty, x + w - (10 if more else 2), ty + self.LH, outline="",
-                                      fill=FILL if sel else BG, tags="ac")
+                                      fill=FILL if sel else BG, tags=tag)
             t = cv.create_text(x + 8, ty + self.LH / 2, text=self.items[i], font=self.f.small,
-                               fill=BG if sel else INK, anchor="w", tags="ac")
+                               fill=BG if sel else INK, anchor="w", tags=tag)
             for item in (hit, t):
                 link(cv, item, lambda i=i: self.pick(i))
         if more:
             h = n * self.LH
             size = max(10, h * n / len(self.items))
             ty = y + 2 + (h - size) * self.top / (len(self.items) - n)
-            cv.create_rectangle(x + w - 8, ty, x + w - 3, ty + size, outline="", fill=FILL, tags="ac")
-        cv.tag_raise("ac")
+            cv.create_rectangle(x + w - 8, ty, x + w - 3, ty + size, outline="", fill=FILL, tags=tag)
+        cv.tag_raise(tag)

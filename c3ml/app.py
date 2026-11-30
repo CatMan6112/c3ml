@@ -135,6 +135,9 @@ class App:
                     "<ButtonRelease-1>"):
             self.entry.bind(key, self.complete)
         cv.bind("<Button-1>", self.click_away, add="+")
+        self.menu, self.menu_for, self.on_screen = Dropdown(cv, self.f, self.menu_pick, LX + self.LW - 4, "menu"), None, []
+        # tk on mac called the right button 2 until 8.7
+        cv.bind("<Button-2>" if sys.platform == "darwin" and tk.TkVersion < 8.7 else "<Button-3>", self.context)
 
         cv.create_rectangle(LX, LY, LX + self.LW, self.bottom, outline=INK, fill=BG)
         self.err = cv.create_text(mid, self.bottom + 8, text="", font=self.f.small, fill=RED,
@@ -247,6 +250,7 @@ class App:
     def show(self, tab):
         self.tab = tab
         self.drop.hide()
+        self.menu.hide()
         for k, t in self.tabs.items():
             self.cv.itemconfig(t, font=self.f.bold if k == tab else self.f.under,
                                fill=INK if k == tab else LINK)
@@ -338,9 +342,33 @@ class App:
     def click_away(self, _e):
         if self.drop.open and "ac" not in self.cv.gettags("current"):
             self.drop.hide()
+        if self.menu.open and "menu" not in self.cv.gettags("current"):
+            self.menu.hide()
+
+    def context(self, e):
+        self.menu.hide()
+        if self.busy or self.tab != "installed" or not LX <= e.x <= LX + self.LW:
+            return
+        r = int((e.y - LY - 2) // RH)
+        if 0 <= r < len(self.on_screen) and e.y >= LY + 2:
+            self.menu_for = self.on_screen[r]
+            self.menu.show(e.x, e.y, ["Delete"])
+
+    def menu_pick(self, _item):
+        row, self.menu_for = self.menu_for, None
+        if not row or self.busy or not self.install:
+            return
+        try:
+            self.install.layout.delete(row["entry"])
+            self.error("")
+        except (OSError, RuntimeError) as e:
+            self.error(f"Could not delete {row['name']}: {e}")
+        self.draw_list()
 
     def escape(self, _e):
-        if self.query.get():
+        if self.menu.open:
+            self.menu.hide()
+        elif self.query.get():
             self.query.set("")
         else:
             self.root.destroy()
@@ -381,7 +409,7 @@ class App:
                 out.append({
                     "name": shown[:-4] if shown.lower().endswith(".dll") else shown, "ver": "",
                     "patcher": name.startswith(files.PATCHER), "external": name not in owned,
-                    "on": on, "cmd": lambda n=name, o=on: self.flip(n, o), "mod": mod,
+                    "on": on, "cmd": lambda n=name, o=on: self.flip(n, o), "mod": mod, "entry": name,
                     "guids": guids, "version": have_v,
                     "author": mod.author if mod else "", "desc": mod.desc if mod else "",
                     "installed": True, "notinstalled": False, "enabled": on, "disabled": not on,
@@ -452,6 +480,7 @@ class App:
         cv = self.cv
         cv.delete("row")
         top = self.top[self.tab] = max(0, min(self.top[self.tab], len(rows) - ROWS))
+        self.on_screen = rows[top:top + ROWS]
         g = self.install
         # names go grey when theres no BepInEx since nothing would load them
         live = INK if g and g.has_bepinex() else DIM
@@ -510,6 +539,7 @@ class App:
             y = t + (h - size) * top / (len(rows) - ROWS)
             cv.create_rectangle(x, y, x + 6, y + size, outline="", fill="#0000cc", tags="row")
         cv.tag_raise("ac")
+        cv.tag_raise("menu")
 
     def touch(self, e):
         _dx, dy = (int(v) for v in self.root.tk.splitlist(self.root.tk.call("tk::PreciseScrollDeltas", e.delta)))
@@ -520,6 +550,7 @@ class App:
             self.scroll(-rows)
 
     def scroll(self, d):
+        self.menu.hide()
         if self.drop.open:
             self.drop.scroll(d)
             return

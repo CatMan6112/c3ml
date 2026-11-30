@@ -201,6 +201,18 @@ class Layout:
         self.save_state(s)
         return True
 
+    def delete(self, name):
+        """takes one entry out of the list. a mod C3ML put in comes out whole like remove does and
+        anything else moves to old/ as it is. so nothing is gone for real"""
+        if name in self.keep:
+            raise RuntimeError("the game needs that one")
+        key = self.owner(name)
+        if key and self.remove(key):
+            return
+        p = self.path(name)
+        if p:
+            self.retire(p)
+
     def add_file(self, path, progress=None, name=None, key=None):
         """copies a dll or unpacks a zip into BepInEx. returns the names that landed in plugins/.
         name is what loose files get grouped under. its the files own name if not given.
