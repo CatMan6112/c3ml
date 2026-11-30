@@ -1,6 +1,6 @@
 import hashlib, json, os, pathlib, re, subprocess, sys
 
-from . import compat
+from . import compat, loader
 from . import mosu as mosu_mod
 from .files import Layout
 from .hook import Hook
@@ -222,6 +222,7 @@ class Install:
     def __init__(self, label, root, disabled=None, profile=None, game=None, keep=()):
         self.label, self.root = label, pathlib.Path(root)
         self.mosu = None  # the MOS:U game app when this is MOS:U
+        self.bottle = None  # the CrossOver bottle the game sits in if its in one
         self.game = pathlib.Path(game) if game else self.root
         if profile is None:
             in_game = (self.root / "BepInEx").is_dir() and not (self.root / "doorstop_config.ini").is_file()
@@ -255,19 +256,30 @@ class Install:
                 out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {exe}.exe", "/NH"],
                                      capture_output=True, text=True).stdout
                 return exe.lower() + ".exe" in out.lower()
-            return subprocess.run(["pgrep", "-x", exe], capture_output=True).returncode == 0
+            if subprocess.run(["pgrep", "-x", exe], capture_output=True).returncode == 0:
+                return True
+            # under wine or proton its the .exe on some wine processes command line
+            return subprocess.run(["pgrep", "-if", re.escape(exe + ".exe")], capture_output=True).returncode == 0
         except OSError:
             return False
 
     def loader_off(self):
-        """True for a MOS:U app that wouldnt load BepInEx as it is"""
-        return self.mosu is not None and not mosu_mod.enabled(self.mosu)
+        """True when nothing would load BepInEx as it is. a MOS:U app with mods off
+        or a steam copy that never got BepInEx"""
+        if self.mosu is not None:
+            return not mosu_mod.enabled(self.mosu)
+        return loader.missing(self.root)
 
     def turn_on(self, progress=lambda v: None):
-        """switches MOS:U mod loading on the way its launcher does"""
+        """switches MOS:U mod loading on the way its launcher does or puts BepInEx in a steam copy"""
+        if self.mosu is not None:
+            if self.running():
+                raise RuntimeError("close the game first, it gets signed again")
+            mosu_mod.turn_on(self.mosu, progress)
+            return
         if self.running():
-            raise RuntimeError("close the game first, it gets signed again")
-        mosu_mod.turn_on(self.mosu, progress)
+            raise RuntimeError("close the game first")
+        loader.install(self, config_dir() / "bepinex", progress)
 
     def has_bepinex(self):
         b = self.layout.bepinex
@@ -304,7 +316,9 @@ def find(extra=()):
             key = same(d)
             if key and d.is_dir() and key not in seen:
                 seen.add(key)
-                out.append(Install(f"{name} ({steam.bottle.name} bottle)" if steam.bottle else name, d))
+                g = Install(f"{name} ({steam.bottle.name} bottle)" if steam.bottle else name, d)
+                g.bottle = steam.bottle
+                out.append(g)
     for p in extra:
         p = pathlib.Path(p)
         key = same(p)
