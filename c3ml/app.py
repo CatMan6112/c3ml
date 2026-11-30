@@ -541,8 +541,10 @@ class App:
                 lines.append(f"{me} requires {it['dll']}" + (f" {it['want']} or newer" if it["want"] else "") + "! :(")
             elif k == "game":
                 alts += it["alts"]
-                if it["patch"]:
+                if it["fatal"]:
                     lines.append(f"{me} patches {it['what']} but the game doesnt have it! :(")
+                elif it["patch"]:
+                    lines.append(f"{me} patches {it['what']} but the game doesnt have it, so that bit wont work :(")
                 else:
                     lines.append(f"{me} wants {it['what']} but the game doesnt have it, so some of it wont work :(")
             elif k == "mod":

@@ -1,6 +1,6 @@
 import copy, hashlib, json, pathlib, ssl, tempfile, urllib.request
 
-from . import feeds, files, search
+from . import compat, feeds, files, search
 
 # the mods C3ML can get by itself. GitHub mods come from index/candidates.json til theres a hosted
 # index, and only repos marked yes in index/reviewed.json get offered. Nexus and Thunderstore mods
@@ -227,7 +227,7 @@ def needs(layout, key):
     guid to the version thats in now or None when its not in at all"""
     mine = {e for f in layout.state().get("installed", {}).get(key, {}).get("files", []) if (e := files.entry_of(f))}
     have = versions(layout)
-    own, deps = set(), []
+    own, deps, every = set(), [], []
     for e in mine:
         try:
             dlls = layout.dlls(e).values()
@@ -236,6 +236,9 @@ def needs(layout, key):
         for d in dlls:
             own |= {p["guid"] for p in d.plugins()}
             deps += d.dependencies()
+            every.append(d)
+    # a dependency only an add-on plugin in the mod has isnt pulled in. the mod works without it
+    own |= compat.optional_deps(every)
     out = {}
     for d in deps:
         g, want, v = d["guid"], d["min_version"], have.get(d["guid"])

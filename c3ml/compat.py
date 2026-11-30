@@ -131,6 +131,55 @@ def _owner(world, dlls, type):
     return None
 
 
+# harmony calls that patch a whole assembly in one go. the first target thats gone throws and stops
+# the plugin. patching one class at a time lets a mod catch that for each class
+WHOLE = {"PatchAll": [(), ("System.Reflection.Assembly",)], "PatchAllUncategorized": None,
+         "PatchCategory": None, "CreateAndPatchAll": [("System.Reflection.Assembly",)]}
+ONE = {"PatchAll": [("System.Type",)], "CreateClassProcessor": None}
+
+
+def _calls(dll, table):
+    for m in dll.member_refs:
+        if m.asm == "0Harmony" and m.name in table and m.owner in ("HarmonyLib.Harmony", "Harmony.HarmonyInstance"):
+            sigs = table[m.name]
+            if sigs is None or m.params in sigs:
+                return True
+    return False
+
+
+def per_class(dll):
+    """True when a dll patches class by class and never the whole assembly at once. then a target
+    thats gone only loses that one patch. Casualties Together does this"""
+    return _calls(dll, ONE) and not _calls(dll, WHOLE)
+
+
+def optional_deps(dlls):
+    """hard dependencies only some of a mods plugins have. BepInEx skips just the plugins that are
+    missing one, so the rest of the mod still loads. Gunsaw Genetics ships an MP bridge like that"""
+    plugins, wants = {}, {}
+    for d in dlls:
+        for p in d.plugins():
+            plugins[d.name, p["class"]] = p["guid"]
+        for x in d.dependencies():
+            if x["hard"]:
+                wants.setdefault((d.name, x["plugin"]), set()).add(x["guid"])
+    if len(plugins) < 2:
+        return set()
+    own = set(plugins.values())
+    out = set()
+    for g in {g for w in wants.values() for g in w} - own:
+        dead = {k for k in plugins if g in wants.get(k, ())}
+        while True:
+            gone = own - {plugins[k] for k in plugins if k not in dead}
+            more = {k for k in plugins if k not in dead and wants.get(k, set()) & gone}
+            if not more:
+                break
+            dead |= more
+        if len(dead) < len(plugins):
+            out.add(g)
+    return out
+
+
 _cache = {}
 
 
@@ -144,9 +193,11 @@ def game_check(world, dlls, alts=()):
     game = world.game
     found, unsure = {}, []
 
-    def miss(what, patch, look):
+    def miss(what, patch, look, fatal=None):
         if (what, patch) not in found:
-            found[what, patch] = {"what": what, "patch": patch, "alts": [l for l, a in alts if a.game and look(a)]}
+            found[what, patch] = {"what": what, "patch": patch, "fatal": False,
+                                  "alts": [l for l, a in alts if a.game and look(a)]}
+        found[what, patch]["fatal"] |= patch if fatal is None else fatal
 
     if game is None:
         unsure.append(f"cant read {GAME}.dll")
@@ -172,7 +223,8 @@ def game_check(world, dlls, alts=()):
                     continue  # its own stuff or unity or another mod. review() covers mods
                 if _has(world, dlls, GAME, p["type"], name, p.get("args"), "method") is False:
                     miss(_label(p["type"], name, p.get("args"), "method"), True,
-                         lambda a, p=p, name=name: _has(a, dlls, GAME, p["type"], name, p.get("args"), "method"))
+                         lambda a, p=p, name=name: _has(a, dlls, GAME, p["type"], name, p.get("args"), "method"),
+                         not per_class(d))
     out = (list(found.values()), list(dict.fromkeys(unsure)))
     # keeping the dlls in the value means their ids cant get reused while the entry is here
     _cache[key] = (list(dlls.values()), out)
@@ -234,13 +286,14 @@ def review(world, layout, known=None, alts=()):
             for f in found:
                 text = f"game has no {f['what']}" + (" to patch" if f["patch"] else "")
                 text += "".join(f" ({l} has it)" for l in f["alts"])
-                v.add("missing" if f["patch"] else "partly", text, "game", **f)
+                v.add("missing" if f["fatal"] else "partly", text, "game", **f)
         else:
             v.checked = False
         mine = {p["guid"] for dll in d.values() for p in dll.plugins()}
+        extra = optional_deps(d.values())
         for dll in d.values():
             for dep in dll.dependencies():
-                if not dep["hard"] or dep["guid"] in mine:
+                if not dep["hard"] or dep["guid"] in mine or dep["guid"] in extra:
                     continue
                 have = [ver for e, ver in by_guid.get(dep["guid"], []) if e != n]
                 want = dep["min_version"]
