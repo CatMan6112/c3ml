@@ -2,7 +2,7 @@ import hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile, time, 
 
 from .catalog import TLS
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 RELEASES = "https://api.github.com/repos/CatMan6112/c3ml/releases/latest"
 # which release zip goes with which build
 SUFFIX = {"darwin": "-mac.zip", "win32": "-windows.zip"}
