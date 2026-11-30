@@ -13,9 +13,24 @@ REVIEWED = HERE / "reviewed.json"
 # never offered even if reviewed.json says yes. matches the repo name and description and plugin names.
 # stems so vibrator and vibration both hit
 BLOCKED = ("buttplug", "vibrat", "intiface", "inflation", "bellycarry", "belly carry")
-# python.org builds on mac ship without CA certs
-TLS = ssl.create_default_context(cafile="/etc/ssl/cert.pem") if pathlib.Path("/etc/ssl/cert.pem").is_file() \
-    else ssl.create_default_context()
+
+
+def tls():
+    # python.org builds on mac ship without CA certs. windows only hands python the roots it already
+    # fetched, so a pc that never needed github's root fails. certifi goes on top of the system ones,
+    # system stays in so antivirus roots still work
+    ctx = ssl.create_default_context()
+    if pathlib.Path("/etc/ssl/cert.pem").is_file():
+        ctx.load_verify_locations("/etc/ssl/cert.pem")
+    try:
+        import certifi
+        ctx.load_verify_locations(certifi.where())
+    except (ImportError, OSError):
+        pass
+    return ctx
+
+
+TLS = tls()
 
 
 class Mod:
