@@ -1,4 +1,4 @@
-import pathlib, re, shutil, sys
+import os, pathlib, re, shutil, sys
 
 # points a games doorstop at a C3ML profile so the game folder never gets mods in it. the only
 # file C3ML changes in the game folder is doorstop_config.ini. the first time it does the original
@@ -15,11 +15,38 @@ KEY = re.compile(r"^(\s*target_?assembly\s*=\s*)(.*?)\s*$", re.I)
 SKIP = ("cache", "LogOutput.log", "LogOutput.log.1", "LogOutput.log.2")
 
 
+def unix_path(p):
+    """where a path really is when the windows C3ML runs under wine. None on real windows"""
+    if sys.platform != "win32":
+        return None
+    import ctypes
+    try:
+        k = ctypes.WinDLL("kernel32")
+        f = k.wine_get_unix_file_name
+    except (OSError, AttributeError):
+        return None
+    f.restype, f.argtypes = ctypes.c_void_p, [ctypes.c_wchar_p]
+    k.HeapFree.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p]
+    # wine only maps folders that are there, so the bit that isnt made yet gets tacked on after
+    p, rest = pathlib.PureWindowsPath(p), []
+    while not os.path.exists(p) and p.parent != p:
+        p, rest = p.parent, [p.name] + rest
+    r = f(str(p))
+    if not r:
+        return None
+    try:
+        return "/".join([ctypes.string_at(r).decode("utf-8", "surrogateescape").rstrip("/")] + rest)
+    finally:
+        k.HeapFree(k.GetProcessHeap(), 0, ctypes.c_void_p(r))
+
+
 def win_path(p):
-    """how the game sees a path. under proton or crossover thats the Z: drive"""
+    """how the game sees a path. under proton or crossover thats the Z: drive. C3ML under wine has
+    to say Z: too since its own C: is a different prefix than the one proton runs the game in"""
     p = pathlib.Path(p).resolve()
     if sys.platform == "win32":
-        return str(p)
+        u = unix_path(p)
+        return "Z:" + u.replace("/", "\\") if u else str(p)
     return "Z:" + str(p).replace("/", "\\")
 
 
@@ -51,8 +78,12 @@ class Hook:
 
     def ours(self, target=None):
         t = target if target is not None else self.target()
-        prof = win_path(self.layout.root).lower().rstrip("\\") + "\\"
-        return bool(t) and t.replace("/", "\\").lower().startswith(prof)
+        # under wine older builds wrote the C: path. thats still ours, so attach swaps it for Z:
+        forms = {win_path(self.layout.root)}
+        if sys.platform == "win32":
+            forms.add(str(pathlib.Path(self.layout.root).resolve()))
+        low = t.replace("/", "\\").lower() if t else ""
+        return any(low.startswith(f.lower().rstrip("\\") + "\\") for f in forms)
 
     def hooked(self):
         return self.present() and self.ours()
@@ -64,9 +95,13 @@ class Hook:
         t = self.target()
         if t is None:
             return f"{INI} has no target_assembly line"
-        if self.ours(t):
-            return None
         rest = tail(t)
+        if self.ours(t):
+            new = win_path(self.layout.root.joinpath(*rest)) if rest else t
+            if new.lower() == t.replace("/", "\\").lower():
+                return None
+            self.point(new)
+            return None
         if not rest:
             return f"doorstop loads {t}, thats not BepInEx"
         if pathlib.PureWindowsPath(t).is_absolute() or t.startswith("/"):
@@ -76,7 +111,10 @@ class Hook:
         self.layout.c3ml.mkdir(parents=True, exist_ok=True)
         if not self.orig.exists():
             shutil.copy2(self.ini, self.orig)
-        new = win_path(self.layout.root.joinpath(*rest))
+        self.point(win_path(self.layout.root.joinpath(*rest)))
+        return None
+
+    def point(self, new):
         with open(self.ini, encoding="utf-8", errors="replace", newline="") as f:
             lines = f.read().splitlines(keepends=True)
         out = []
@@ -86,7 +124,6 @@ class Hook:
             out.append(m.group(1) + new + end if m else line)
         with open(self.ini, "w", encoding="utf-8", newline="") as f:
             f.write("".join(out))
-        return None
 
     def detach(self):
         """puts the original ini back. the profile stays where it is"""

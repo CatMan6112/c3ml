@@ -190,12 +190,26 @@ def proton(root, exe):
     return f"proton prefix {aid}"
 
 
+def here(exe):
+    # the prefix the windows C3ML is running in under wine
+    import winreg
+    with winreg.CreateKey(winreg.HKEY_CURRENT_USER, f"Software\\Wine\\AppDefaults\\{exe}\\DllOverrides") as k:
+        winreg.SetValueEx(k, "winhttp", 0, winreg.REG_SZ, "native,builtin")
+    return "this wine prefix"
+
+
 def override(g, exe):
     """wine skips a games own winhttp.dll unless its told not to and without it
     doorstop never runs. windows needs nothing. a mac folder outside a bottle
     has no prefix C3ML knows about"""
     if sys.platform == "win32":
-        return None
+        from .hook import unix_path
+        if not unix_path(g.root):
+            return None
+        # the windows C3ML under wine. a steam game on linux runs in protons own prefix
+        if (pathlib.Path(g.root).parent.parent / "compatdata").is_dir():
+            return proton(g.root, exe)
+        return here(exe)
     if getattr(g, "bottle", None):
         return crossover(g.bottle, exe)
     if sys.platform.startswith("linux"):
